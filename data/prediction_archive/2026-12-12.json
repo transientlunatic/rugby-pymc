@@ -1,0 +1,665 @@
+[
+  {
+    "prediction_id": "2026-12-06T10:47:03_ospreys-vs-harlequins_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.190950+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Ospreys-vs-Harlequins",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T13:00:00+00:00",
+      "home_team": "Ospreys",
+      "away_team": "Harlequins",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Ospreys",
+        "mean": 36.246,
+        "std": 17.8362968129598,
+        "median": 34.0,
+        "ci_lower": 10.0,
+        "ci_upper": 69.0
+      },
+      "away": {
+        "team": "Harlequins",
+        "mean": 25.924,
+        "std": 13.412167013573907,
+        "median": 25.0,
+        "ci_lower": 7.0,
+        "ci_upper": 50.09999999999991
+      },
+      "home_win_prob": 0.66,
+      "away_win_prob": 0.306,
+      "draw_prob": 0.034,
+      "predicted_margin": 10.322,
+      "margin_std": 22.25907266711711,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_ulster-rugby-vs-bayonne_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.195152+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Ulster Rugby-vs-Bayonne",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T13:00:00+00:00",
+      "home_team": "Ulster Rugby",
+      "away_team": "Bayonne",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Ulster Rugby",
+        "mean": 36.528,
+        "std": 17.152411375663775,
+        "median": 35.0,
+        "ci_lower": 12.0,
+        "ci_upper": 68.04999999999995
+      },
+      "away": {
+        "team": "Bayonne",
+        "mean": 20.024,
+        "std": 11.834839415894075,
+        "median": 19.0,
+        "ci_lower": 3.0,
+        "ci_upper": 41.049999999999955
+      },
+      "home_win_prob": 0.766,
+      "away_win_prob": 0.214,
+      "draw_prob": 0.02,
+      "predicted_margin": 16.504,
+      "margin_std": 21.3010324632399,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_10bet-lions-vs-toulouse_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.199477+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_10bet Lions-vs-Toulouse",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T13:00:00+00:00",
+      "home_team": "10bet Lions",
+      "away_team": "Toulouse",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "10bet Lions",
+        "mean": 26.314,
+        "std": 15.195637663487505,
+        "median": 24.0,
+        "ci_lower": 7.0,
+        "ci_upper": 55.0
+      },
+      "away": {
+        "team": "Toulouse",
+        "mean": 28.838,
+        "std": 14.597251659130906,
+        "median": 27.0,
+        "ci_lower": 7.0,
+        "ci_upper": 55.049999999999955
+      },
+      "home_win_prob": 0.428,
+      "away_win_prob": 0.552,
+      "draw_prob": 0.02,
+      "predicted_margin": -2.524,
+      "margin_std": 20.931445817238714,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_leicester-tigers-vs-clermont_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.203973+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Leicester Tigers-vs-Clermont",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T15:15:00+00:00",
+      "home_team": "Leicester Tigers",
+      "away_team": "Clermont",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Leicester Tigers",
+        "mean": 31.478,
+        "std": 15.540447741297546,
+        "median": 31.0,
+        "ci_lower": 8.0,
+        "ci_upper": 59.09999999999991
+      },
+      "away": {
+        "team": "Clermont",
+        "mean": 20.678,
+        "std": 12.246890054213763,
+        "median": 20.0,
+        "ci_lower": 3.0,
+        "ci_upper": 43.049999999999955
+      },
+      "home_win_prob": 0.692,
+      "away_win_prob": 0.282,
+      "draw_prob": 0.026,
+      "predicted_margin": 10.8,
+      "margin_std": 19.948533780706793,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_montpellier-vs-vodacom-bulls_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.208667+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Montpellier-vs-Vodacom Bulls",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T15:15:00+00:00",
+      "home_team": "Montpellier",
+      "away_team": "Vodacom Bulls",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Montpellier",
+        "mean": 31.156,
+        "std": 16.556438747508473,
+        "median": 29.0,
+        "ci_lower": 7.0,
+        "ci_upper": 60.049999999999955
+      },
+      "away": {
+        "team": "Vodacom Bulls",
+        "mean": 23.414,
+        "std": 13.511869004693615,
+        "median": 21.0,
+        "ci_lower": 5.0,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.648,
+      "away_win_prob": 0.33,
+      "draw_prob": 0.022,
+      "predicted_margin": 7.742,
+      "margin_std": 21.066073103452386,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_benetton-rugby-vs-lyon_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.213348+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Benetton Rugby-vs-Lyon",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T17:30:00+00:00",
+      "home_team": "Benetton Rugby",
+      "away_team": "Lyon",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Benetton Rugby",
+        "mean": 29.266,
+        "std": 14.721523154891276,
+        "median": 28.0,
+        "ci_lower": 8.0,
+        "ci_upper": 55.049999999999955
+      },
+      "away": {
+        "team": "Lyon",
+        "mean": 20.886,
+        "std": 11.842677231099392,
+        "median": 20.0,
+        "ci_lower": 3.0,
+        "ci_upper": 43.0
+      },
+      "home_win_prob": 0.66,
+      "away_win_prob": 0.308,
+      "draw_prob": 0.032,
+      "predicted_margin": 8.38,
+      "margin_std": 19.208633475601538,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_hollywoodbets-sharks-vs-scarlets_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.218198+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Hollywoodbets Sharks-vs-Scarlets",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T17:30:00+00:00",
+      "home_team": "Hollywoodbets Sharks",
+      "away_team": "Scarlets",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Hollywoodbets Sharks",
+        "mean": 39.628,
+        "std": 18.80217051300195,
+        "median": 36.0,
+        "ci_lower": 12.0,
+        "ci_upper": 73.04999999999995
+      },
+      "away": {
+        "team": "Scarlets",
+        "mean": 25.616,
+        "std": 13.946201776827984,
+        "median": 24.0,
+        "ci_lower": 7.0,
+        "ci_upper": 52.0
+      },
+      "home_win_prob": 0.7,
+      "away_win_prob": 0.284,
+      "draw_prob": 0.016,
+      "predicted_margin": 14.012,
+      "margin_std": 23.731326469458047,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_leinster-rugby-vs-sale-sharks_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.223244+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Leinster Rugby-vs-Sale Sharks",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T17:30:00+00:00",
+      "home_team": "Leinster Rugby",
+      "away_team": "Sale Sharks",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Leinster Rugby",
+        "mean": 36.806,
+        "std": 18.15423818285967,
+        "median": 35.0,
+        "ci_lower": 10.950000000000003,
+        "ci_upper": 69.0
+      },
+      "away": {
+        "team": "Sale Sharks",
+        "mean": 18.41,
+        "std": 11.765793640889678,
+        "median": 17.0,
+        "ci_lower": 0.0,
+        "ci_upper": 39.0
+      },
+      "home_win_prob": 0.8,
+      "away_win_prob": 0.174,
+      "draw_prob": 0.026,
+      "predicted_margin": 18.396,
+      "margin_std": 21.038421613799834,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_saracens-vs-la-rochelle_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.228352+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Saracens-vs-La Rochelle",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T17:30:00+00:00",
+      "home_team": "Saracens",
+      "away_team": "La Rochelle",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Saracens",
+        "mean": 26.692,
+        "std": 14.104791242694802,
+        "median": 25.5,
+        "ci_lower": 7.0,
+        "ci_upper": 52.0
+      },
+      "away": {
+        "team": "La Rochelle",
+        "mean": 20.202,
+        "std": 12.187583681763995,
+        "median": 19.0,
+        "ci_lower": 3.0,
+        "ci_upper": 43.0
+      },
+      "home_win_prob": 0.61,
+      "away_win_prob": 0.348,
+      "draw_prob": 0.042,
+      "predicted_margin": 6.49,
+      "margin_std": 19.446076725139186,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_toulon-vs-black-lion_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.233551+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Toulon-vs-Black Lion",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T20:00:00+00:00",
+      "home_team": "Toulon",
+      "away_team": "Black Lion",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Toulon",
+        "mean": 27.636,
+        "std": 14.417749616358304,
+        "median": 27.0,
+        "ci_lower": 7.0,
+        "ci_upper": 53.09999999999991
+      },
+      "away": {
+        "team": "Black Lion",
+        "mean": 20.112,
+        "std": 12.451484088252291,
+        "median": 19.0,
+        "ci_lower": 3.0,
+        "ci_upper": 41.0
+      },
+      "home_win_prob": 0.66,
+      "away_win_prob": 0.314,
+      "draw_prob": 0.026,
+      "predicted_margin": 7.524,
+      "margin_std": 18.63216101261472,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_newcastle-falcons-vs-castres_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.238748+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2026-12-12_Newcastle Falcons-vs-Castres",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2026-12-12T20:00:00+00:00",
+      "home_team": "Newcastle Falcons",
+      "away_team": "Castres",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Newcastle Falcons",
+        "mean": 30.48,
+        "std": 15.299464042900325,
+        "median": 30.0,
+        "ci_lower": 7.0,
+        "ci_upper": 60.0
+      },
+      "away": {
+        "team": "Castres",
+        "mean": 19.424,
+        "std": 11.336676056058055,
+        "median": 17.0,
+        "ci_lower": 3.0,
+        "ci_upper": 40.0
+      },
+      "home_win_prob": 0.708,
+      "away_win_prob": 0.264,
+      "draw_prob": 0.028,
+      "predicted_margin": 11.056,
+      "margin_std": 18.945206887231397,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_bristol-bears-vs-munster-rugby_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.244103+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Bristol Bears-vs-Munster Rugby",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T20:00:00+00:00",
+      "home_team": "Bristol Bears",
+      "away_team": "Munster Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Bristol Bears",
+        "mean": 25.978,
+        "std": 13.498056008181326,
+        "median": 24.0,
+        "ci_lower": 7.0,
+        "ci_upper": 52.0
+      },
+      "away": {
+        "team": "Munster Rugby",
+        "mean": 22.814,
+        "std": 12.966857907758534,
+        "median": 21.0,
+        "ci_lower": 4.900000000000006,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.532,
+      "away_win_prob": 0.436,
+      "draw_prob": 0.032,
+      "predicted_margin": 3.164,
+      "margin_std": 19.19950791036062,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-06T10:47:03_cardiff-rugby-vs-bath-rugby_2026-12-12",
+    "prediction_metadata": {
+      "timestamp": "2026-12-06T10:47:03.249554+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2026-12-12_Cardiff Rugby-vs-Bath Rugby",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2026-12-12T20:00:00+00:00",
+      "home_team": "Cardiff Rugby",
+      "away_team": "Bath Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Cardiff Rugby",
+        "mean": 37.196,
+        "std": 17.481120787867123,
+        "median": 36.0,
+        "ci_lower": 11.950000000000003,
+        "ci_upper": 68.04999999999995
+      },
+      "away": {
+        "team": "Bath Rugby",
+        "mean": 23.954,
+        "std": 12.926866751073131,
+        "median": 22.5,
+        "ci_lower": 6.950000000000003,
+        "ci_upper": 48.049999999999955
+      },
+      "home_win_prob": 0.718,
+      "away_win_prob": 0.262,
+      "draw_prob": 0.02,
+      "predicted_margin": 13.242,
+      "margin_std": 20.871689821382454,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  }
+]

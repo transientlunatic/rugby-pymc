@@ -1,0 +1,54 @@
+{
+  "archive_version": "1.0",
+  "created_at": 1796554023.386613,
+  "last_updated": "2026-12-06T10:47:03.393416+00:00",
+  "total_predictions": 50,
+  "predictions_with_results": 0,
+  "competitions": [
+    "celtic",
+    "euro-challenge",
+    "euro-champions",
+    "premiership",
+    "pro-d2",
+    "top14"
+  ],
+  "seasons": [
+    "2026-2027"
+  ],
+  "date_range": {
+    "first_prediction": "2026-12-06T10:47:03.137609+00:00",
+    "last_prediction": "2026-12-06T10:47:03.389463+00:00"
+  },
+  "files": [
+    {
+      "date": "2026-12-06",
+      "count": 2,
+      "file": "2026-12-06.json"
+    },
+    {
+      "date": "2026-12-11",
+      "count": 10,
+      "file": "2026-12-11.json"
+    },
+    {
+      "date": "2026-12-12",
+      "count": 13,
+      "file": "2026-12-12.json"
+    },
+    {
+      "date": "2026-12-13",
+      "count": 6,
+      "file": "2026-12-13.json"
+    },
+    {
+      "date": "2026-12-18",
+      "count": 11,
+      "file": "2026-12-18.json"
+    },
+    {
+      "date": "2026-12-19",
+      "count": 8,
+      "file": "2026-12-19.json"
+    }
+  ]
+}

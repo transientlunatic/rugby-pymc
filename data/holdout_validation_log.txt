@@ -1,0 +1,26 @@
+[10:47:10] Loading Rugby-Data from Rugby-Data (fuzzy_match_names=False)...
+[10:47:29] Recent-seasons slice: years=[np.int64(2024), np.int64(2025), np.int64(2026)], rows=109457, matches=2383, players=5779, teams=138
+[10:47:29] Split: 2026 train matches / 357 test matches (test date range 2026-05-02 14:00:00+00:00 to 2026-11-29 20:05:00+00:00)
+[10:47:29] Building joint model on training data...
+[10:47:30] Fitting VI (ADVI, n=20000)...
+[10:53:35] VI fit done in 365.3s (18.26 ms/iter)
+[10:53:35] Sampling posterior predictive on held-out test rows...
+[10:53:39]   OOS tries        pred_mean=0.1666 obs_mean=0.1858 MACE=0.0198
+[10:53:39]   OOS penalties    pred_mean=0.0561 obs_mean=0.0345 MACE=0.0215
+[10:53:39]   OOS conversions  pred_mean=0.1251 obs_mean=0.1384 MACE=0.0391
+[10:53:39]   OOS drop_goals   pred_mean=0.0014 obs_mean=0.0004 MACE=0.0017
+[10:53:39] Building match-level test set and running teams-only predictions...
+[10:53:39]   357 test matches with recorded scores
+[10:53:39]   prediction failed for match japan-league-one_2025-2026_5 (Kobe Steelers vs Kubota Spears, 2025-2026): ValueError: Unknown team: Kobe Steelers (not found in any season). Prior-only predictions not yet implemented.
+[10:53:39]   prediction failed for match pro-d2_2026-2027_0 (Biarritz vs Nissa Rugby, 2026-2027): ValueError: Unknown team: Nissa Rugby (not found in any season). Prior-only predictions not yet implemented.
+[10:53:39]   prediction failed for match pro-d2_2026-2027_3 (Dax vs Narbonne, 2026-2027): ValueError: Unknown team: Narbonne (not found in any season). Prior-only predictions not yet implemented.
+[10:53:39]   prediction failed for match pro-d2_2026-2027_11 (Nissa Rugby vs Beziers, 2026-2027): ValueError: Unknown team: Nissa Rugby (not found in any season). Prior-only predictions not yet implemented.
+[10:53:39]   prediction failed for match pro-d2_2026-2027_13 (Narbonne vs Nevers, 2026-2027): ValueError: Unknown team: Narbonne (not found in any season). Prior-only predictions not yet implemented.
+[10:53:39]   (further prediction failures logged only as a count)
+[10:53:40]   predictions ok=324 failed=33
+[10:53:40]   MODEL   win_accuracy=65.1% brier=0.4293 score_RMSE=13.05 score_MAE=10.44
+[10:53:40]   BASELINE (train-set rates; always predict 'home') win_accuracy=69.2% brier=0.4409 score_RMSE=13.53 (predicting train-set mean score every time)
+[10:53:40] Calibrating Elo baseline on training data...
+[10:53:41]   Elo calibrated: k=32.0, home_advantage=120.0
+[10:53:41]   ELO     win_accuracy=69.5% brier=0.4252 score_RMSE=13.13
+[10:53:41] DONE. Report written to dashboard/data/holdout_validation_report.json. Total wall time 390.9s

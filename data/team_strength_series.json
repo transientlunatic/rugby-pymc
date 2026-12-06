@@ -1,0 +1,3690 @@
+[
+  {
+    "team": "Connacht Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.3287078665008225,
+    "offense_std": 0.04814551150392706
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.28306031013883554,
+    "offense_std": 0.03781247687447514,
+    "defense_mean": 0.10445879789984822,
+    "defense_std": 0.10508564693045916
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.2627711161236411,
+    "offense_std": 0.0458788673623109
+  },
+  {
+    "team": "Australia",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.23507678687952882,
+    "offense_std": 0.07995041115996457,
+    "defense_mean": 0.09426354418119993,
+    "defense_std": 0.1544472895398253
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.2141329844627661,
+    "offense_std": 0.04265879990974664
+  },
+  {
+    "team": "Queensland Reds",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.21346342115005013,
+    "offense_std": 0.11124510636672236
+  },
+  {
+    "team": "Toulouse",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.1992980877516339,
+    "offense_std": 0.03217743312928547,
+    "defense_mean": 0.3463276498017778,
+    "defense_std": 0.1099103313741111
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.18233569991139406,
+    "offense_std": 0.04016777750230139
+  },
+  {
+    "team": "Argentina",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.18049822296015738,
+    "offense_std": 0.07828994609221439,
+    "defense_mean": 0.1205848482301408,
+    "defense_std": 0.15651333461861222
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.17948771119367735,
+    "offense_std": 0.03834020417115048,
+    "defense_mean": 0.4344267443196199,
+    "defense_std": 0.11439533739400931
+  },
+  {
+    "team": "Scotland",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.12332950453097631,
+    "offense_std": 0.0483435646306844,
+    "defense_mean": 0.21608153999411872,
+    "defense_std": 0.13578506987337022
+  },
+  {
+    "team": "Hong Kong",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.11990812902187942,
+    "offense_std": 0.16883107244145923
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.11571748348665574,
+    "offense_std": 0.042666876889756025,
+    "defense_mean": 0.2291041249517558,
+    "defense_std": 0.11279294711028297
+  },
+  {
+    "team": "Saracens",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.11496752426327238,
+    "offense_std": 0.0454603650985403
+  },
+  {
+    "team": "Samoa",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.1127761245580857,
+    "offense_std": 0.12625369840772757
+  },
+  {
+    "team": "South Africa",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.11120823606523302,
+    "offense_std": 0.07881301320587968,
+    "defense_mean": 0.22058512709279982,
+    "defense_std": 0.15917635837642707
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.10225980422077133,
+    "offense_std": 0.04746160396990185,
+    "defense_mean": 0.11558817730008004,
+    "defense_std": 0.1026540515816576
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.10148488453544567,
+    "offense_std": 0.1329810472502536,
+    "defense_mean": 0.040078255055442095,
+    "defense_std": 0.18464290897892355
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.09833901074136853,
+    "offense_std": 0.0422289871280143,
+    "defense_mean": 0.10046948232247137,
+    "defense_std": 0.10556918072358595
+  },
+  {
+    "team": "Ireland",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.0920083725440102,
+    "offense_std": 0.06664688557731187,
+    "defense_mean": 0.4262708120546699,
+    "defense_std": 0.1474984953760068
+  },
+  {
+    "team": "New Zealand",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.08827837844104856,
+    "offense_std": 0.07368414037171762,
+    "defense_mean": 0.2453796160735319,
+    "defense_std": 0.1552313869670622
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.08792302679979751,
+    "offense_std": 0.0474360466232779,
+    "defense_mean": 0.07296176267755389,
+    "defense_std": 0.10783844830764695
+  },
+  {
+    "team": "Ospreys",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.08777601795083914,
+    "offense_std": 0.0465859712965967
+  },
+  {
+    "team": "Harlequins",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.08006289237194991,
+    "offense_std": 0.04781077464549951
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.07844283232533106,
+    "offense_std": 0.040009070645719444,
+    "defense_mean": 0.06010059862268939,
+    "defense_std": 0.10165517170652981
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.07751713573468592,
+    "offense_std": 0.05293719898247529
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.07392829811330111,
+    "offense_std": 0.041056698178129195,
+    "defense_mean": 0.19512642630064764,
+    "defense_std": 0.10419688851046463
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.07376003057417883,
+    "offense_std": 0.0336779131161406,
+    "defense_mean": 0.11509057250859275,
+    "defense_std": 0.09851722962007362
+  },
+  {
+    "team": "Portugal",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.06497760896526093,
+    "offense_std": 0.09585327852721817
+  },
+  {
+    "team": "",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.04964818933325657,
+    "offense_std": 0.06827281361860477,
+    "defense_mean": 0.17687176922550688,
+    "defense_std": 0.13349330329547324
+  },
+  {
+    "team": "Wales",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.03932226026457603,
+    "offense_std": 0.07775427014964308
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.0320900996265438,
+    "offense_std": 0.04940355031716258
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.0059964322042100745,
+    "offense_std": 0.05118496191201488,
+    "defense_mean": 0.06340140122543733,
+    "defense_std": 0.10632650742779412
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": 0.0013440934480325659,
+    "offense_std": 0.046811222281976005
+  },
+  {
+    "team": "Japan",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.0063354784741689926,
+    "offense_std": 0.08987004029717698
+  },
+  {
+    "team": "Chile",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.00990086353963451,
+    "offense_std": 0.11966025424041182
+  },
+  {
+    "team": "Brazil",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.012769031628369515,
+    "offense_std": 0.1951596445433671
+  },
+  {
+    "team": "United States",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.013435854552960312,
+    "offense_std": 0.09081407826443054,
+    "defense_mean": 0.04439650959144755,
+    "defense_std": 0.1615491653635449
+  },
+  {
+    "team": "Scarlets",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.02998511852438962,
+    "offense_std": 0.04800327765342455,
+    "defense_mean": 0.1095088878370515,
+    "defense_std": 0.104057565348356
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.03025258167118492,
+    "offense_std": 0.04805114316311498,
+    "defense_mean": 0.08650031833392857,
+    "defense_std": 0.10305785694702538
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.0405056953508675,
+    "offense_std": 0.058087782190461526
+  },
+  {
+    "team": "Uruguay",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.043361562124946754,
+    "offense_std": 0.09968484911426465
+  },
+  {
+    "team": "Vannes",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.04778060700703427,
+    "offense_std": 0.042276837715091005
+  },
+  {
+    "team": "Grenoble",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.05488092156402281,
+    "offense_std": 0.04061053897741586,
+    "defense_mean": 0.12774089009693534,
+    "defense_std": 0.11436347561391966
+  },
+  {
+    "team": "Tonga",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.06275946847382431,
+    "offense_std": 0.1069795382654147
+  },
+  {
+    "team": "Clermont",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.06399476887972909,
+    "offense_std": 0.0418191006902456,
+    "defense_mean": 0.18608484113117957,
+    "defense_std": 0.09880286917705426
+  },
+  {
+    "team": "Colomiers",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.0647236219960508,
+    "offense_std": 0.04320886942362406,
+    "defense_mean": 0.05471840853782735,
+    "defense_std": 0.11108943559375431
+  },
+  {
+    "team": "La Rochelle",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.06507321355246583,
+    "offense_std": 0.04578144832693459,
+    "defense_mean": 0.25311352333401327,
+    "defense_std": 0.10774611546534106
+  },
+  {
+    "team": "Fiji",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.07270134508033561,
+    "offense_std": 0.10329077788588659
+  },
+  {
+    "team": "England",
+    "season": "2024-2025",
+    "score_type": "tries",
+    "offense_mean": -0.07614355101380636,
+    "offense_std": 0.06292668231790796,
+    "defense_mean": 0.20835118293528287,
+    "defense_std": 0.13639526660510712
+  },
+  {
+    "team": "Connacht Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0037424866189121565,
+    "offense_std": 0.004090997340264925
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0032275439855225484,
+    "offense_std": 0.003528223710326886,
+    "defense_mean": 0.09603520723802927,
+    "defense_std": 0.09661150696358628
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0029925035425865686,
+    "offense_std": 0.0033362502624073643
+  },
+  {
+    "team": "Australia",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0027130126868923966,
+    "offense_std": 0.0033979575518862867,
+    "defense_mean": 0.08666210201951595,
+    "defense_std": 0.1419926110247783
+  },
+  {
+    "team": "Queensland Reds",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0024712516090544118,
+    "offense_std": 0.0039028849756694876
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0024437703090954455,
+    "offense_std": 0.0027720529393402663
+  },
+  {
+    "team": "Toulouse",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.002283909722461046,
+    "offense_std": 0.0025690238504911755,
+    "defense_mean": 0.31839967805164304,
+    "defense_std": 0.10104712732031712
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0020929748155372563,
+    "offense_std": 0.0024334874609681038
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.002052986157940319,
+    "offense_std": 0.0022975443438727696,
+    "defense_mean": 0.39939443358784615,
+    "defense_std": 0.1051704610293427
+  },
+  {
+    "team": "Argentina",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0020514679208552817,
+    "offense_std": 0.002702950194488958,
+    "defense_mean": 0.11086084774449333,
+    "defense_std": 0.14389204957177953
+  },
+  {
+    "team": "Scotland",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0013976589386462187,
+    "offense_std": 0.0017429237957220132,
+    "defense_mean": 0.1986566559337919,
+    "defense_std": 0.1248353186834668
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0013410534558114238,
+    "offense_std": 0.001661488532571647,
+    "defense_mean": 0.21062909550159797,
+    "defense_std": 0.10369728800736902
+  },
+  {
+    "team": "Hong Kong",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0013384236894018627,
+    "offense_std": 0.003214065952403499
+  },
+  {
+    "team": "Saracens",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0013104450599691476,
+    "offense_std": 0.0016098053050222496
+  },
+  {
+    "team": "Samoa",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0012809738231843537,
+    "offense_std": 0.0023769427618735572
+  },
+  {
+    "team": "South Africa",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0012276684048711977,
+    "offense_std": 0.0016584778773065156,
+    "defense_mean": 0.20279707233750274,
+    "defense_std": 0.14634032624739976
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0011762280998828941,
+    "offense_std": 0.002364062832589475,
+    "defense_mean": 0.036846331830069454,
+    "defense_std": 0.1697532461155124
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0011661572617936114,
+    "offense_std": 0.001376638706228074,
+    "defense_mean": 0.10626710994627873,
+    "defense_std": 0.09437599623652347
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0011150559507319307,
+    "offense_std": 0.0015861518837872203,
+    "defense_mean": 0.0923675913366995,
+    "defense_std": 0.09705604843795816
+  },
+  {
+    "team": "Ireland",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.001086708884976741,
+    "offense_std": 0.0017478370210842894,
+    "defense_mean": 0.39189619829286493,
+    "defense_std": 0.13560416983080087
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0010158514275968248,
+    "offense_std": 0.0014346020391429318,
+    "defense_mean": 0.06707810294647265,
+    "defense_std": 0.0991423215628202
+  },
+  {
+    "team": "Ospreys",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0010062534788578882,
+    "offense_std": 0.0013545256941528809
+  },
+  {
+    "team": "New Zealand",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.000999185516707073,
+    "offense_std": 0.0015139382654385798,
+    "defense_mean": 0.22559212584662452,
+    "defense_std": 0.14271347858628022
+  },
+  {
+    "team": "Harlequins",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0009113836482930771,
+    "offense_std": 0.0013510472517100115
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0008918721047132034,
+    "offense_std": 0.0012113608320098333,
+    "defense_mean": 0.05525406724853751,
+    "defense_std": 0.0934576663519908
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.000859531600207121,
+    "offense_std": 0.001266034149071508
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0008570298292502299,
+    "offense_std": 0.0011621952857907047,
+    "defense_mean": 0.10580963216332605,
+    "defense_std": 0.09057276891268941
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0008330957560333557,
+    "offense_std": 0.0010491506866497906,
+    "defense_mean": 0.17939136926853333,
+    "defense_std": 0.09579441830504588
+  },
+  {
+    "team": "Portugal",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0007039872226502954,
+    "offense_std": 0.001769139204651076
+  },
+  {
+    "team": "",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0005437668158424431,
+    "offense_std": 0.001166623254958062,
+    "defense_mean": 0.16260877354164097,
+    "defense_std": 0.12272836089078239
+  },
+  {
+    "team": "Wales",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.00040745299683985837,
+    "offense_std": 0.0013572129511228975
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 0.0003648079176418189,
+    "offense_std": 0.0009772892823966745
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 8.113267431245137e-05,
+    "offense_std": 0.0008398192688598109,
+    "defense_mean": 0.058288692080336386,
+    "defense_std": 0.0977523040760448
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": 1.541273021627646e-05,
+    "offense_std": 0.0008327274384961001
+  },
+  {
+    "team": "Japan",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00010219771848041795,
+    "offense_std": 0.0014605235147409851
+  },
+  {
+    "team": "Chile",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00013092653611852066,
+    "offense_std": 0.0022042234954972643
+  },
+  {
+    "team": "Brazil",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00015352005408570256,
+    "offense_std": 0.002839084841861954
+  },
+  {
+    "team": "United States",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00015736247243093853,
+    "offense_std": 0.0016874505081859888,
+    "defense_mean": 0.0408163609478605,
+    "defense_std": 0.1485217893249492
+  },
+  {
+    "team": "Scarlets",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0003417108810676844,
+    "offense_std": 0.0008015259296270225,
+    "defense_mean": 0.10067805631767304,
+    "defense_std": 0.0956663302070095
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00034641041964083457,
+    "offense_std": 0.0008917255155300388,
+    "defense_mean": 0.07952490517188335,
+    "defense_std": 0.09474723860889034
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.00043742941421808955,
+    "offense_std": 0.0010119227880873037
+  },
+  {
+    "team": "Uruguay",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0004430617641560626,
+    "offense_std": 0.0019383308314430527
+  },
+  {
+    "team": "Vannes",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0005312986642685758,
+    "offense_std": 0.0008540176640834872
+  },
+  {
+    "team": "Grenoble",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0006074672841762841,
+    "offense_std": 0.0009276100135408447,
+    "defense_mean": 0.11743982412081087,
+    "defense_std": 0.10514116859332583
+  },
+  {
+    "team": "Clermont",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0007204914926479121,
+    "offense_std": 0.001008391307586781,
+    "defense_mean": 0.171078900400735,
+    "defense_std": 0.09083537440501314
+  },
+  {
+    "team": "Tonga",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0007283941769433474,
+    "offense_std": 0.0018555692534562027
+  },
+  {
+    "team": "Colomiers",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0007414304007818065,
+    "offense_std": 0.0010746702992396255,
+    "defense_mean": 0.050305898682690475,
+    "defense_std": 0.10213114820094442
+  },
+  {
+    "team": "La Rochelle",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0007488541377795482,
+    "offense_std": 0.0012296553992978037,
+    "defense_mean": 0.2327023683676239,
+    "defense_std": 0.09905743447026302
+  },
+  {
+    "team": "Fiji",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.0008274448765620852,
+    "offense_std": 0.0019437403064579604
+  },
+  {
+    "team": "Benetton Rugby",
+    "season": "2024-2025",
+    "score_type": "penalties",
+    "offense_mean": -0.000889095623333338,
+    "offense_std": 0.001167135613415943
+  },
+  {
+    "team": "Connacht Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 1.0281009199945041,
+    "offense_std": 0.1460364721161444
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.8851134644726243,
+    "offense_std": 0.11199027018564185,
+    "defense_mean": 0.10794654048831424,
+    "defense_std": 0.10859431918789074
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.8219282736733058,
+    "offense_std": 0.14095091114487848
+  },
+  {
+    "team": "Australia",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.7353770551945981,
+    "offense_std": 0.24928655258836993,
+    "defense_mean": 0.09741088058742269,
+    "defense_std": 0.15960408245943755
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.6694531041192169,
+    "offense_std": 0.12967459622551167
+  },
+  {
+    "team": "Queensland Reds",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.6681909740622626,
+    "offense_std": 0.34748919087291824
+  },
+  {
+    "team": "Toulouse",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.6233573404734002,
+    "offense_std": 0.09805464977333081,
+    "defense_mean": 0.3578910768951565,
+    "defense_std": 0.11358009353252112
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.5703425103635534,
+    "offense_std": 0.12428753567530197
+  },
+  {
+    "team": "Argentina",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.5645689268338105,
+    "offense_std": 0.24483425167822476,
+    "defense_mean": 0.124611018539885,
+    "defense_std": 0.1617391100802011
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.5613321099885371,
+    "offense_std": 0.11818122540595842,
+    "defense_mean": 0.4489316849104994,
+    "defense_std": 0.11821484803526269
+  },
+  {
+    "team": "Scotland",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.38565245886114224,
+    "offense_std": 0.15014479180657372,
+    "defense_mean": 0.22329621989443058,
+    "defense_std": 0.14031875569588176
+  },
+  {
+    "team": "Hong Kong",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.374394190226728,
+    "offense_std": 0.5261725783825526
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.36210388562019885,
+    "offense_std": 0.13318758144420823,
+    "defense_mean": 0.23675361192511307,
+    "defense_std": 0.11655895603652265
+  },
+  {
+    "team": "Saracens",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.3595533823239792,
+    "offense_std": 0.1414535616237924
+  },
+  {
+    "team": "Samoa",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.352813536173526,
+    "offense_std": 0.39425607747326286
+  },
+  {
+    "team": "South Africa",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.3473605029841349,
+    "offense_std": 0.24478838533646727,
+    "defense_mean": 0.22795017587386382,
+    "defense_std": 0.1644910487170018
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.3195704755632134,
+    "offense_std": 0.14742734516918252,
+    "defense_mean": 0.11944751530509097,
+    "defense_std": 0.1060815360518807
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.31757537425286453,
+    "offense_std": 0.41552636516295005,
+    "defense_mean": 0.041416415553538866,
+    "defense_std": 0.19080789412379787
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.3075810069256627,
+    "offense_std": 0.13127800844024728,
+    "defense_mean": 0.10382402688341044,
+    "defense_std": 0.10909399754171649
+  },
+  {
+    "team": "Ireland",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.28737128562894115,
+    "offense_std": 0.20767643592428678,
+    "defense_mean": 0.4405034367384072,
+    "defense_std": 0.15242327715025955
+  },
+  {
+    "team": "New Zealand",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.27593534466342284,
+    "offense_std": 0.22998078723586646,
+    "defense_mean": 0.2535725204006671,
+    "defense_std": 0.16041435987386046
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.2748655031697936,
+    "offense_std": 0.14757796915301613,
+    "defense_mean": 0.07539786047052306,
+    "defense_std": 0.11143903300131011
+  },
+  {
+    "team": "Ospreys",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.2747256589214179,
+    "offense_std": 0.1460797672932761
+  },
+  {
+    "team": "Harlequins",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.2503524722521298,
+    "offense_std": 0.1490710350104098
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.2453881538260829,
+    "offense_std": 0.12470543398012053,
+    "defense_mean": 0.06210727897535453,
+    "defense_std": 0.1050493048846523
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.2424238461219631,
+    "offense_std": 0.16485686652122092
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.23119194961131087,
+    "offense_std": 0.12807195694586343,
+    "defense_mean": 0.201641442372309,
+    "defense_std": 0.10767588628710001
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.23061259400026943,
+    "offense_std": 0.10498284126318065,
+    "defense_mean": 0.11893329614067939,
+    "defense_std": 0.10180659101759826
+  },
+  {
+    "team": "Portugal",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.20349271665779947,
+    "offense_std": 0.2987766133719063
+  },
+  {
+    "team": "",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.15524566664259032,
+    "offense_std": 0.21342076537028745,
+    "defense_mean": 0.18277728618173822,
+    "defense_std": 0.13795047003048577
+  },
+  {
+    "team": "Wales",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.12321322161645135,
+    "offense_std": 0.24308024123648622
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.1003632872568755,
+    "offense_std": 0.15481984771428672
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.018772207662676413,
+    "offense_std": 0.16036168381659588,
+    "defense_mean": 0.0655182910582535,
+    "defense_std": 0.10987661039369534
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": 0.004380740334931554,
+    "offense_std": 0.1462976949979508
+  },
+  {
+    "team": "Japan",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.019850728874524656,
+    "offense_std": 0.28075796045030377
+  },
+  {
+    "team": "Chile",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.03074884152060478,
+    "offense_std": 0.3732540099898371
+  },
+  {
+    "team": "Brazil",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.040461779304836715,
+    "offense_std": 0.6110135496272289
+  },
+  {
+    "team": "United States",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.042162805235384584,
+    "offense_std": 0.2834488972948724,
+    "defense_mean": 0.045878850958517264,
+    "defense_std": 0.16694308062484955
+  },
+  {
+    "team": "Scarlets",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.09384139771679707,
+    "offense_std": 0.15004045029744165,
+    "defense_mean": 0.11316524632100601,
+    "defense_std": 0.10753191130689836
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.09471537412048749,
+    "offense_std": 0.15027873539228748,
+    "defense_mean": 0.08938845078648042,
+    "defense_std": 0.10649882395006112
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.12649366454429986,
+    "offense_std": 0.181674923011432
+  },
+  {
+    "team": "Uruguay",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.135830874371192,
+    "offense_std": 0.311927319932617
+  },
+  {
+    "team": "Vannes",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.1491380704707427,
+    "offense_std": 0.13153982414977922
+  },
+  {
+    "team": "Grenoble",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.17165854560151972,
+    "offense_std": 0.12692066894957293,
+    "defense_mean": 0.13200599128167953,
+    "defense_std": 0.11818192243202358
+  },
+  {
+    "team": "Tonga",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.19752986973614564,
+    "offense_std": 0.3349388623351139
+  },
+  {
+    "team": "Clermont",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.20011989028365731,
+    "offense_std": 0.13039415787943506,
+    "defense_mean": 0.19229797050399983,
+    "defense_std": 0.1021017677056571
+  },
+  {
+    "team": "Colomiers",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.20227456663025983,
+    "offense_std": 0.13471760705832408,
+    "defense_mean": 0.05654538460559168,
+    "defense_std": 0.11479856649932361
+  },
+  {
+    "team": "La Rochelle",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.20359037218515932,
+    "offense_std": 0.14326409090695108,
+    "defense_mean": 0.2615646527055669,
+    "defense_std": 0.11134361728620745
+  },
+  {
+    "team": "Fiji",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.22687709020290348,
+    "offense_std": 0.3230319545141166
+  },
+  {
+    "team": "England",
+    "season": "2024-2025",
+    "score_type": "conversions",
+    "offense_mean": -0.2381268024777004,
+    "offense_std": 0.19616514945625127,
+    "defense_mean": 0.21530775632776292,
+    "defense_std": 0.1409493260981126
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.3736575797214827,
+    "offense_std": 0.03764129951297774,
+    "defense_mean": 0.3201379923535948,
+    "defense_std": 0.11140511578261737
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.30803923711380876,
+    "offense_std": 0.037975406753768086,
+    "defense_mean": 0.14483251333354621,
+    "defense_std": 0.10376331017398327
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.30582636878169395,
+    "offense_std": 0.14604125087669453,
+    "defense_mean": 0.039144984711864575,
+    "defense_std": 0.1814034434964146
+  },
+  {
+    "team": "Coventry",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.304561619076128,
+    "offense_std": 0.03609686851885593
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.27196353520678607,
+    "offense_std": 0.038386929206906374,
+    "defense_mean": 0.12363534291779907,
+    "defense_std": 0.09776307161754766
+  },
+  {
+    "team": "South Africa",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.2589411866602662,
+    "offense_std": 0.05238529641155074,
+    "defense_mean": 0.3720165781672152,
+    "defense_std": 0.15433806985365484
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.2576860875943204,
+    "offense_std": 0.04298078136694493
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.2488276656775355,
+    "offense_std": 0.03646044891687553
+  },
+  {
+    "team": "Ampthill",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.24845190455574884,
+    "offense_std": 0.04083899920553086
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.24654606936156673,
+    "offense_std": 0.042435139532117194,
+    "defense_mean": 0.26703918488614836,
+    "defense_std": 0.1045682386364183
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.2413492279511427,
+    "offense_std": 0.04190868152284257,
+    "defense_mean": 0.04544268153705367,
+    "defense_std": 0.09806140919616826
+  },
+  {
+    "team": "Toulouse",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.23917081921810404,
+    "offense_std": 0.032197564193651905,
+    "defense_mean": 0.173915530979069,
+    "defense_std": 0.09977394308811188
+  },
+  {
+    "team": "New Zealand",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.22796574581381024,
+    "offense_std": 0.07130679803432824,
+    "defense_mean": 0.19406309897286153,
+    "defense_std": 0.15574816190949295
+  },
+  {
+    "team": "Argentina",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.2172227911508532,
+    "offense_std": 0.07221442825827407,
+    "defense_mean": 0.13998518426901937,
+    "defense_std": 0.15161447305770603
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.20072741441522313,
+    "offense_std": 0.03759135634981788,
+    "defense_mean": 0.13675803529697242,
+    "defense_std": 0.09296100192978474
+  },
+  {
+    "team": "Ireland",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1931447304289785,
+    "offense_std": 0.05686272566696673,
+    "defense_mean": 0.2146603938010033,
+    "defense_std": 0.13833892597552652
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.18551918565479966,
+    "offense_std": 0.04196761613565204,
+    "defense_mean": 0.12232406407688798,
+    "defense_std": 0.10172927057827451
+  },
+  {
+    "team": "Saracens",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1849806856645763,
+    "offense_std": 0.042001933032947004,
+    "defense_mean": 0.13783637350521416,
+    "defense_std": 0.10230630581601398
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.18285843943052651,
+    "offense_std": 0.0412930964899517,
+    "defense_mean": 0.21684895799061354,
+    "defense_std": 0.11081418564230529
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1723093707536105,
+    "offense_std": 0.04100628510999708,
+    "defense_mean": 0.06360796143875255,
+    "defense_std": 0.10574659009101486
+  },
+  {
+    "team": "Uruguay",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.15677568516469978,
+    "offense_std": 0.08213769372983333
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1548696134230714,
+    "offense_std": 0.041501296367268195,
+    "defense_mean": 0.08777420109426161,
+    "defense_std": 0.1007130338440095
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.14962214390864903,
+    "offense_std": 0.03597523166202782,
+    "defense_mean": 0.20850918354474118,
+    "defense_std": 0.1091245436126838
+  },
+  {
+    "team": "Vannes",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1323166848291672,
+    "offense_std": 0.03686125725871129,
+    "defense_mean": 0.23502055031687402,
+    "defense_std": 0.11767425857882453
+  },
+  {
+    "team": "Connacht Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.13218578601399641,
+    "offense_std": 0.04143945358500315,
+    "defense_mean": 0.13830126465633505,
+    "defense_std": 0.10528387132687786
+  },
+  {
+    "team": "Ospreys",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.12043518736326977,
+    "offense_std": 0.048543103609705325
+  },
+  {
+    "team": "Scotland",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.11949992863333207,
+    "offense_std": 0.054794871731295,
+    "defense_mean": 0.21107795081874986,
+    "defense_std": 0.13687671101889268
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.11806614983201069,
+    "offense_std": 0.043107202965671006,
+    "defense_mean": 0.11998351805882455,
+    "defense_std": 0.09743580531738565
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.1118647916202618,
+    "offense_std": 0.1080307450700808
+  },
+  {
+    "team": "Harlequins",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.10845554841071504,
+    "offense_std": 0.042257073538481855
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.10622757242925605,
+    "offense_std": 0.04295970844390313
+  },
+  {
+    "team": "Caldy",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.10242119243125525,
+    "offense_std": 0.05119859647961707
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.10043665889978061,
+    "offense_std": 0.03435349917431383,
+    "defense_mean": 0.08248590742376954,
+    "defense_std": 0.09389577188855178
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.09823621078213879,
+    "offense_std": 0.04978134103693392
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.09199515654599438,
+    "offense_std": 0.04850891571975717,
+    "defense_mean": 0.16165580114795886,
+    "defense_std": 0.10768176600866881
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.08875734309642672,
+    "offense_std": 0.04486672786598891,
+    "defense_mean": 0.08818481620539538,
+    "defense_std": 0.09848365832346709
+  },
+  {
+    "team": "Chile",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.08488936646376646,
+    "offense_std": 0.13215377682418275
+  },
+  {
+    "team": "England",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.0777006065847305,
+    "offense_std": 0.05400286955523052,
+    "defense_mean": 0.2507897536868887,
+    "defense_std": 0.13187182623488905
+  },
+  {
+    "team": "Hartpury",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.075504179239203,
+    "offense_std": 0.040183810958880045,
+    "defense_mean": 0.11611772052025071,
+    "defense_std": 0.09850239414955189
+  },
+  {
+    "team": "Stade Francais",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.07441170434292955,
+    "offense_std": 0.032696698044092073,
+    "defense_mean": 0.1020601587339928,
+    "defense_std": 0.09816466045720885
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.0681155042635078,
+    "offense_std": 0.03996671410714642
+  },
+  {
+    "team": "Australia",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.05772155304109842,
+    "offense_std": 0.08124773633512523
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.05384438439672524,
+    "offense_std": 0.12702140188012964
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.048963576587600185,
+    "offense_std": 0.044123803714925136,
+    "defense_mean": 0.09957699942083047,
+    "defense_std": 0.10719224623478958
+  },
+  {
+    "team": "Fiji",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.04538201826968041,
+    "offense_std": 0.09745960077073854,
+    "defense_mean": 0.057922856105329254,
+    "defense_std": 0.15038476705619758
+  },
+  {
+    "team": "Scarlets",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.04252167245080948,
+    "offense_std": 0.05349252622254332
+  },
+  {
+    "team": "Clermont",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.04052263553773661,
+    "offense_std": 0.038338200284207695
+  },
+  {
+    "team": "",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.040262049935359326,
+    "offense_std": 0.0902978752130375
+  },
+  {
+    "team": "Racing 92",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.035003020165965515,
+    "offense_std": 0.03805734922461324
+  },
+  {
+    "team": "France",
+    "season": "2025-2026",
+    "score_type": "tries",
+    "offense_mean": 0.015564409642179172,
+    "offense_std": 0.053874740344845615,
+    "defense_mean": 0.17226654685891296,
+    "defense_std": 0.13089803898940527
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.00428210616718138,
+    "offense_std": 0.004800119694178191,
+    "defense_mean": 0.2943219629037001,
+    "defense_std": 0.10242137183904777
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0035342580533185585,
+    "offense_std": 0.004016633329967885,
+    "defense_mean": 0.13315317342754837,
+    "defense_std": 0.09539580386341869
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.003506775806222779,
+    "offense_std": 0.004287072073929872,
+    "defense_mean": 0.035988320703610854,
+    "defense_std": 0.1667750121590825
+  },
+  {
+    "team": "Coventry",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.003471075809895671,
+    "offense_std": 0.0037030368588833284
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.003112807723817029,
+    "offense_std": 0.0035476088293215314,
+    "defense_mean": 0.11366534957102858,
+    "defense_std": 0.08987942645117425
+  },
+  {
+    "team": "South Africa",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0029720067793900483,
+    "offense_std": 0.0034816164761833296,
+    "defense_mean": 0.3420170430692187,
+    "defense_std": 0.14189219884881246
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002929250772727832,
+    "offense_std": 0.0032673279651844593
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002853824066924926,
+    "offense_std": 0.003267756399670071
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002834094624756027,
+    "offense_std": 0.0032180773249902857,
+    "defense_mean": 0.24550506014633158,
+    "defense_std": 0.09613582263881996
+  },
+  {
+    "team": "Ampthill",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002831431441482666,
+    "offense_std": 0.0031882801242958778
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002756081269293813,
+    "offense_std": 0.0029742677203325536,
+    "defense_mean": 0.04177816925527763,
+    "defense_std": 0.09015370599263713
+  },
+  {
+    "team": "Toulouse",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0027362800166190917,
+    "offense_std": 0.003108903561067178,
+    "defense_mean": 0.15989092728694976,
+    "defense_std": 0.09172814060725559
+  },
+  {
+    "team": "New Zealand",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002612179946805708,
+    "offense_std": 0.003271069767443463,
+    "defense_mean": 0.17841378899440707,
+    "defense_std": 0.14318858063311138
+  },
+  {
+    "team": "Argentina",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0025105161417411713,
+    "offense_std": 0.003032360082986994,
+    "defense_mean": 0.12869673451936742,
+    "defense_std": 0.13938823376410464
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0022930957579386114,
+    "offense_std": 0.0026349399301507695,
+    "defense_mean": 0.125729823866081,
+    "defense_std": 0.08546459718923015
+  },
+  {
+    "team": "Ireland",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0022008382292863764,
+    "offense_std": 0.002804660991623006,
+    "defense_mean": 0.19735011142136027,
+    "defense_std": 0.12718323101787674
+  },
+  {
+    "team": "Saracens",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002109746789569606,
+    "offense_std": 0.0023662100800656716,
+    "defense_mean": 0.1267212045384919,
+    "defense_std": 0.09405629279994215
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.002106328759705417,
+    "offense_std": 0.002304116714070909,
+    "defense_mean": 0.11245981267260033,
+    "defense_std": 0.09352578986716786
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0020845321042890284,
+    "offense_std": 0.002326368329263733,
+    "defense_mean": 0.19936218909914838,
+    "defense_std": 0.10187809449306053
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001969011710201862,
+    "offense_std": 0.0021869951674249226,
+    "defense_mean": 0.058478595212400494,
+    "defense_std": 0.09721915145761321
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0017923280981870999,
+    "offense_std": 0.002399521242691926,
+    "defense_mean": 0.08069606162155661,
+    "defense_std": 0.09259150278613504
+  },
+  {
+    "team": "Uruguay",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0017886204299917864,
+    "offense_std": 0.0023983516831945694
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0017044127466050501,
+    "offense_std": 0.001993024056114114,
+    "defense_mean": 0.19169493671514495,
+    "defense_std": 0.10032470573371108
+  },
+  {
+    "team": "Vannes",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001527224875429304,
+    "offense_std": 0.0018477629865874614,
+    "defense_mean": 0.21606841844491048,
+    "defense_std": 0.10818496896770527
+  },
+  {
+    "team": "Connacht Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0015128412759083118,
+    "offense_std": 0.0018293636203354062,
+    "defense_mean": 0.12714860671943456,
+    "defense_std": 0.09679374648167796
+  },
+  {
+    "team": "Ospreys",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001375285569944039,
+    "offense_std": 0.001671362574552347
+  },
+  {
+    "team": "Scotland",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0013559127306910232,
+    "offense_std": 0.001591060822202526,
+    "defense_mean": 0.19405655777977035,
+    "defense_std": 0.12583892954006817
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0013311274225297593,
+    "offense_std": 0.0016241258293332075,
+    "defense_mean": 0.11030800902930747,
+    "defense_std": 0.08957855100946947
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001269842835271059,
+    "offense_std": 0.002541061398348846
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001234461815465792,
+    "offense_std": 0.0015637813856767871
+  },
+  {
+    "team": "Harlequins",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.001232729432077802,
+    "offense_std": 0.0015546049730801636
+  },
+  {
+    "team": "Caldy",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0011509113755314325,
+    "offense_std": 0.001374595829340473
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0011449648045085883,
+    "offense_std": 0.0013130370740682413,
+    "defense_mean": 0.07583421763338259,
+    "defense_std": 0.08632398700143286
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0011439183678413531,
+    "offense_std": 0.0016198554334732286
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0010539090345482555,
+    "offense_std": 0.0013547724715806725,
+    "defense_mean": 0.1486198259658167,
+    "defense_std": 0.09899827417422853
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0010140867295038933,
+    "offense_std": 0.00137620972208449,
+    "defense_mean": 0.0810735645996267,
+    "defense_std": 0.09054190481611112
+  },
+  {
+    "team": "Chile",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0009929053758309563,
+    "offense_std": 0.0024463190204521827
+  },
+  {
+    "team": "England",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0009158534979157796,
+    "offense_std": 0.0015920678911121695,
+    "defense_mean": 0.23056598824338698,
+    "defense_std": 0.12123764025570302
+  },
+  {
+    "team": "Hartpury",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.000869522958006177,
+    "offense_std": 0.0011234098823393842,
+    "defense_mean": 0.10675395063287489,
+    "defense_std": 0.09055912977922573
+  },
+  {
+    "team": "Stade Francais",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.000836220652830606,
+    "offense_std": 0.0009624312991289296,
+    "defense_mean": 0.09382999509684588,
+    "defense_std": 0.09024863103917188
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0007784714376036822,
+    "offense_std": 0.001061647236140994
+  },
+  {
+    "team": "Australia",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0006268597544155104,
+    "offense_std": 0.0015458316774547261
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0006000244153919685,
+    "offense_std": 0.002373025108539305
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0005593910194100894,
+    "offense_std": 0.0009344732916430763,
+    "defense_mean": 0.09154707853989644,
+    "defense_std": 0.09854822943049442
+  },
+  {
+    "team": "Scarlets",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0005169625302461356,
+    "offense_std": 0.0010977814876021264
+  },
+  {
+    "team": "Fiji",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0005161073470859139,
+    "offense_std": 0.001650159037638777,
+    "defense_mean": 0.05325193857990899,
+    "defense_std": 0.13825769164538412
+  },
+  {
+    "team": "",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0004696583163996759,
+    "offense_std": 0.0015183269156309439
+  },
+  {
+    "team": "Clermont",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.0004594193429887325,
+    "offense_std": 0.0007580194039732937
+  },
+  {
+    "team": "Racing 92",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.00038246929452821326,
+    "offense_std": 0.0006966151788485424
+  },
+  {
+    "team": "France",
+    "season": "2025-2026",
+    "score_type": "penalties",
+    "offense_mean": 0.00018586843112655853,
+    "offense_std": 0.0008939548943999656,
+    "defense_mean": 0.1583749177703242,
+    "defense_std": 0.12034237952318486
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 1.1686200427716642,
+    "offense_std": 0.1097824328098306,
+    "defense_mean": 0.3308269810512069,
+    "defense_std": 0.11512478683665836
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.9635652697233985,
+    "offense_std": 0.11468717625791727,
+    "defense_mean": 0.14966828145555927,
+    "defense_std": 0.10722783133725534
+  },
+  {
+    "team": "All Blacks XV",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.9562093860122567,
+    "offense_std": 0.4537403117379719,
+    "defense_mean": 0.04045198453427601,
+    "defense_std": 0.18746026712732966
+  },
+  {
+    "team": "Coventry",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.9524391475401479,
+    "offense_std": 0.10655289784917575
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.8503903534894721,
+    "offense_std": 0.11422394081400529,
+    "defense_mean": 0.12776336525391094,
+    "defense_std": 0.10102725266610471
+  },
+  {
+    "team": "South Africa",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.8098705040895883,
+    "offense_std": 0.16120132126084544,
+    "defense_mean": 0.38443772496744066,
+    "defense_std": 0.1594912160708484
+  },
+  {
+    "team": "Bristol Bears",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.8060460436059507,
+    "offense_std": 0.13187083258510887
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7781926728072764,
+    "offense_std": 0.1102684620055511
+  },
+  {
+    "team": "Ampthill",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7768213921128218,
+    "offense_std": 0.12302479448825163
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7711462678298592,
+    "offense_std": 0.13039079769927647,
+    "defense_mean": 0.27595527387665686,
+    "defense_std": 0.10805963530788626
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7548148978131566,
+    "offense_std": 0.12818629429170297,
+    "defense_mean": 0.046959953216580454,
+    "defense_std": 0.10133555134613215
+  },
+  {
+    "team": "Toulouse",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7480034624029099,
+    "offense_std": 0.09689824998168242,
+    "defense_mean": 0.17972234300818,
+    "defense_std": 0.1031052645040562
+  },
+  {
+    "team": "New Zealand",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.7130206940331567,
+    "offense_std": 0.2218953499026616,
+    "defense_mean": 0.20054261193629996,
+    "defense_std": 0.16094838925547303
+  },
+  {
+    "team": "Argentina",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.6796117210725237,
+    "offense_std": 0.22472678775326493,
+    "defense_mean": 0.14465910641579144,
+    "defense_std": 0.15667668194142456
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.6282198263048416,
+    "offense_std": 0.11720760821088491,
+    "defense_mean": 0.14132420716195424,
+    "defense_std": 0.09606484815447339
+  },
+  {
+    "team": "Ireland",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.6039936242784628,
+    "offense_std": 0.17582313432841695,
+    "defense_mean": 0.2218276234893483,
+    "defense_std": 0.1429578817118354
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.5803946626562243,
+    "offense_std": 0.12999607807271588,
+    "defense_mean": 0.12640830452817342,
+    "defense_std": 0.10512587782077376
+  },
+  {
+    "team": "Saracens",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.5786380043567697,
+    "offense_std": 0.13036582267347943,
+    "defense_mean": 0.1424385496720768,
+    "defense_std": 0.1057221795101113
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.5719874506036519,
+    "offense_std": 0.12804001627855377,
+    "defense_mean": 0.22408926097374157,
+    "defense_std": 0.11451412631213168
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.5389649758316819,
+    "offense_std": 0.126871733989192,
+    "defense_mean": 0.06573174804682862,
+    "defense_std": 0.10927733037580226
+  },
+  {
+    "team": "Uruguay",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.4902173794476805,
+    "offense_std": 0.2552745874783261
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.48439249178029303,
+    "offense_std": 0.128942609084222,
+    "defense_mean": 0.09070486682543856,
+    "defense_std": 0.10407571027159108
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.4683603591603737,
+    "offense_std": 0.11297868348463133,
+    "defense_mean": 0.21547103237084428,
+    "defense_std": 0.11276806934586109
+  },
+  {
+    "team": "Vannes",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.41375871149332455,
+    "offense_std": 0.11428747058776391,
+    "defense_mean": 0.2428675789921485,
+    "defense_std": 0.12160324810831351
+  },
+  {
+    "team": "Connacht Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.4135820885702074,
+    "offense_std": 0.12900299109938815,
+    "defense_mean": 0.1429189629304726,
+    "defense_std": 0.10879916203754991
+  },
+  {
+    "team": "Ospreys",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.37682145167121833,
+    "offense_std": 0.1515394033710846
+  },
+  {
+    "team": "Scotland",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.3739122097449484,
+    "offense_std": 0.1712409445765859,
+    "defense_mean": 0.21812556742316933,
+    "defense_std": 0.14144684531095508
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.3693178254709712,
+    "offense_std": 0.1345470034276155,
+    "defense_mean": 0.12398961074092621,
+    "defense_std": 0.10068905937237413
+  },
+  {
+    "team": "Emirates Lions",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.34911835920420936,
+    "offense_std": 0.3376673193626943
+  },
+  {
+    "team": "Harlequins",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.3393486357355796,
+    "offense_std": 0.13189906978031896
+  },
+  {
+    "team": "Sale Sharks",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.33219392101631,
+    "offense_std": 0.13359764762880402
+  },
+  {
+    "team": "Caldy",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.32076143085066483,
+    "offense_std": 0.1605115109015501
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.3140743239637906,
+    "offense_std": 0.10652329010444468,
+    "defense_mean": 0.08524000394846779,
+    "defense_std": 0.09703082885911493
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.3071933213205545,
+    "offense_std": 0.15525044863166443
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.2876261358079824,
+    "offense_std": 0.15108531382494392,
+    "defense_mean": 0.16705327683858337,
+    "defense_std": 0.11127711928537151
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.2775164180337165,
+    "offense_std": 0.1395769528741283,
+    "defense_mean": 0.0911291918378862,
+    "defense_std": 0.10177189881932261
+  },
+  {
+    "team": "Chile",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.26590189259428076,
+    "offense_std": 0.4141933988376585
+  },
+  {
+    "team": "England",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.24294174827458506,
+    "offense_std": 0.1682969769440646,
+    "defense_mean": 0.2591632954303353,
+    "defense_std": 0.1362748539723819
+  },
+  {
+    "team": "Hartpury",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.23612603379396385,
+    "offense_std": 0.1253488916029857,
+    "defense_mean": 0.1199947392805312,
+    "defense_std": 0.10179126021012636
+  },
+  {
+    "team": "Stade Francais",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.23262022447676836,
+    "offense_std": 0.10155025959253257,
+    "defense_mean": 0.10546781389907905,
+    "defense_std": 0.10144225003168533
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.21294946077889185,
+    "offense_std": 0.12416976121760818
+  },
+  {
+    "team": "Australia",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.18009220828284825,
+    "offense_std": 0.2534811701446483
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.16808355794139454,
+    "offense_std": 0.39641574673364127
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.1532503503720077,
+    "offense_std": 0.1381096491180087,
+    "defense_mean": 0.10290174514540452,
+    "defense_std": 0.11077125508672786
+  },
+  {
+    "team": "Fiji",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.1424618495684715,
+    "offense_std": 0.30464968243893703,
+    "defense_mean": 0.05985682448468787,
+    "defense_std": 0.1554059176654674
+  },
+  {
+    "team": "Scarlets",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.1329471188852221,
+    "offense_std": 0.16716671685923787
+  },
+  {
+    "team": "Clermont",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.1266929419130816,
+    "offense_std": 0.11967563527199694
+  },
+  {
+    "team": "",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.12634162572405627,
+    "offense_std": 0.2826658839944372
+  },
+  {
+    "team": "Racing 92",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.10946064781634943,
+    "offense_std": 0.11905036397098671
+  },
+  {
+    "team": "France",
+    "season": "2025-2026",
+    "score_type": "conversions",
+    "offense_mean": 0.04867769567332988,
+    "offense_std": 0.16817985826317194,
+    "defense_mean": 0.17801830146577538,
+    "defense_std": 0.13526855324487003
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.3906920221532715,
+    "offense_std": 0.07319014858016983,
+    "defense_mean": 0.08294289802915795,
+    "defense_std": 0.16100038347346735
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.3838933621138865,
+    "offense_std": 0.06833874262602072,
+    "defense_mean": 0.06918607569780202,
+    "defense_std": 0.15958707477092698
+  },
+  {
+    "team": "Ampthill",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.32483637633395185,
+    "offense_std": 0.07689479377247374
+  },
+  {
+    "team": "Coventry",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.3103754527864704,
+    "offense_std": 0.06781203164453699
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.30920489379946764,
+    "offense_std": 0.07868055135690051
+  },
+  {
+    "team": "Caldy",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.30582887735908165,
+    "offense_std": 0.07788645426595274
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.2629181833450472,
+    "offense_std": 0.08358461333760189,
+    "defense_mean": 0.04102994335432387,
+    "defense_std": 0.15295026297489137
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.23763231458914807,
+    "offense_std": 0.07674636494580445,
+    "defense_mean": 0.12123007554583035,
+    "defense_std": 0.15570366878018926
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.2371997420575063,
+    "offense_std": 0.07809241229565742,
+    "defense_mean": 0.03166077507265398,
+    "defense_std": 0.15564384777947268
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.23685154328686853,
+    "offense_std": 0.08518268966249982
+  },
+  {
+    "team": "Scarlets",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.22770985144652972,
+    "offense_std": 0.07847399488305909
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.22604804041351484,
+    "offense_std": 0.06185991086768325,
+    "defense_mean": 0.03403615931717667,
+    "defense_std": 0.160351340908906
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.2029913484183858,
+    "offense_std": 0.06733693814303227,
+    "defense_mean": -0.024639685927048748,
+    "defense_std": 0.1525451071541414
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.1994528741801971,
+    "offense_std": 0.0908461126976065
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.1984425588132075,
+    "offense_std": 0.07573783809120278
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.18372117245296937,
+    "offense_std": 0.07764835432175951,
+    "defense_mean": 0.1798115412324225,
+    "defense_std": 0.15197134439246407
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.16782429198459523,
+    "offense_std": 0.08006876403668406,
+    "defense_mean": -0.01214503411287995,
+    "defense_std": 0.15297403028825643
+  },
+  {
+    "team": "Toulouse",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.15817832390800388,
+    "offense_std": 0.05919076890025377,
+    "defense_mean": 0.025036763807457642,
+    "defense_std": 0.13401429076765867
+  },
+  {
+    "team": "Oyonnax",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.15759460720833393,
+    "offense_std": 0.057140285278919914,
+    "defense_mean": 0.08504302696185574,
+    "defense_std": 0.14934227814419965
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.15052791392931053,
+    "offense_std": 0.0698556296463875,
+    "defense_mean": 0.10768527270176866,
+    "defense_std": 0.15651071923264395
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.15034079506284329,
+    "offense_std": 0.07794919760123137
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.14565723171953274,
+    "offense_std": 0.09221209369072696,
+    "defense_mean": 0.09515616669173692,
+    "defense_std": 0.14676006860749227
+  },
+  {
+    "team": "Ospreys",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.14300646876874065,
+    "offense_std": 0.09275979023735645,
+    "defense_mean": 0.011741893479827637,
+    "defense_std": 0.15175483396495731
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.14072180266287204,
+    "offense_std": 0.07732993341140969,
+    "defense_mean": 0.05860196207150779,
+    "defense_std": 0.147322683573782
+  },
+  {
+    "team": "Aurillac",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.14056106562388976,
+    "offense_std": 0.06037753856296588
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.13406582956526636,
+    "offense_std": 0.08466178629035218,
+    "defense_mean": 0.0010671083450672703,
+    "defense_std": 0.15130457709979908
+  },
+  {
+    "team": "Richmond",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.12350428430693984,
+    "offense_std": 0.09059588943713558
+  },
+  {
+    "team": "Harlequins",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.11102366196587891,
+    "offense_std": 0.08252355069434517,
+    "defense_mean": -0.049267034505828325,
+    "defense_std": 0.14541347941403188
+  },
+  {
+    "team": "Scotland",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.08483993434114485,
+    "offense_std": 0.08061327334180943,
+    "defense_mean": 0.07359470124698954,
+    "defense_std": 0.15797881666676705
+  },
+  {
+    "team": "England",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.06997677111925699,
+    "offense_std": 0.08476477860196614,
+    "defense_mean": 0.04799943160855155,
+    "defense_std": 0.1580474302410899
+  },
+  {
+    "team": "Ireland",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.06942741593110875,
+    "offense_std": 0.09087354457897441,
+    "defense_mean": 0.11126394097949611,
+    "defense_std": 0.15945724717082882
+  },
+  {
+    "team": "Dragons RFC",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.06715627756019547,
+    "offense_std": 0.08949420512317893,
+    "defense_mean": 0.016944376047596205,
+    "defense_std": 0.15650343923651402
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.04874401013132291,
+    "offense_std": 0.08158771890129728,
+    "defense_mean": 0.06086213405022835,
+    "defense_std": 0.15430846300005743
+  },
+  {
+    "team": "Colomiers",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.04495307222412923,
+    "offense_std": 0.06944482553111381,
+    "defense_mean": -0.01198077525906104,
+    "defense_std": 0.1427526072375577
+  },
+  {
+    "team": "Agen",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.037439672863446564,
+    "offense_std": 0.06448324331925524,
+    "defense_mean": 0.0011386861676581607,
+    "defense_std": 0.13931548207275068
+  },
+  {
+    "team": "Saracens",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.03379294100714574,
+    "offense_std": 0.08714324128440422
+  },
+  {
+    "team": "Montpellier",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.03260778559331911,
+    "offense_std": 0.060945031537511025,
+    "defense_mean": 0.18088121586502293,
+    "defense_std": 0.14201243998468144
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.028496523765201977,
+    "offense_std": 0.09174767096550794,
+    "defense_mean": 0.06288364155252715,
+    "defense_std": 0.14838680739886856
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.028475927445607715,
+    "offense_std": 0.07940590119379397
+  },
+  {
+    "team": "France",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.019027023873967527,
+    "offense_std": 0.06774465426369002,
+    "defense_mean": -0.03000247806559737,
+    "defense_std": 0.15888309029398676
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.017849303969416346,
+    "offense_std": 0.058654202554685696,
+    "defense_mean": 0.05768569357479119,
+    "defense_std": 0.13631217041798574
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.013589657758053457,
+    "offense_std": 0.08554400728414453,
+    "defense_mean": 0.10142478608271628,
+    "defense_std": 0.1571139288740467
+  },
+  {
+    "team": "Pau",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.013118509362118199,
+    "offense_std": 0.048687673219220885
+  },
+  {
+    "team": "Dax",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.006604446284714075,
+    "offense_std": 0.0605364692693438
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.003733802865319874,
+    "offense_std": 0.14033148987161317,
+    "defense_mean": -0.04636461202235082,
+    "defense_std": 0.1819569560508609
+  },
+  {
+    "team": "Narbonne",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": 0.0015525915577342766,
+    "offense_std": 0.06985030816415
+  },
+  {
+    "team": "Nissa Rugby",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": -0.0058503675966376754,
+    "offense_std": 0.07754139451971027,
+    "defense_mean": -0.04126127084621869,
+    "defense_std": 0.1475480512741356
+  },
+  {
+    "team": "Blackheath",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": -0.00902046333783285,
+    "offense_std": 0.08822999826640054,
+    "defense_mean": -0.055435792097243954,
+    "defense_std": 0.14974521743040828
+  },
+  {
+    "team": "Black Lion",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": -0.014708851322290878,
+    "offense_std": 0.15412551285005918
+  },
+  {
+    "team": "Perpignan",
+    "season": "2026-2027",
+    "score_type": "tries",
+    "offense_mean": -0.018139725300039527,
+    "offense_std": 0.06187417093727699
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.004454986238187941,
+    "offense_std": 0.0050621859968690685,
+    "defense_mean": 0.0762543563711114,
+    "defense_std": 0.1480172613809018
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0044169123019739956,
+    "offense_std": 0.005085991900444402,
+    "defense_mean": 0.06360688856476,
+    "defense_std": 0.1467179223413131
+  },
+  {
+    "team": "Ampthill",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0037252917776491256,
+    "offense_std": 0.004235241635539017
+  },
+  {
+    "team": "Coventry",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0035787160852346236,
+    "offense_std": 0.004211381398648433
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.003523952951437422,
+    "offense_std": 0.00393319561766324
+  },
+  {
+    "team": "Caldy",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.003483062029916126,
+    "offense_std": 0.004042953386308736
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002993863921612289,
+    "offense_std": 0.0035436486929192657,
+    "defense_mean": 0.03772127568206318,
+    "defense_std": 0.14061630515782628
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002729521624511001,
+    "offense_std": 0.00341233054008215,
+    "defense_mean": 0.11145404372437925,
+    "defense_std": 0.14314767544389576
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002703983750141964,
+    "offense_std": 0.0034120556565331215
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0026936364474080044,
+    "offense_std": 0.003262201879227679,
+    "defense_mean": 0.029107640108343418,
+    "defense_std": 0.14309267842768927
+  },
+  {
+    "team": "Scarlets",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002620117736484944,
+    "offense_std": 0.003079482636630299
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002553352850267395,
+    "offense_std": 0.003054541150214289,
+    "defense_mean": 0.03129147261244132,
+    "defense_std": 0.1474205578150259
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002322059959424765,
+    "offense_std": 0.0026602812182492845,
+    "defense_mean": -0.02265273382288765,
+    "defense_std": 0.14024382123122858
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0022931331869161077,
+    "offense_std": 0.003104364566838582
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0022860387410950102,
+    "offense_std": 0.002923925831779229
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.002068541531506865,
+    "offense_std": 0.00237780287832287,
+    "defense_mean": 0.16531148139959848,
+    "defense_std": 0.1397163268810069
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0019361526283684207,
+    "offense_std": 0.0028350760972023735,
+    "defense_mean": -0.011165654702073284,
+    "defense_std": 0.14063815586748823
+  },
+  {
+    "team": "Toulouse",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.001837398553066997,
+    "offense_std": 0.0023156638088762615,
+    "defense_mean": 0.023017791216820873,
+    "defense_std": 0.12320733576763016
+  },
+  {
+    "team": "Oyonnax",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.00178654252636819,
+    "offense_std": 0.002040023900073885,
+    "defense_mean": 0.07818513023921185,
+    "defense_std": 0.13729926937057443
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0017459536321228417,
+    "offense_std": 0.0027189186434718716
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0017177786017243274,
+    "offense_std": 0.0021513386749754592,
+    "defense_mean": 0.09900149808648212,
+    "defense_std": 0.14388964509136692
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0016691554798023865,
+    "offense_std": 0.0022965176996021016,
+    "defense_mean": 0.08748274316710945,
+    "defense_std": 0.1349252900315867
+  },
+  {
+    "team": "Ospreys",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0016372040817988415,
+    "offense_std": 0.002493748982781683,
+    "defense_mean": 0.010795023457796786,
+    "defense_std": 0.13951727592318555
+  },
+  {
+    "team": "Aurillac",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0015885425504655753,
+    "offense_std": 0.001881822370926983
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0015705346333814668,
+    "offense_std": 0.002032519512600003,
+    "defense_mean": 0.05387628122514098,
+    "defense_std": 0.13544253554818417
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0015349226033303045,
+    "offense_std": 0.002172041584406431,
+    "defense_mean": 0.000981056388971857,
+    "defense_std": 0.13910332791473481
+  },
+  {
+    "team": "Richmond",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0014327855999052286,
+    "offense_std": 0.0022966418169974084
+  },
+  {
+    "team": "Harlequins",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0012513583756048668,
+    "offense_std": 0.001949742441948087,
+    "defense_mean": -0.04529412518519176,
+    "defense_std": 0.13368729021866121
+  },
+  {
+    "team": "Scotland",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.000994888851576105,
+    "offense_std": 0.0017219235523084182,
+    "defense_mean": 0.06766000114850804,
+    "defense_std": 0.14523935468181057
+  },
+  {
+    "team": "England",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0007961704274217055,
+    "offense_std": 0.0018040596231179357,
+    "defense_mean": 0.04412874218842187,
+    "defense_std": 0.1453024352356933
+  },
+  {
+    "team": "Ireland",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0007751163036876075,
+    "offense_std": 0.0016114486576452643,
+    "defense_mean": 0.10229158141691891,
+    "defense_std": 0.1465985640801487
+  },
+  {
+    "team": "Dragons RFC",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0007521411707695878,
+    "offense_std": 0.0015632053318188242,
+    "defense_mean": 0.015577976177843405,
+    "defense_std": 0.14388295215643865
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0005661401702196784,
+    "offense_std": 0.001433411675469315,
+    "defense_mean": 0.05595419221716797,
+    "defense_std": 0.14186497950129914
+  },
+  {
+    "team": "Colomiers",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0004954322415215792,
+    "offense_std": 0.0013103288812770229,
+    "defense_mean": -0.01101464173443123,
+    "defense_std": 0.13124099162017822
+  },
+  {
+    "team": "Agen",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0004086256949192955,
+    "offense_std": 0.0011159243368729205,
+    "defense_mean": 0.0010468621532000988,
+    "defense_std": 0.12808103732105097
+  },
+  {
+    "team": "Saracens",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0003746069469847197,
+    "offense_std": 0.0015322025411262554
+  },
+  {
+    "team": "Montpellier",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0003729155420659135,
+    "offense_std": 0.0011387283354769805,
+    "defense_mean": 0.166294897129861,
+    "defense_std": 0.13056051168981436
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0003718582756342434,
+    "offense_std": 0.0017324531476876086,
+    "defense_mean": 0.057812684712004236,
+    "defense_std": 0.1364208480898153
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.0003105845253301818,
+    "offense_std": 0.001356772051839433
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.00021748837274550677,
+    "offense_std": 0.0011498879313184824,
+    "defense_mean": 0.05303390091120864,
+    "defense_std": 0.12531991367264098
+  },
+  {
+    "team": "France",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.00020329514977908465,
+    "offense_std": 0.0013074593188477754,
+    "defense_mean": -0.02758306869897705,
+    "defense_std": 0.1460707073963344
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.00019899669612166734,
+    "offense_std": 0.0017142107222787187,
+    "defense_mean": 0.09324585909810293,
+    "defense_std": 0.14444421171557453
+  },
+  {
+    "team": "Pau",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 0.00013622145250796617,
+    "offense_std": 0.0008536959682359025
+  },
+  {
+    "team": "Dax",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 6.355678914466972e-05,
+    "offense_std": 0.0009931371545606406
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 1.5610746251929413e-05,
+    "offense_std": 0.0022743900967376702,
+    "defense_mean": -0.04262575497323192,
+    "defense_std": 0.16728388928522034
+  },
+  {
+    "team": "Narbonne",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": 8.691012483432613e-06,
+    "offense_std": 0.0010816403254722503
+  },
+  {
+    "team": "Nissa Rugby",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": -4.2923865390711635e-05,
+    "offense_std": 0.001245756971549514,
+    "defense_mean": -0.03793394885149091,
+    "defense_std": 0.13564972952555465
+  },
+  {
+    "team": "Blackheath",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": -9.503690443356263e-05,
+    "offense_std": 0.0015440732280111863,
+    "defense_mean": -0.05096543220387638,
+    "defense_std": 0.1376697155046806
+  },
+  {
+    "team": "Black Lion",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": -0.00010222015768920008,
+    "offense_std": 0.002744352128621016
+  },
+  {
+    "team": "Perpignan",
+    "season": "2026-2027",
+    "score_type": "penalties",
+    "offense_mean": -0.0002259882037687817,
+    "offense_std": 0.001100388407227666
+  },
+  {
+    "team": "Ealing Trailfinders",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 1.2215697709960927,
+    "offense_std": 0.22257023796854072,
+    "defense_mean": 0.08571225287224567,
+    "defense_std": 0.16637597562548603
+  },
+  {
+    "team": "Worcester Warriors",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 1.2011872152369056,
+    "offense_std": 0.21249679817673103,
+    "defense_mean": 0.07149610824260888,
+    "defense_std": 0.16491547839453438
+  },
+  {
+    "team": "Ampthill",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 1.0160392264383553,
+    "offense_std": 0.2378997138933046
+  },
+  {
+    "team": "Coventry",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.9709805312104102,
+    "offense_std": 0.2102192406410719
+  },
+  {
+    "team": "Cornish Pirates",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.9670707616835155,
+    "offense_std": 0.2434962750340109
+  },
+  {
+    "team": "Caldy",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.9565309397871606,
+    "offense_std": 0.24081453986426926
+  },
+  {
+    "team": "Doncaster Knights",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.8227574092673803,
+    "offense_std": 0.26097198945139277,
+    "defense_mean": 0.04239987947953579,
+    "defense_std": 0.15805707213620304
+  },
+  {
+    "team": "Gloucester Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.7430655657279883,
+    "offense_std": 0.237662024901264,
+    "defense_mean": 0.125277789151433,
+    "defense_std": 0.16090241055879673
+  },
+  {
+    "team": "Glasgow Warriors",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.7419307924150736,
+    "offense_std": 0.24362000682198665,
+    "defense_mean": 0.03271788692751757,
+    "defense_std": 0.1608405922131357
+  },
+  {
+    "team": "Exeter Chiefs",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.7406343981409356,
+    "offense_std": 0.26403241467172833
+  },
+  {
+    "team": "Scarlets",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.712755069803258,
+    "offense_std": 0.24546604660162083
+  },
+  {
+    "team": "Vodacom Bulls",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.7070247416599565,
+    "offense_std": 0.1920273663025395,
+    "defense_mean": 0.03517258214402309,
+    "defense_std": 0.1657052623788983
+  },
+  {
+    "team": "Northampton Saints",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.6352869143401276,
+    "offense_std": 0.2104226403251069,
+    "defense_mean": -0.02546237280170126,
+    "defense_std": 0.1576383886927023
+  },
+  {
+    "team": "Nottingham Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.6232346430497626,
+    "offense_std": 0.28174115232743513
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.6203199150381549,
+    "offense_std": 0.23503355041814056
+  },
+  {
+    "team": "Leinster Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.5748096056558869,
+    "offense_std": 0.24261578290402427,
+    "defense_mean": 0.18581521332958081,
+    "defense_std": 0.1570454687431213
+  },
+  {
+    "team": "Ulster Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.5246020064571559,
+    "offense_std": 0.2491390505411564,
+    "defense_mean": -0.012550540911402288,
+    "defense_std": 0.15808163300906455
+  },
+  {
+    "team": "Toulouse",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.4948400709196631,
+    "offense_std": 0.18403890861509944,
+    "defense_mean": 0.02587270859300216,
+    "defense_std": 0.1384888525927097
+  },
+  {
+    "team": "Oyonnax",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.49258186593606346,
+    "offense_std": 0.17660880775921717,
+    "defense_mean": 0.08788250236220717,
+    "defense_std": 0.1543286214126856
+  },
+  {
+    "team": "DHL Stormers",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.4709342402814382,
+    "offense_std": 0.21776960803110487,
+    "defense_mean": 0.11128074306236564,
+    "defense_std": 0.16173640736991762
+  },
+  {
+    "team": "Bath Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.4705626845148062,
+    "offense_std": 0.24315114555222064
+  },
+  {
+    "team": "Cardiff Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.455433357574214,
+    "offense_std": 0.2881929979702404,
+    "defense_mean": 0.09833330659568326,
+    "defense_std": 0.1516601952780982
+  },
+  {
+    "team": "Ospreys",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.4472654809756352,
+    "offense_std": 0.2891819046714973,
+    "defense_mean": 0.012133939940079745,
+    "defense_std": 0.15682172931572133
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.439929791106553,
+    "offense_std": 0.2406629701723509,
+    "defense_mean": 0.06055860491053809,
+    "defense_std": 0.15224159522198966
+  },
+  {
+    "team": "Aurillac",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.43982490309462813,
+    "offense_std": 0.1885342957427028
+  },
+  {
+    "team": "Bedford Blues",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.41941360800777977,
+    "offense_std": 0.2643630641587904,
+    "defense_mean": 0.0011027376965094286,
+    "defense_std": 0.15635643896294943
+  },
+  {
+    "team": "Richmond",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.38634426102145786,
+    "offense_std": 0.2820498749440281
+  },
+  {
+    "team": "Harlequins",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.34692782071811573,
+    "offense_std": 0.25717396500474704,
+    "defense_mean": -0.050911996327216776,
+    "defense_std": 0.15026864523333947
+  },
+  {
+    "team": "Scotland",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.2656537289336701,
+    "offense_std": 0.2516406340500009,
+    "defense_mean": 0.07605193203065838,
+    "defense_std": 0.16325352265651394
+  },
+  {
+    "team": "England",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.21850315200088158,
+    "offense_std": 0.26510255076763795,
+    "defense_mean": 0.04960206982772565,
+    "defense_std": 0.16332442714831
+  },
+  {
+    "team": "Ireland",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.2169639382431209,
+    "offense_std": 0.28367556772696334,
+    "defense_mean": 0.1149788983915737,
+    "defense_std": 0.16478131602073456
+  },
+  {
+    "team": "Dragons RFC",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.21035981194758518,
+    "offense_std": 0.279208352246525,
+    "defense_mean": 0.017510126593881768,
+    "defense_std": 0.1617288843042418
+  },
+  {
+    "team": "Leicester Tigers",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.15287180065896205,
+    "offense_std": 0.25562799653987267,
+    "defense_mean": 0.0628942410744295,
+    "defense_std": 0.15946062068314698
+  },
+  {
+    "team": "Colomiers",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.1405190627080839,
+    "offense_std": 0.2168841511993189,
+    "defense_mean": -0.012380797669369916,
+    "defense_std": 0.14751893001636585
+  },
+  {
+    "team": "Agen",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.11707075911202078,
+    "offense_std": 0.2014494668391439,
+    "defense_mean": 0.0011767054089445285,
+    "defense_std": 0.14396704373942468
+  },
+  {
+    "team": "Saracens",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.10559804214634919,
+    "offense_std": 0.2725620250579233
+  },
+  {
+    "team": "Montpellier",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.10227944803553302,
+    "offense_std": 0.1903800777801,
+    "defense_mean": 0.1869206029986062,
+    "defense_std": 0.14675404954734714
+  },
+  {
+    "team": "Munster Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.08948042025882248,
+    "offense_std": 0.2869381735456571,
+    "defense_mean": 0.06498324406729909,
+    "defense_std": 0.1533412487493014
+  },
+  {
+    "team": "Newcastle Falcons",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.08924034376200943,
+    "offense_std": 0.24806910283244485
+  },
+  {
+    "team": "France",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.05944791234016521,
+    "offense_std": 0.21167863203702647,
+    "defense_mean": -0.031004221553103468,
+    "defense_std": 0.1641879887969994
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.05585102714223025,
+    "offense_std": 0.18303952297735426,
+    "defense_mean": 0.059611743407557656,
+    "defense_std": 0.14086345543802625
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.042771473565325686,
+    "offense_std": 0.2680757961689149,
+    "defense_mean": 0.10481122698629523,
+    "defense_std": 0.16235975739200983
+  },
+  {
+    "team": "Pau",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.04095670648034187,
+    "offense_std": 0.1522042828916338
+  },
+  {
+    "team": "Dax",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.020545269945803447,
+    "offense_std": 0.18914234237696925
+  },
+  {
+    "team": "Cheetahs",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.012301625353296586,
+    "offense_std": 0.437948921951943,
+    "defense_mean": -0.047912665754532166,
+    "defense_std": 0.18803226074175566
+  },
+  {
+    "team": "Narbonne",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": 0.00470137456617732,
+    "offense_std": 0.2185361899406836
+  },
+  {
+    "team": "Nissa Rugby",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": -0.01824630259461487,
+    "offense_std": 0.2421581117803883,
+    "defense_mean": -0.04263893069371712,
+    "defense_std": 0.15247448765498794
+  },
+  {
+    "team": "Blackheath",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": -0.028379104173202586,
+    "offense_std": 0.2756857439411782,
+    "defense_mean": -0.05728672066343581,
+    "defense_std": 0.15474501431445653
+  },
+  {
+    "team": "Black Lion",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": -0.04536422892721627,
+    "offense_std": 0.4812376642502001
+  },
+  {
+    "team": "Perpignan",
+    "season": "2026-2027",
+    "score_type": "conversions",
+    "offense_mean": -0.05698859375192758,
+    "offense_std": 0.19334281033815479
+  }
+]

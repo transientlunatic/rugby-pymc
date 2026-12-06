@@ -1,0 +1,78 @@
+[
+  {
+    "team": "Ospreys",
+    "playoff_probability": 0.875
+  },
+  {
+    "team": "Hollywoodbets Sharks",
+    "playoff_probability": 0.872
+  },
+  {
+    "team": "Ulster Rugby",
+    "playoff_probability": 0.867
+  },
+  {
+    "team": "Scarlets",
+    "playoff_probability": 0.766
+  },
+  {
+    "team": "Dragons RFC",
+    "playoff_probability": 0.698
+  },
+  {
+    "team": "Harlequins",
+    "playoff_probability": 0.609
+  },
+  {
+    "team": "Toulon",
+    "playoff_probability": 0.581
+  },
+  {
+    "team": "Bayonne",
+    "playoff_probability": 0.494
+  },
+  {
+    "team": "Cheetahs",
+    "playoff_probability": 0.448
+  },
+  {
+    "team": "Newcastle Falcons",
+    "playoff_probability": 0.302
+  },
+  {
+    "team": "Castres",
+    "playoff_probability": 0.278
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "playoff_probability": 0.266
+  },
+  {
+    "team": "Lyon",
+    "playoff_probability": 0.244
+  },
+  {
+    "team": "Perpignan",
+    "playoff_probability": 0.192
+  },
+  {
+    "team": "Benetton Rugby",
+    "playoff_probability": 0.18
+  },
+  {
+    "team": "Black Lion",
+    "playoff_probability": 0.137
+  },
+  {
+    "team": "Vannes",
+    "playoff_probability": 0.101
+  },
+  {
+    "team": "Zebre Parma",
+    "playoff_probability": 0.09
+  },
+  {
+    "team": "TBC",
+    "playoff_probability": 0.0
+  }
+]
