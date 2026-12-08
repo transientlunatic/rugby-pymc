@@ -1,0 +1,161 @@
+"""Export the Kalman rating model's internals for the blog's rating figures.
+
+Replays ``RatingForecaster`` match by match over a Rugby-Data checkout, exactly
+as the backtest does (each forecast is made *before* the match is absorbed), and
+writes one JSON file with three parts:
+
+* ``teams``    -- per team, one row per match since ``--since``: the rating
+                  (mean, sd) just before kickoff (after drift and any new-season
+                  turnover) and just after the result was absorbed. Plotting the
+                  pre-match sd then the post-match sd gives the saw-tooth: the
+                  band widens between matches and snaps tighter after each result.
+* ``matches``  -- the fixtures from ``--detail-since`` on, played and upcoming, with
+                  the forecast margin ~ N(mu, sd), home/draw/away probabilities,
+                  the constant-baseline probabilities, the two ratings and the
+                  league home advantage / noise used.
+* ``meta``     -- as-of date, config, counts.
+
+    python scripts/export_rating_model.py --data-dir ../Rugby-Data --out ../blog/assets/data/rugby_rating.json
+
+Upcoming fixtures are forecast from the final state, so the only thing standing
+between this and a published prediction is when you run it: re-run before each
+round and commit the output to start a genuine, time-stamped prediction record.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import export_strength_series as ess  # noqa: E402
+
+ess._import_light()
+from rugby_ranking.forecast.rating import RatingConfig, RatingForecaster  # noqa: E402
+from rugby_ranking.forecast.store import MatchStore, utc  # noqa: E402
+
+SHOW_COMPS_EXCLUDE_PREFIX = ("euro-",)
+MIN_TEAM_MATCHES = 10
+DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "six-nations")
+
+
+def r(x, n=2):
+    return None if x is None else round(float(x), n)
+
+
+def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today: pd.Timestamp,
+        leagues: tuple[str, ...] = DEFAULT_LEAGUES) -> dict:
+    store = MatchStore.from_data_dir(data_dir)
+    m = store.matches
+    m = m[~m["home_team"].isin(ess.EXCLUDE) & ~m["away_team"].isin(ess.EXCLUDE)].copy()
+    m["home_team"] = m["home_team"].replace(ess.CANON)
+    m["away_team"] = m["away_team"].replace(ess.CANON)
+    since_t, detail_t = utc(since), utc(detail_since)
+
+    played = m[m["home_score"].notna() & m["away_score"].notna()].sort_values("date", kind="stable")
+    f = RatingForecaster()
+
+    counts: dict[str, np.ndarray] = defaultdict(lambda: np.ones(3))   # H, D, A (Laplace prior)
+    team_rows: dict[str, list] = defaultdict(list)
+    team_comps: dict[str, list] = defaultdict(list)
+    matches: list[dict] = []
+
+    for row in played.itertuples(index=False):
+        mh, vh = f._state_at(row.home_team, row.date, row.season)
+        ma, va = f._state_at(row.away_team, row.date, row.season)
+        h, s2 = f._league(row.competition)
+        margin = float(row.home_score - row.away_score)
+        base = counts[row.competition] / counts[row.competition].sum()
+
+        if row.date >= detail_t:
+            fc = f.predict(pd.DataFrame([row._asdict()]))[0]
+            matches.append(dict(
+                id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=row.competition, season=row.season,
+                home=row.home_team, away=row.away_team,
+                mu=r(mh - ma + h), sd=r(fc.margin_sd), h=r(h), noise=r(np.sqrt(s2)),
+                mh=r(mh), sh=r(np.sqrt(vh)), ma=r(ma), sa=r(np.sqrt(va)),
+                p=[r(fc.home_win_prob, 4), r(fc.draw_prob, 4), r(1 - fc.home_win_prob - fc.draw_prob, 4)],
+                pb=[r(x, 4) for x in base],
+                hs=int(row.home_score), as_=int(row.away_score),
+            ))
+
+        f._update(row)
+        mh2, vh2 = f.mean[row.home_team], f.var[row.home_team]
+        ma2, va2 = f.mean[row.away_team], f.var[row.away_team]
+        if row.date >= since_t:
+            d = row.date.strftime("%Y-%m-%d")
+            team_rows[row.home_team].append([d, r(mh, 1), r(np.sqrt(vh), 1), r(mh2, 1), r(np.sqrt(vh2), 1), row.away_team, int(margin), 1])
+            team_rows[row.away_team].append([d, r(ma, 1), r(np.sqrt(va), 1), r(ma2, 1), r(np.sqrt(va2), 1), row.home_team, int(-margin), 0])
+            team_comps[row.home_team].append(row.competition)
+            team_comps[row.away_team].append(row.competition)
+        counts[row.competition][0 if margin > 0 else 1 if margin == 0 else 2] += 1
+
+    # upcoming fixtures: forecast from the final state
+    up = m[m["home_score"].isna() & (m["date"] >= today) & (m["date"] < today + pd.Timedelta(days=horizon_days))]
+    for row in up.sort_values("date", kind="stable").itertuples(index=False):
+        if row.home_team not in f.mean or row.away_team not in f.mean:
+            continue
+        mh, vh = f._state_at(row.home_team, row.date, row.season)
+        ma, va = f._state_at(row.away_team, row.date, row.season)
+        h, s2 = f._league(row.competition)
+        fc = f.predict(pd.DataFrame([row._asdict()]))[0]
+        base = counts[row.competition] / counts[row.competition].sum()
+        matches.append(dict(
+            id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=row.competition, season=row.season,
+            home=row.home_team, away=row.away_team,
+            mu=r(mh - ma + h), sd=r(fc.margin_sd), h=r(h), noise=r(np.sqrt(s2)),
+            mh=r(mh), sh=r(np.sqrt(vh)), ma=r(ma), sa=r(np.sqrt(va)),
+            p=[r(fc.home_win_prob, 4), r(fc.draw_prob, 4), r(1 - fc.home_win_prob - fc.draw_prob, 4)],
+            pb=[r(x, 4) for x in base], hs=None, as_=None,
+        ))
+
+    teams = {}
+    for t, rows in team_rows.items():
+        league_comps = [c for c in team_comps[t] if not c.startswith(SHOW_COMPS_EXCLUDE_PREFIX)]
+        if len(rows) < MIN_TEAM_MATCHES or not league_comps:
+            continue
+        comp = pd.Series(league_comps).mode().iloc[0]
+        if comp in leagues:
+            teams[t] = dict(comp=comp, rows=rows)
+    # keep only fixtures between kept teams (domestic league games and cup ties among them)
+    matches = [x for x in matches if x["home"] in teams and x["away"] in teams]
+    for x in matches:
+        del x["id"], x["season"]
+
+    cfg = RatingConfig()
+    return dict(
+        meta=dict(asof=today.strftime("%Y-%m-%d"), since=since, detail_since=detail_since,
+                  n_teams=len(teams), n_matches=len(matches), config=cfg.__dict__,
+                  row_fields=["date", "pre_mean", "pre_sd", "post_mean", "post_sd", "opponent", "margin", "home"]),
+        teams=teams, matches=matches,
+    )
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--data-dir", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--since", default="2023-08-01", help="start of the per-team rating series")
+    ap.add_argument("--detail-since", default="2025-08-01", help="start of the per-match forecast table")
+    ap.add_argument("--horizon-days", type=int, default=45, help="how far ahead to forecast unplayed fixtures")
+    ap.add_argument("--leagues", nargs="+", default=list(DEFAULT_LEAGUES), help="competitions whose clubs/teams are shown")
+    ap.add_argument("--today", default=None, help="as-of date (default: now)")
+    a = ap.parse_args()
+    today = utc(a.today) if a.today else utc(pd.Timestamp.now(tz="UTC").normalize())
+    out = run(a.data_dir, a.since, a.detail_since, a.horizon_days, today, tuple(a.leagues))
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(out, separators=(",", ":")))
+    print(f"{out['meta']['n_teams']} teams, {out['meta']['n_matches']} matches -> {a.out} "
+          f"({a.out.stat().st_size / 1024:.0f} KB)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
