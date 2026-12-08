@@ -31,11 +31,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-# Same franchise, different name / sponsor (mirrors Rugby-Data's placings builder).
+# Same franchise, different name (mirrors Rugby-Data's placings builder).
+# Sponsor names (DHL Stormers, Emirates Lions, ...) are no longer needed here:
+# Rugby-Data's canonical names are sponsor-free (see rugby/team_names.py there).
 CANON = {'Borders': 'Border Reivers', 'Llanelli Scarlets': 'Scarlets',
-         'Newport Gwent Dragons': 'Dragons RFC', 'DHL Stormers': 'Stormers',
-         'Vodacom Bulls': 'Bulls', 'Hollywoodbets Sharks': 'Sharks',
-         'Emirates Lions': 'Lions', 'Fidelity SecureDrive Lions': 'Lions'}
+         'Newport Gwent Dragons': 'Dragons RFC'}
 # Non-club fixtures that leak into celtic-2013-2014.json.
 EXCLUDE = {'England', 'Canada Women', 'France Women', 'Ireland Women'}
 
