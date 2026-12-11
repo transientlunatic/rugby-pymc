@@ -214,3 +214,25 @@ def main():
 if __name__ == "__main__":
     success = main()
     exit(0 if success else 1)
+
+
+def test_european_bonus_rules_change_2026_27():
+    """Euro cups: try bonus = 3+ tries more than opponent from 2026-27; 4+ tries before."""
+    rows = [
+        # A beats B 30-20, 5 tries to 3 (4+ tries, but only 2 more)
+        dict(team="A", opponent="B", score=30, opponent_score=20, tries=5, opponent_tries=3),
+        dict(team="B", opponent="A", score=20, opponent_score=30, tries=3, opponent_tries=5),
+        # C beats D 21-17, 3 tries to 0 (3 more, fewer than 4)
+        dict(team="C", opponent="D", score=21, opponent_score=17, tries=3, opponent_tries=0),
+        dict(team="D", opponent="C", score=17, opponent_score=21, tries=0, opponent_tries=3),
+    ]
+    df = pd.DataFrame(rows)
+    for comp in ("euro-champions", "euro-challenge"):
+        old = LeagueTable(bonus_rules=comp, season="2025-2026").compute_standings(
+            df, opponent_tries_col="opponent_tries").set_index("team")
+        new = LeagueTable(bonus_rules=comp, season="2026-2027").compute_standings(
+            df, opponent_tries_col="opponent_tries").set_index("team")
+        assert old.loc["A", "try_bonus"] == 1 and old.loc["C", "try_bonus"] == 0
+        assert new.loc["A", "try_bonus"] == 0 and new.loc["C", "try_bonus"] == 1
+        # losing bonus (<=7) unchanged
+        assert old.loc["D", "losing_bonus"] == new.loc["D", "losing_bonus"] == 1
