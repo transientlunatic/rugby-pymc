@@ -51,6 +51,7 @@ class BonusPointConfig:
     win_points: int = 4  # Points for a win
     draw_points: int = 2  # Points for a draw
     loss_points: int = 0  # Points for a loss (excluding bonuses)
+    wins_before_diff: bool = False  # Tie-break: matches won ranked before points difference
 
     @classmethod
     def from_competition(
@@ -140,6 +141,7 @@ class BonusPointConfig:
                     win_points=4,
                     draw_points=2,
                     loss_points=0,
+                    wins_before_diff=True,
                 )
             return cls(
                 try_bonus_threshold=4,
@@ -164,6 +166,7 @@ class BonusPointConfig:
                     win_points=4,
                     draw_points=2,
                     loss_points=0,
+                    wins_before_diff=True,
                 )
             return cls(
                 try_bonus_threshold=4,
@@ -207,6 +210,12 @@ class LeagueTable:
             self.config = config
         else:
             self.config = BonusPointConfig.from_competition(bonus_rules, season=season)
+
+    def _sort_columns(self) -> list[str]:
+        """Ranking criteria; 2026-27 European cups rank matches won before points difference."""
+        if self.config.wins_before_diff:
+            return ['total_points', 'won', 'points_diff', 'tries_for']
+        return ['total_points', 'points_diff', 'tries_for']
 
     def compute_standings(
         self,
@@ -344,8 +353,8 @@ class LeagueTable:
 
         # Sort by total points (desc), then points difference (desc), then tries scored (desc)
         df = df.sort_values(
-            by=['total_points', 'points_diff', 'tries_for'],
-            ascending=[False, False, False]
+            by=self._sort_columns(),
+            ascending=False
         ).reset_index(drop=True)
 
         # Add position
@@ -421,8 +430,8 @@ class LeagueTable:
         merged['points_diff'] = merged['points_for'] - merged['points_against']
 
         merged = merged.sort_values(
-            by=['total_points', 'points_diff', 'tries_for'],
-            ascending=[False, False, False]
+            by=self._sort_columns(),
+            ascending=False
         ).reset_index(drop=True)
 
         merged['position'] = range(1, len(merged) + 1)
@@ -520,3 +529,24 @@ def format_table(
         lines.append(line)
 
     return "\n".join(lines)
+
+
+def european_qualifiers(
+    pool_tables: list[pd.DataFrame], auto_per_pool: int = 3, wildcards: int = 4
+) -> pd.DataFrame:
+    """Round of 16 qualifiers for the 2026-27 Champions Cup format.
+
+    The top ``auto_per_pool`` of each pool qualify automatically; the remaining
+    ``wildcards`` places go to the best of the other teams across all pools by
+    match points (then matches won, then points difference). Each table is the
+    output of ``LeagueTable.compute_standings`` for one pool. Returns the
+    qualifiers with a ``route`` column ("automatic" or "wildcard").
+    """
+    auto, rest = [], []
+    for t in pool_tables:
+        t = t.sort_values('position')
+        auto.append(t.head(auto_per_pool).assign(route='automatic'))
+        rest.append(t.iloc[auto_per_pool:])
+    keys = ['total_points', 'won', 'points_diff', 'tries_for']
+    wild = pd.concat(rest).sort_values(keys, ascending=False).head(wildcards).assign(route='wildcard')
+    return pd.concat(auto + [wild]).reset_index(drop=True)

@@ -236,3 +236,21 @@ def test_european_bonus_rules_change_2026_27():
         assert new.loc["A", "try_bonus"] == 0 and new.loc["C", "try_bonus"] == 1
         # losing bonus (<=7) unchanged
         assert old.loc["D", "losing_bonus"] == new.loc["D", "losing_bonus"] == 1
+
+
+def test_european_wins_before_diff_and_qualifiers():
+    from rugby_ranking.model.league_table import european_qualifiers
+    # X: 2 wins narrow, 1 heavy loss (4.. equal points via no bonus); Y: 1 win big, 2 losses heavy
+    def m(a, b, sa, sb):
+        return [dict(team=a, opponent=b, score=sa, opponent_score=sb, tries=1, opponent_tries=1),
+                dict(team=b, opponent=a, score=sb, opponent_score=sa, tries=1, opponent_tries=1)]
+    # P beats Q 10-9 (Q gets losing bonus): P=4, Q=1. Q beats R 50-0: Q 5 more. R beats P 8-... craft tie:
+    rows = m("P", "Q", 10, 9) + m("Q", "R", 50, 0) + m("R", "P", 12, 3)
+    df = pd.DataFrame(rows)
+    old = LeagueTable(bonus_rules="euro-champions", season="2025-2026").compute_standings(df, opponent_tries_col="opponent_tries")
+    new = LeagueTable(bonus_rules="euro-champions", season="2026-2027").compute_standings(df, opponent_tries_col="opponent_tries")
+    # Q: 4 win + 1 LB =5, 1 win, diff +41 ; P: 4 +1 LB(3-12 =9 >7 no)=4, 1 win; R: 4, 1 win
+    assert new.iloc[0]["total_points"] == old.iloc[0]["total_points"]
+    q = european_qualifiers([new], auto_per_pool=2, wildcards=1)
+    assert list(q["route"]) == ["automatic", "automatic", "wildcard"]
+    assert len(q) == 3
