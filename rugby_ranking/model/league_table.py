@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Literal
 
+import re
+
 import pandas as pd
 import numpy as np
 
@@ -29,6 +31,14 @@ class BonusPointRules(Enum):
     EURO_CHALLENGE = "euro-challenge"  # European Rugby Challenge Cup
 
 
+def _season_start_year(season: str | None) -> int | None:
+    """Start year of a season string like "2026-2027"/"2026-27", else None."""
+    if not season:
+        return None
+    m = re.match(r"\s*(\d{4})", str(season))
+    return int(m.group(1)) if m else None
+
+
 @dataclass
 class BonusPointConfig:
     """Configuration for bonus point calculation."""
@@ -43,8 +53,18 @@ class BonusPointConfig:
     loss_points: int = 0  # Points for a loss (excluding bonuses)
 
     @classmethod
-    def from_competition(cls, competition: BonusPointRules | str) -> BonusPointConfig:
-        """Get bonus point configuration for a competition."""
+    def from_competition(
+        cls, competition: BonusPointRules | str, season: str | None = None
+    ) -> BonusPointConfig:
+        """Get bonus point configuration for a competition.
+
+        ``season`` (e.g. "2026-2027") selects era-specific rules. From 2026-27
+        the Champions Cup and Challenge Cup award the try bonus for scoring
+        three or more tries *more than the opponent* (as in the Top 14),
+        instead of four or more tries. The losing bonus (lose by <=7) is
+        unchanged. With no season given, the current rules are used for
+        backwards compatibility with existing callers.
+        """
         if isinstance(competition, str):
             competition = BonusPointRules(competition.lower())
 
@@ -109,6 +129,18 @@ class BonusPointConfig:
             )
         elif competition == BonusPointRules.EURO_CHAMPIONS:
             # European Champions Cup - same rules as URC/Premiership
+            if _season_start_year(season) is None or _season_start_year(season) >= 2026:
+                # 2026-27 onwards: try bonus for 3+ tries more than the opponent
+                return cls(
+                    try_bonus_threshold=3,
+                    try_bonus_points=1,
+                    try_bonus_relative=True,
+                    losing_bonus_margin=7,
+                    losing_bonus_points=1,
+                    win_points=4,
+                    draw_points=2,
+                    loss_points=0,
+                )
             return cls(
                 try_bonus_threshold=4,
                 try_bonus_points=1,
@@ -121,6 +153,18 @@ class BonusPointConfig:
             )
         elif competition == BonusPointRules.EURO_CHALLENGE:
             # European Challenge Cup - same rules as URC/Premiership
+            if _season_start_year(season) is None or _season_start_year(season) >= 2026:
+                # 2026-27 onwards: try bonus for 3+ tries more than the opponent
+                return cls(
+                    try_bonus_threshold=3,
+                    try_bonus_points=1,
+                    try_bonus_relative=True,
+                    losing_bonus_margin=7,
+                    losing_bonus_points=1,
+                    win_points=4,
+                    draw_points=2,
+                    loss_points=0,
+                )
             return cls(
                 try_bonus_threshold=4,
                 try_bonus_points=1,
@@ -149,6 +193,7 @@ class LeagueTable:
         self,
         bonus_rules: BonusPointRules | str = BonusPointRules.URC,
         config: BonusPointConfig | None = None,
+        season: str | None = None,
     ):
         """
         Initialize league table calculator.
@@ -156,11 +201,12 @@ class LeagueTable:
         Args:
             bonus_rules: Competition to use for bonus point rules
             config: Custom bonus point configuration (overrides bonus_rules)
+            season: Optional season (e.g. "2026-2027") for era-specific rules
         """
         if config is not None:
             self.config = config
         else:
-            self.config = BonusPointConfig.from_competition(bonus_rules)
+            self.config = BonusPointConfig.from_competition(bonus_rules, season=season)
 
     def compute_standings(
         self,

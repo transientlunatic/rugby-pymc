@@ -72,6 +72,7 @@ class SeasonPredictor:
             playoff_spots: Number of teams that qualify for playoffs
         """
         self.match_predictor = match_predictor
+        self.competition = competition
         self.league_table = LeagueTable(bonus_rules=competition)
         self.playoff_spots = playoff_spots
 
@@ -99,7 +100,11 @@ class SeasonPredictor:
             SeasonPrediction with current and predicted standings, probabilities
         """
         # Compute current standings
-        current_standings = self.league_table.compute_standings(played_matches)
+        # Era-specific bonus rules (e.g. European cups from 2026-27)
+        self.league_table = LeagueTable(bonus_rules=self.competition, season=season)
+        current_standings = self.league_table.compute_standings(
+            played_matches, opponent_tries_col='opponent_tries'
+        )
 
         # Ensure all teams from remaining fixtures are in standings
         # (even if they haven't played yet)
