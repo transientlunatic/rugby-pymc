@@ -1,0 +1,206 @@
+[
+  {
+    "prediction_id": "2026-12-13T16:22:56_dragons-rfc-vs-cardiff-rugby_2026-12-26",
+    "prediction_metadata": {
+      "timestamp": "2026-12-13T16:22:56.873233+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "celtic_2026-12-26_Dragons RFC-vs-Cardiff Rugby",
+      "competition": "celtic",
+      "season": "2026-2027",
+      "date": "2026-12-26T15:00:00+00:00",
+      "home_team": "Dragons RFC",
+      "away_team": "Cardiff Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Dragons RFC",
+        "mean": 28.618,
+        "std": 14.87198964496681,
+        "median": 27.0,
+        "ci_lower": 7.0,
+        "ci_upper": 57.0
+      },
+      "away": {
+        "team": "Cardiff Rugby",
+        "mean": 22.996,
+        "std": 13.607350366621711,
+        "median": 21.0,
+        "ci_lower": 3.0,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.606,
+      "away_win_prob": 0.37,
+      "draw_prob": 0.024,
+      "predicted_margin": 5.622,
+      "margin_std": 20.215615647315815,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-13T16:22:56_bristol-bears-vs-newcastle-falcons_2026-12-26",
+    "prediction_metadata": {
+      "timestamp": "2026-12-13T16:22:56.878058+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "premiership_2026-12-26_Bristol Bears-vs-Newcastle Falcons",
+      "competition": "premiership",
+      "season": "2026-2027",
+      "date": "2026-12-26T15:05:00+00:00",
+      "home_team": "Bristol Bears",
+      "away_team": "Newcastle Falcons",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Bristol Bears",
+        "mean": 32.448,
+        "std": 15.407897195918721,
+        "median": 31.0,
+        "ci_lower": 11.900000000000006,
+        "ci_upper": 61.0
+      },
+      "away": {
+        "team": "Newcastle Falcons",
+        "mean": 21.18,
+        "std": 11.905948093285136,
+        "median": 20.0,
+        "ci_lower": 3.0,
+        "ci_upper": 42.0
+      },
+      "home_win_prob": 0.718,
+      "away_win_prob": 0.258,
+      "draw_prob": 0.024,
+      "predicted_margin": 11.268,
+      "margin_std": 19.306998109493872,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-13T16:22:56_ospreys-vs-scarlets_2026-12-26",
+    "prediction_metadata": {
+      "timestamp": "2026-12-13T16:22:56.882960+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "celtic_2026-12-26_Ospreys-vs-Scarlets",
+      "competition": "celtic",
+      "season": "2026-2027",
+      "date": "2026-12-26T17:30:00+00:00",
+      "home_team": "Ospreys",
+      "away_team": "Scarlets",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Ospreys",
+        "mean": 40.078,
+        "std": 18.054249250522712,
+        "median": 38.0,
+        "ci_lower": 14.0,
+        "ci_upper": 75.04999999999995
+      },
+      "away": {
+        "team": "Scarlets",
+        "mean": 26.94,
+        "std": 13.548298786194524,
+        "median": 25.0,
+        "ci_lower": 7.0,
+        "ci_upper": 51.0
+      },
+      "home_win_prob": 0.722,
+      "away_win_prob": 0.264,
+      "draw_prob": 0.014,
+      "predicted_margin": 13.138,
+      "margin_std": 22.782689832414434,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-13T16:22:56_sale-sharks-vs-gloucester-rugby_2026-12-26",
+    "prediction_metadata": {
+      "timestamp": "2026-12-13T16:22:56.888049+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "premiership_2026-12-26_Sale Sharks-vs-Gloucester Rugby",
+      "competition": "premiership",
+      "season": "2026-2027",
+      "date": "2026-12-26T17:30:00+00:00",
+      "home_team": "Sale Sharks",
+      "away_team": "Gloucester Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Sale Sharks",
+        "mean": 24.52,
+        "std": 13.178679751780905,
+        "median": 24.0,
+        "ci_lower": 6.0,
+        "ci_upper": 48.0
+      },
+      "away": {
+        "team": "Gloucester Rugby",
+        "mean": 28.078,
+        "std": 15.29862464406523,
+        "median": 26.0,
+        "ci_lower": 7.0,
+        "ci_upper": 56.0
+      },
+      "home_win_prob": 0.426,
+      "away_win_prob": 0.546,
+      "draw_prob": 0.028,
+      "predicted_margin": -3.558,
+      "margin_std": 19.535164089405544,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  }
+]

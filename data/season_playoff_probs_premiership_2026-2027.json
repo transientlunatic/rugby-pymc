@@ -1,0 +1,46 @@
+[
+  {
+    "team": "Gloucester Rugby",
+    "playoff_probability": 0.998
+  },
+  {
+    "team": "Leicester Tigers",
+    "playoff_probability": 0.989
+  },
+  {
+    "team": "Northampton Saints",
+    "playoff_probability": 0.967
+  },
+  {
+    "team": "Bristol Bears",
+    "playoff_probability": 0.933
+  },
+  {
+    "team": "Bath Rugby",
+    "playoff_probability": 0.883
+  },
+  {
+    "team": "Exeter Chiefs",
+    "playoff_probability": 0.864
+  },
+  {
+    "team": "Saracens",
+    "playoff_probability": 0.856
+  },
+  {
+    "team": "Harlequins",
+    "playoff_probability": 0.786
+  },
+  {
+    "team": "Newcastle Falcons",
+    "playoff_probability": 0.366
+  },
+  {
+    "team": "Sale Sharks",
+    "playoff_probability": 0.358
+  },
+  {
+    "team": "TBC",
+    "playoff_probability": 0.0
+  }
+]

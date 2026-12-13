@@ -1,0 +1,2402 @@
+[
+  {
+    "player": "Thomas Moukoro",
+    "score_type": "tries",
+    "effect_mean": 0.9468826806970668,
+    "effect_std": 0.2664337438708412,
+    "effect_lower": 0.4239167760814679,
+    "effect_upper": 1.4822539593606465
+  },
+  {
+    "player": "Thomas du Toit",
+    "score_type": "tries",
+    "effect_mean": 0.8308670913775035,
+    "effect_std": 0.2510577151800654,
+    "effect_lower": 0.3368870622792468,
+    "effect_upper": 1.330866356582895
+  },
+  {
+    "player": "Louis Bielle-Biarrey",
+    "score_type": "tries",
+    "effect_mean": 0.808374205341583,
+    "effect_std": 0.1336163769922008,
+    "effect_lower": 0.5484190824199435,
+    "effect_upper": 1.0699650981885056
+  },
+  {
+    "player": "Carlo Tizzano",
+    "score_type": "tries",
+    "effect_mean": 0.7710037311719973,
+    "effect_std": 0.2628070184641258,
+    "effect_lower": 0.25419337701933997,
+    "effect_upper": 1.306740595694823
+  },
+  {
+    "player": "Sacha Feinberg-Mngomezulu",
+    "score_type": "tries",
+    "effect_mean": 0.7692674520239953,
+    "effect_std": 0.24642089502001793,
+    "effect_lower": 0.29613084952123997,
+    "effect_upper": 1.2545292610176462
+  },
+  {
+    "player": "Senitiki Nayalo",
+    "score_type": "tries",
+    "effect_mean": 0.7506678437915544,
+    "effect_std": 0.25040677102230774,
+    "effect_lower": 0.26265019027344527,
+    "effect_upper": 1.2395497986784256
+  },
+  {
+    "player": "Noah Caluori",
+    "score_type": "tries",
+    "effect_mean": 0.7274393348833181,
+    "effect_std": 0.2062242526389139,
+    "effect_lower": 0.32620261781999266,
+    "effect_upper": 1.124961427899191
+  },
+  {
+    "player": "James Cherry",
+    "score_type": "tries",
+    "effect_mean": 0.7058836099159502,
+    "effect_std": 0.21631004619872463,
+    "effect_lower": 0.2931698392588811,
+    "effect_upper": 1.145105387471808
+  },
+  {
+    "player": "Nolann le Garrec",
+    "score_type": "tries",
+    "effect_mean": 0.6946976484329971,
+    "effect_std": 0.20093986751496393,
+    "effect_lower": 0.2967734990985491,
+    "effect_upper": 1.0885034938786935
+  },
+  {
+    "player": "Oliver Hearn",
+    "score_type": "tries",
+    "effect_mean": 0.6788504867180519,
+    "effect_std": 0.2256599894916106,
+    "effect_lower": 0.2522876583840797,
+    "effect_upper": 1.1243958384230768
+  },
+  {
+    "player": "Dorian Marco Pena",
+    "score_type": "tries",
+    "effect_mean": 0.6476605787199999,
+    "effect_std": 0.20500582732071815,
+    "effect_lower": 0.24895420362091555,
+    "effect_upper": 1.0484746652503694
+  },
+  {
+    "player": "Siya Kolisi",
+    "score_type": "tries",
+    "effect_mean": 0.6430890391087523,
+    "effect_std": 0.23987236018705427,
+    "effect_lower": 0.16967130156132265,
+    "effect_upper": 1.1208678556056901
+  },
+  {
+    "player": "Gabin Lorre",
+    "score_type": "tries",
+    "effect_mean": 0.6198272512621723,
+    "effect_std": 0.20619983319973523,
+    "effect_lower": 0.18544559946566017,
+    "effect_upper": 1.0243589121043686
+  },
+  {
+    "player": "Lucas da Silva",
+    "score_type": "tries",
+    "effect_mean": 0.6178283711235635,
+    "effect_std": 0.22385077039850448,
+    "effect_lower": 0.191889051527405,
+    "effect_upper": 1.0689068694244985
+  },
+  {
+    "player": "Peceli Yato",
+    "score_type": "tries",
+    "effect_mean": 0.6119166479336307,
+    "effect_std": 0.2613935866037887,
+    "effect_lower": 0.10246031787003346,
+    "effect_upper": 1.1136204074957081
+  },
+  {
+    "player": "Evan Roos",
+    "score_type": "tries",
+    "effect_mean": 0.584160920563066,
+    "effect_std": 0.22806277991346616,
+    "effect_lower": 0.13818349761248325,
+    "effect_upper": 1.020589613388426
+  },
+  {
+    "player": "Sol Moody",
+    "score_type": "tries",
+    "effect_mean": 0.5790620393227748,
+    "effect_std": 0.24258380759765116,
+    "effect_lower": 0.11830966260220255,
+    "effect_upper": 1.0512052769905746
+  },
+  {
+    "player": "Alun Walker",
+    "score_type": "tries",
+    "effect_mean": 0.5736822816744492,
+    "effect_std": 0.21279093549850278,
+    "effect_lower": 0.1696744799655595,
+    "effect_upper": 1.0160332395809177
+  },
+  {
+    "player": "Alex Coles",
+    "score_type": "tries",
+    "effect_mean": 0.5640363747030105,
+    "effect_std": 0.24297319720809132,
+    "effect_lower": 0.09253625568479693,
+    "effect_upper": 1.050598490790722
+  },
+  {
+    "player": "Yanis Charcosset",
+    "score_type": "tries",
+    "effect_mean": 0.5600923769694844,
+    "effect_std": 0.248680396478437,
+    "effect_lower": 0.06810003692735545,
+    "effect_upper": 1.043718770633866
+  },
+  {
+    "player": "Dan Sheehan",
+    "score_type": "tries",
+    "effect_mean": 0.557349754665121,
+    "effect_std": 0.1853020713482287,
+    "effect_lower": 0.1899901710322264,
+    "effect_upper": 0.9364197004345932
+  },
+  {
+    "player": "Clement Martinez",
+    "score_type": "tries",
+    "effect_mean": 0.5542204381647242,
+    "effect_std": 0.2219314418020997,
+    "effect_lower": 0.133146016193419,
+    "effect_upper": 0.9970046048437761
+  },
+  {
+    "player": "Sam Tuifua",
+    "score_type": "tries",
+    "effect_mean": 0.5415878967432346,
+    "effect_std": 0.2567082843730695,
+    "effect_lower": 0.03428333130953075,
+    "effect_upper": 1.0392151139475148
+  },
+  {
+    "player": "Allan Ferrie",
+    "score_type": "tries",
+    "effect_mean": 0.5392010747553289,
+    "effect_std": 0.27294548865087265,
+    "effect_lower": 0.03346149844623513,
+    "effect_upper": 1.1212060144102187
+  },
+  {
+    "player": "Wilfrid Hounkpatin",
+    "score_type": "tries",
+    "effect_mean": 0.5381311650638868,
+    "effect_std": 0.27085696389762476,
+    "effect_lower": 0.007133609212522438,
+    "effect_upper": 1.072573669624462
+  },
+  {
+    "player": "George Horne",
+    "score_type": "tries",
+    "effect_mean": 0.5380304795146378,
+    "effect_std": 0.19352693951728558,
+    "effect_lower": 0.16800385144709157,
+    "effect_upper": 0.9263995004534565
+  },
+  {
+    "player": "Alex Masibaka",
+    "score_type": "tries",
+    "effect_mean": 0.5352021468098445,
+    "effect_std": 0.2313941154747438,
+    "effect_lower": 0.08333515777143158,
+    "effect_upper": 0.9889357443052995
+  },
+  {
+    "player": "Ga\u00ebl Drean",
+    "score_type": "tries",
+    "effect_mean": 0.5343047330100404,
+    "effect_std": 0.19584804586158103,
+    "effect_lower": 0.1652300497433687,
+    "effect_upper": 0.9372083082357529
+  },
+  {
+    "player": "Hoskins Sotutu",
+    "score_type": "tries",
+    "effect_mean": 0.5311565867830941,
+    "effect_std": 0.24214982846601307,
+    "effect_lower": 0.0826506333517244,
+    "effect_upper": 1.0097557923636966
+  },
+  {
+    "player": "Louis Morland",
+    "score_type": "tries",
+    "effect_mean": 0.5254865702602253,
+    "effect_std": 0.2516755888454688,
+    "effect_lower": 0.03816302276239253,
+    "effect_upper": 1.024609570152057
+  },
+  {
+    "player": "Hayden Hyde",
+    "score_type": "tries",
+    "effect_mean": 0.5236390868848085,
+    "effect_std": 0.24301730587139578,
+    "effect_lower": 0.05308354904013792,
+    "effect_upper": 0.9956151075569305
+  },
+  {
+    "player": "Allan Alaalatoa",
+    "score_type": "tries",
+    "effect_mean": 0.5181233280412537,
+    "effect_std": 0.2982591378416769,
+    "effect_lower": -0.05350828850657351,
+    "effect_upper": 1.1073607907509126
+  },
+  {
+    "player": "Siva Naulago",
+    "score_type": "tries",
+    "effect_mean": 0.5172427984638899,
+    "effect_std": 0.25504392373549745,
+    "effect_lower": 0.038336199538084086,
+    "effect_upper": 1.0028522444430008
+  },
+  {
+    "player": "Matthieu Jalibert",
+    "score_type": "tries",
+    "effect_mean": 0.5171206687157133,
+    "effect_std": 0.2180802356275564,
+    "effect_lower": 0.10428696772168347,
+    "effect_upper": 0.9480145679283668
+  },
+  {
+    "player": "Giorgi Javakhia",
+    "score_type": "tries",
+    "effect_mean": 0.5124687014063738,
+    "effect_std": 0.27621667222177904,
+    "effect_lower": -0.029190405386829432,
+    "effect_upper": 1.0728078703865622
+  },
+  {
+    "player": "Alex Kendellen",
+    "score_type": "tries",
+    "effect_mean": 0.5091969079996992,
+    "effect_std": 0.25787671263123685,
+    "effect_lower": -0.007100549878324558,
+    "effect_upper": 0.9920076878180676
+  },
+  {
+    "player": "Nathan Hughes",
+    "score_type": "tries",
+    "effect_mean": 0.5077930491723565,
+    "effect_std": 0.2769214608245943,
+    "effect_lower": -0.011957236229855936,
+    "effect_upper": 1.0576880637232007
+  },
+  {
+    "player": "Melvyn Jaminet",
+    "score_type": "tries",
+    "effect_mean": 0.5077690589239042,
+    "effect_std": 0.23257832472593354,
+    "effect_lower": 0.06897089350854621,
+    "effect_upper": 0.9642268350814459
+  },
+  {
+    "player": "Esteban Capilla",
+    "score_type": "tries",
+    "effect_mean": 0.5005091633255211,
+    "effect_std": 0.2504664876898164,
+    "effect_lower": 0.018134918597833314,
+    "effect_upper": 0.9888443757599616
+  },
+  {
+    "player": "Emilien Gailleton",
+    "score_type": "tries",
+    "effect_mean": 0.49570721463309314,
+    "effect_std": 0.21409769462724396,
+    "effect_lower": 0.0928926756564376,
+    "effect_upper": 0.9259594374941744
+  },
+  {
+    "player": "Christopher Tolofua",
+    "score_type": "tries",
+    "effect_mean": 0.4903195447257456,
+    "effect_std": 0.20447326237349053,
+    "effect_lower": 0.09668529224590501,
+    "effect_upper": 0.8969627441070042
+  },
+  {
+    "player": "Ben Tameifuna",
+    "score_type": "tries",
+    "effect_mean": 0.490230382901747,
+    "effect_std": 0.2720289722411319,
+    "effect_lower": -0.031196114500244378,
+    "effect_upper": 1.0262059459664192
+  },
+  {
+    "player": "Fehi Fineanganofo",
+    "score_type": "tries",
+    "effect_mean": 0.48869723683297256,
+    "effect_std": 0.24410135275368483,
+    "effect_lower": 0.019928406770775307,
+    "effect_upper": 0.9684442401874408
+  },
+  {
+    "player": "Romain Taofifenua",
+    "score_type": "tries",
+    "effect_mean": 0.4866269422039934,
+    "effect_std": 0.25718445610069873,
+    "effect_lower": -0.013566439580790016,
+    "effect_upper": 1.012524104994124
+  },
+  {
+    "player": "Esteban Gonzalez",
+    "score_type": "tries",
+    "effect_mean": 0.48495745407936763,
+    "effect_std": 0.27702972592603964,
+    "effect_lower": -0.04914697339788258,
+    "effect_upper": 1.0551572325074017
+  },
+  {
+    "player": "Tommy Freeman",
+    "score_type": "tries",
+    "effect_mean": 0.4848424939997303,
+    "effect_std": 0.14692003426091732,
+    "effect_lower": 0.19956822218794926,
+    "effect_upper": 0.7679719975546903
+  },
+  {
+    "player": "Cameron Woki",
+    "score_type": "tries",
+    "effect_mean": 0.4839114319910461,
+    "effect_std": 0.21563173867255844,
+    "effect_lower": 0.0751637326402509,
+    "effect_upper": 0.9092340563798689
+  },
+  {
+    "player": "Henry Pollock",
+    "score_type": "tries",
+    "effect_mean": 0.4815625903962677,
+    "effect_std": 0.21882036909306374,
+    "effect_lower": 0.0471992616242835,
+    "effect_upper": 0.8975065556338953
+  },
+  {
+    "player": "Jiuta Wainiqolo",
+    "score_type": "tries",
+    "effect_mean": 0.4813556788133235,
+    "effect_std": 0.17028030850638945,
+    "effect_lower": 0.1512004375818965,
+    "effect_upper": 0.8287170941829147
+  },
+  {
+    "player": "Dean Adamson",
+    "score_type": "tries",
+    "effect_mean": 0.4812884109924562,
+    "effect_std": 0.19368258696694882,
+    "effect_lower": 0.09182172085077318,
+    "effect_upper": 0.8393915627073739
+  },
+  {
+    "player": "Antoine Dupont",
+    "score_type": "tries",
+    "effect_mean": 0.4803689652408495,
+    "effect_std": 0.20743934792589241,
+    "effect_lower": 0.08663204475628405,
+    "effect_upper": 0.8958459139992945
+  },
+  {
+    "player": "Sireli Maqala",
+    "score_type": "tries",
+    "effect_mean": 0.48021178244145957,
+    "effect_std": 0.2142074668246178,
+    "effect_lower": 0.08313537359466934,
+    "effect_upper": 0.9032549379292756
+  },
+  {
+    "player": "Shamus Hurley-Langton",
+    "score_type": "tries",
+    "effect_mean": 0.4795636105045739,
+    "effect_std": 0.24868243863895562,
+    "effect_lower": 0.007286568532190816,
+    "effect_upper": 0.981090778654972
+  },
+  {
+    "player": "Baptiste Couilloud",
+    "score_type": "tries",
+    "effect_mean": 0.4712165223009025,
+    "effect_std": 0.22326058584676725,
+    "effect_lower": 0.04004866997912999,
+    "effect_upper": 0.9087620801270933
+  },
+  {
+    "player": "Brian Alainu'uese",
+    "score_type": "tries",
+    "effect_mean": 0.46994590618828475,
+    "effect_std": 0.26901171917199723,
+    "effect_lower": -0.04962560279612307,
+    "effect_upper": 0.9943285997769675
+  },
+  {
+    "player": "Tupou Vaa'i",
+    "score_type": "tries",
+    "effect_mean": 0.46989327211644755,
+    "effect_std": 0.2925521815276458,
+    "effect_lower": -0.11772639407418488,
+    "effect_upper": 1.0412249565052205
+  },
+  {
+    "player": "Michael Ruru",
+    "score_type": "tries",
+    "effect_mean": 0.46749941785105925,
+    "effect_std": 0.20840885019009847,
+    "effect_lower": 0.07361933533584261,
+    "effect_upper": 0.8744571715393842
+  },
+  {
+    "player": "Pierre Schoeman",
+    "score_type": "tries",
+    "effect_mean": 0.46742139496883184,
+    "effect_std": 0.25881912442896926,
+    "effect_lower": -0.026865993227679578,
+    "effect_upper": 0.9858310010633767
+  },
+  {
+    "player": "Juan Martin Gonzalez",
+    "score_type": "tries",
+    "effect_mean": 0.4646348520833253,
+    "effect_std": 0.279078375266148,
+    "effect_lower": -0.07885792587338977,
+    "effect_upper": 1.0077878023315248
+  },
+  {
+    "player": "Rodrigo Marta",
+    "score_type": "tries",
+    "effect_mean": 0.4632751402456135,
+    "effect_std": 0.19484347674964844,
+    "effect_lower": 0.09006565341538562,
+    "effect_upper": 0.8503657354624369
+  },
+  {
+    "player": "Dan Edwards",
+    "score_type": "tries",
+    "effect_mean": 0.4625579864874034,
+    "effect_std": 0.24135563712083247,
+    "effect_lower": 0.0020310702403761234,
+    "effect_upper": 0.9369571539562908
+  },
+  {
+    "player": "Harry Short",
+    "score_type": "tries",
+    "effect_mean": 0.462280100530893,
+    "effect_std": 0.25909514025298064,
+    "effect_lower": -0.04789984539401748,
+    "effect_upper": 0.9768941392084585
+  },
+  {
+    "player": "Raffaele Storti",
+    "score_type": "tries",
+    "effect_mean": 0.4594262720282211,
+    "effect_std": 0.22387939784218222,
+    "effect_lower": 0.03878473032233143,
+    "effect_upper": 0.9133608663409858
+  },
+  {
+    "player": "Arron Reed",
+    "score_type": "tries",
+    "effect_mean": 0.4591285064348557,
+    "effect_std": 0.1952487701944826,
+    "effect_lower": 0.08238555299754685,
+    "effect_upper": 0.8327784143408672
+  },
+  {
+    "player": "Will Jordan",
+    "score_type": "tries",
+    "effect_mean": 0.4556102790645818,
+    "effect_std": 0.2490716879059508,
+    "effect_lower": -0.020923121180916725,
+    "effect_upper": 0.9574896372411975
+  },
+  {
+    "player": "Nicolas Depoortere",
+    "score_type": "tries",
+    "effect_mean": 0.45555867257569077,
+    "effect_std": 0.20398139505777446,
+    "effect_lower": 0.055882377574722884,
+    "effect_upper": 0.8601832297845775
+  },
+  {
+    "player": "Sean Jansen",
+    "score_type": "tries",
+    "effect_mean": 0.45401060268816196,
+    "effect_std": 0.22263741872339946,
+    "effect_lower": 0.01792100185908805,
+    "effect_upper": 0.8844025966650032
+  },
+  {
+    "player": "Lucas Martin",
+    "score_type": "tries",
+    "effect_mean": 0.45105890410711624,
+    "effect_std": 0.2082902911577442,
+    "effect_lower": 0.04224198644848687,
+    "effect_upper": 0.8607023306777303
+  },
+  {
+    "player": "Daniel Rona",
+    "score_type": "tries",
+    "effect_mean": 0.4491602539975926,
+    "effect_std": 0.23365579436965866,
+    "effect_lower": -0.009184944392572794,
+    "effect_upper": 0.9182707813516972
+  },
+  {
+    "player": "Cam Roigard",
+    "score_type": "tries",
+    "effect_mean": 0.4486457451750078,
+    "effect_std": 0.25855363292872835,
+    "effect_lower": -0.0690614483589342,
+    "effect_upper": 0.9340388393676302
+  },
+  {
+    "player": "Noah Nene",
+    "score_type": "tries",
+    "effect_mean": 0.44840702387267545,
+    "effect_std": 0.25408982412539777,
+    "effect_lower": -0.04690994405006141,
+    "effect_upper": 0.9623882731047212
+  },
+  {
+    "player": "Jimi Maximin",
+    "score_type": "tries",
+    "effect_mean": 0.4470172030008874,
+    "effect_std": 0.27935138176142993,
+    "effect_lower": -0.10393045753548329,
+    "effect_upper": 0.9829154083648385
+  },
+  {
+    "player": "Alex Dombrandt",
+    "score_type": "tries",
+    "effect_mean": 0.44625099502716115,
+    "effect_std": 0.23043388864170566,
+    "effect_lower": 0.011440246085624963,
+    "effect_upper": 0.901963814360242
+  },
+  {
+    "player": "Tim Anstee",
+    "score_type": "tries",
+    "effect_mean": 0.44537518058565306,
+    "effect_std": 0.2355715483679942,
+    "effect_lower": -0.023579507968187412,
+    "effect_upper": 0.8990795566132433
+  },
+  {
+    "player": "Jacopo Trulla",
+    "score_type": "tries",
+    "effect_mean": 0.4451221940692103,
+    "effect_std": 0.22552323490694412,
+    "effect_lower": -0.0162671007217951,
+    "effect_upper": 0.8856832663570836
+  },
+  {
+    "player": "Louis Marrou",
+    "score_type": "tries",
+    "effect_mean": 0.44488271899976695,
+    "effect_std": 0.24195775401785943,
+    "effect_lower": -0.025060039492598527,
+    "effect_upper": 0.9163060682231579
+  },
+  {
+    "player": "Paul Boudehent",
+    "score_type": "tries",
+    "effect_mean": 0.44396368627888444,
+    "effect_std": 0.2435801590948986,
+    "effect_lower": -0.03065293984831652,
+    "effect_upper": 0.9131322004611087
+  },
+  {
+    "player": "Dallas McLeod",
+    "score_type": "tries",
+    "effect_mean": 0.4433523350196873,
+    "effect_std": 0.26168636611635737,
+    "effect_lower": -0.08765564008743325,
+    "effect_upper": 0.9700806398928425
+  },
+  {
+    "player": "Justo Piccardo",
+    "score_type": "tries",
+    "effect_mean": 0.44305610995120304,
+    "effect_std": 0.2389781762362078,
+    "effect_lower": -0.025606601268549724,
+    "effect_upper": 0.9026114952372036
+  },
+  {
+    "player": "Boan Venter",
+    "score_type": "tries",
+    "effect_mean": 0.43822497669099153,
+    "effect_std": 0.28742202227405367,
+    "effect_lower": -0.12448978718337894,
+    "effect_upper": 0.9934603277597068
+  },
+  {
+    "player": "George Hendy",
+    "score_type": "tries",
+    "effect_mean": 0.43675875747651527,
+    "effect_std": 0.19688257332804127,
+    "effect_lower": 0.04292502450924063,
+    "effect_upper": 0.8145924529977038
+  },
+  {
+    "player": "Lucas Casey",
+    "score_type": "tries",
+    "effect_mean": 0.43621151514499545,
+    "effect_std": 0.3006542772959391,
+    "effect_lower": -0.15360344784473434,
+    "effect_upper": 1.0234472633236622
+  },
+  {
+    "player": "Matt Cornish",
+    "score_type": "tries",
+    "effect_mean": 0.4337205087338377,
+    "effect_std": 0.25680446735729834,
+    "effect_lower": -0.050258499875636284,
+    "effect_upper": 0.9321705788547028
+  },
+  {
+    "player": "Efi Ma'afu",
+    "score_type": "tries",
+    "effect_mean": 0.43337824180697565,
+    "effect_std": 0.24167560733180324,
+    "effect_lower": -0.021883987563335018,
+    "effect_upper": 0.9071669535911756
+  },
+  {
+    "player": "Emmanuel Meafou",
+    "score_type": "tries",
+    "effect_mean": 0.4326728635163384,
+    "effect_std": 0.24340752392392023,
+    "effect_lower": -0.04925506983295795,
+    "effect_upper": 0.8988649157594872
+  },
+  {
+    "player": "Ruan Venter",
+    "score_type": "tries",
+    "effect_mean": 0.432338708479982,
+    "effect_std": 0.26651298966024467,
+    "effect_lower": -0.09142803056730087,
+    "effect_upper": 0.9537676641062839
+  },
+  {
+    "player": "Kieran Hardy",
+    "score_type": "tries",
+    "effect_mean": 0.4299534571080557,
+    "effect_std": 0.22625479668437362,
+    "effect_lower": -0.008193389707145945,
+    "effect_upper": 0.8853689751673757
+  },
+  {
+    "player": "Arthur Green",
+    "score_type": "tries",
+    "effect_mean": 0.42943487597763047,
+    "effect_std": 0.29334922739269537,
+    "effect_lower": -0.12300728596222572,
+    "effect_upper": 1.012189270279099
+  },
+  {
+    "player": "Will Cave",
+    "score_type": "tries",
+    "effect_mean": 0.4291856505845692,
+    "effect_std": 0.2635615945439505,
+    "effect_lower": -0.09038571241959732,
+    "effect_upper": 0.9574160457567377
+  },
+  {
+    "player": "Emoni Narawa",
+    "score_type": "tries",
+    "effect_mean": 0.4289959562219566,
+    "effect_std": 0.2296385844461216,
+    "effect_lower": -0.021130128563920696,
+    "effect_upper": 0.8626874673906116
+  },
+  {
+    "player": "Tamaiti Williams",
+    "score_type": "tries",
+    "effect_mean": 0.4263722102234466,
+    "effect_std": 0.3068144240887374,
+    "effect_lower": -0.16633687616262735,
+    "effect_upper": 1.0281125784464824
+  },
+  {
+    "player": "Marcell Coetzee",
+    "score_type": "tries",
+    "effect_mean": 0.424824513734278,
+    "effect_std": 0.2445009644180832,
+    "effect_lower": -0.030759277715078855,
+    "effect_upper": 0.9039621548757332
+  },
+  {
+    "player": "Kade Banks",
+    "score_type": "tries",
+    "effect_mean": 0.4230988106984921,
+    "effect_std": 0.25384490532672294,
+    "effect_lower": -0.07277007501321502,
+    "effect_upper": 0.9093163945239242
+  },
+  {
+    "player": "Stanley Solomon",
+    "score_type": "tries",
+    "effect_mean": 0.4224684776865832,
+    "effect_std": 0.2692260051155647,
+    "effect_lower": -0.10552060499604743,
+    "effect_upper": 0.9358822116285934
+  },
+  {
+    "player": "Kolinio Ramoka",
+    "score_type": "tries",
+    "effect_mean": 0.4221345219552112,
+    "effect_std": 0.24307610545569053,
+    "effect_lower": -0.05227672060841572,
+    "effect_upper": 0.897153067080047
+  },
+  {
+    "player": "Teddy Thomas",
+    "score_type": "tries",
+    "effect_mean": 0.41930538975615966,
+    "effect_std": 0.18350771778227806,
+    "effect_lower": 0.06500377165540269,
+    "effect_upper": 0.764698827892757
+  },
+  {
+    "player": "James Pater",
+    "score_type": "tries",
+    "effect_mean": 0.4172041779847523,
+    "effect_std": 0.2721673838683061,
+    "effect_lower": -0.1325866229756747,
+    "effect_upper": 0.9309850180550487
+  },
+  {
+    "player": "Zach Kibirige",
+    "score_type": "tries",
+    "effect_mean": 0.4121985688967264,
+    "effect_std": 0.229443324622087,
+    "effect_lower": -0.017202689582694646,
+    "effect_upper": 0.857342977290905
+  },
+  {
+    "player": "Giorgi Melikidze",
+    "score_type": "tries",
+    "effect_mean": 0.41152598828340653,
+    "effect_std": 0.2710937578470757,
+    "effect_lower": -0.10619436042317112,
+    "effect_upper": 0.9642709095523624
+  },
+  {
+    "player": "Fabien Brau-Boirie",
+    "score_type": "tries",
+    "effect_mean": 0.405759686778759,
+    "effect_std": 0.22524799131600284,
+    "effect_lower": -0.03390240742767353,
+    "effect_upper": 0.8385417079736888
+  },
+  {
+    "player": "Christophe Loustalot",
+    "score_type": "penalties",
+    "effect_mean": 4.176506115642065,
+    "effect_std": 0.17858179119273582,
+    "effect_lower": 3.8410996116439535,
+    "effect_upper": 4.541893374912835
+  },
+  {
+    "player": "Lloyd Hayes",
+    "score_type": "penalties",
+    "effect_mean": 4.0197847780297415,
+    "effect_std": 0.4032974358142587,
+    "effect_lower": 3.247499913000098,
+    "effect_upper": 4.836556491077893
+  },
+  {
+    "player": "Melvyn Jaminet",
+    "score_type": "penalties",
+    "effect_mean": 3.8319398948135186,
+    "effect_std": 0.14373262529204983,
+    "effect_lower": 3.5532224565487236,
+    "effect_upper": 4.120945909217391
+  },
+  {
+    "player": "Romain Trouilloud",
+    "score_type": "penalties",
+    "effect_mean": 3.82126185137221,
+    "effect_std": 0.1733854351366049,
+    "effect_lower": 3.500373258019361,
+    "effect_upper": 4.174303311525062
+  },
+  {
+    "player": "Samuel Marques",
+    "score_type": "penalties",
+    "effect_mean": 3.804618806970575,
+    "effect_std": 0.15233905134830497,
+    "effect_lower": 3.506716280053278,
+    "effect_upper": 4.112460949959061
+  },
+  {
+    "player": "Jeremy Fernandez",
+    "score_type": "penalties",
+    "effect_mean": 3.799001517348833,
+    "effect_std": 0.1595197152049085,
+    "effect_lower": 3.4904509943380124,
+    "effect_upper": 4.125522363041038
+  },
+  {
+    "player": "Alin Conache",
+    "score_type": "penalties",
+    "effect_mean": 3.786677999671066,
+    "effect_std": 0.2902210039911338,
+    "effect_lower": 3.217669096454935,
+    "effect_upper": 4.362709318056105
+  },
+  {
+    "player": "Nolann le Garrec",
+    "score_type": "penalties",
+    "effect_mean": 3.718985190476703,
+    "effect_std": 0.1380714678458263,
+    "effect_lower": 3.452853474608885,
+    "effect_upper": 3.99013419253897
+  },
+  {
+    "player": "Henry Slade",
+    "score_type": "penalties",
+    "effect_mean": 3.38069089118035,
+    "effect_std": 0.1446965630404446,
+    "effect_lower": 3.1057529111336466,
+    "effect_upper": 3.6644180303030147
+  },
+  {
+    "player": "Alex Lozowski",
+    "score_type": "penalties",
+    "effect_mean": 3.2999449337849414,
+    "effect_std": 0.22272280886188003,
+    "effect_lower": 2.8727185916273736,
+    "effect_upper": 3.7341828023457255
+  },
+  {
+    "player": "Gonzalo L\u00f3pez-Bontempo",
+    "score_type": "penalties",
+    "effect_mean": 3.2467167914188155,
+    "effect_std": 0.38070897451860486,
+    "effect_lower": 2.452761486200093,
+    "effect_upper": 3.986736350401068
+  },
+  {
+    "player": "Franck Pourteau",
+    "score_type": "penalties",
+    "effect_mean": 3.226433873446096,
+    "effect_std": 0.15752210143000756,
+    "effect_lower": 2.916894900365234,
+    "effect_upper": 3.5375283789958596
+  },
+  {
+    "player": "Rhys Carr\u00e9",
+    "score_type": "penalties",
+    "effect_mean": 3.22091878224623,
+    "effect_std": 1.051238261291626,
+    "effect_lower": 1.0566354866860201,
+    "effect_upper": 5.142500052960347
+  },
+  {
+    "player": "Tommaso Allan",
+    "score_type": "penalties",
+    "effect_mean": 3.162278461151124,
+    "effect_std": 0.14708686146270608,
+    "effect_lower": 2.877464807756038,
+    "effect_upper": 3.4480994433239895
+  },
+  {
+    "player": "Antoine Aucagne",
+    "score_type": "penalties",
+    "effect_mean": 3.1564067545849843,
+    "effect_std": 0.15875283765870524,
+    "effect_lower": 2.8494680343378307,
+    "effect_upper": 3.4591609573165534
+  },
+  {
+    "player": "Jimmy Gopperth",
+    "score_type": "penalties",
+    "effect_mean": 3.1398879659077545,
+    "effect_std": 0.2755656079946616,
+    "effect_lower": 2.6031833838808422,
+    "effect_upper": 3.6601239259295446
+  },
+  {
+    "player": "Sam Gilbert",
+    "score_type": "penalties",
+    "effect_mean": 3.1292972592121844,
+    "effect_std": 0.15317865907487974,
+    "effect_lower": 2.8284392441050903,
+    "effect_upper": 3.4349150510664885
+  },
+  {
+    "player": "Lucas Meret",
+    "score_type": "penalties",
+    "effect_mean": 3.105976242710182,
+    "effect_std": 0.118063860000913,
+    "effect_lower": 2.8740669608926193,
+    "effect_upper": 3.3373975957172792
+  },
+  {
+    "player": "Dachi Papunashvili",
+    "score_type": "penalties",
+    "effect_mean": 3.0980889482259797,
+    "effect_std": 0.20206602462634615,
+    "effect_lower": 2.699357665311578,
+    "effect_upper": 3.496687563931009
+  },
+  {
+    "player": "Leo Coly",
+    "score_type": "penalties",
+    "effect_mean": 2.9922276207627725,
+    "effect_std": 0.17511606809249727,
+    "effect_lower": 2.6378905771109005,
+    "effect_upper": 3.3497702316859135
+  },
+  {
+    "player": "Richie Asiata",
+    "score_type": "penalties",
+    "effect_mean": 2.987677821615575,
+    "effect_std": 0.7865325163092627,
+    "effect_lower": 1.4554569380694782,
+    "effect_upper": 4.558334782546676
+  },
+  {
+    "player": "Joe Simmonds",
+    "score_type": "penalties",
+    "effect_mean": 2.9366499061926485,
+    "effect_std": 0.11901908553553078,
+    "effect_lower": 2.7077271971351937,
+    "effect_upper": 3.179790623811788
+  },
+  {
+    "player": "Thomas Ramos",
+    "score_type": "penalties",
+    "effect_mean": 2.910533185130884,
+    "effect_std": 0.11183592102848851,
+    "effect_lower": 2.695709720386145,
+    "effect_upper": 3.141968105893187
+  },
+  {
+    "player": "Edgar Retiere",
+    "score_type": "penalties",
+    "effect_mean": 2.8988149745354415,
+    "effect_std": 0.1642398775063093,
+    "effect_lower": 2.5805920877171533,
+    "effect_upper": 3.21995898374628
+  },
+  {
+    "player": "Cohen Jasper",
+    "score_type": "penalties",
+    "effect_mean": 2.8985980170171914,
+    "effect_std": 0.5813159681567593,
+    "effect_lower": 1.7244317901784567,
+    "effect_upper": 4.052124540801
+  },
+  {
+    "player": "Nathan Doak",
+    "score_type": "penalties",
+    "effect_mean": 2.8759446946019582,
+    "effect_std": 0.15053999314533223,
+    "effect_lower": 2.5777759397020903,
+    "effect_upper": 3.1711956356254305
+  },
+  {
+    "player": "Paul Berges",
+    "score_type": "penalties",
+    "effect_mean": 2.867261548210812,
+    "effect_std": 0.20116155903847127,
+    "effect_lower": 2.469445283988242,
+    "effect_upper": 3.2715150972068763
+  },
+  {
+    "player": "Romuald Seguy",
+    "score_type": "penalties",
+    "effect_mean": 2.8614879619680558,
+    "effect_std": 0.1271302269698541,
+    "effect_lower": 2.6246917928278464,
+    "effect_upper": 3.113816303627911
+  },
+  {
+    "player": "Jerome Bosviel",
+    "score_type": "penalties",
+    "effect_mean": 2.858120837681092,
+    "effect_std": 0.13777669541328375,
+    "effect_lower": 2.6015390727091705,
+    "effect_upper": 3.1359006999119656
+  },
+  {
+    "player": "John Cooney",
+    "score_type": "penalties",
+    "effect_mean": 2.844580428834541,
+    "effect_std": 0.18771476447712762,
+    "effect_lower": 2.4883613202660047,
+    "effect_upper": 3.2168443854603437
+  },
+  {
+    "player": "Maxime Lucu",
+    "score_type": "penalties",
+    "effect_mean": 2.8396156772508916,
+    "effect_std": 0.1368740286900596,
+    "effect_lower": 2.582880477622123,
+    "effect_upper": 3.116865417325217
+  },
+  {
+    "player": "Sam Davies",
+    "score_type": "penalties",
+    "effect_mean": 2.8322197215123914,
+    "effect_std": 0.14985040975438857,
+    "effect_lower": 2.5274898467140963,
+    "effect_upper": 3.129812734852325
+  },
+  {
+    "player": "Nicol\u00e1s Garafulic",
+    "score_type": "penalties",
+    "effect_mean": 2.8307101277777633,
+    "effect_std": 0.767648908485912,
+    "effect_lower": 1.324438986971727,
+    "effect_upper": 4.348259227701213
+  },
+  {
+    "player": "Zack Holmes",
+    "score_type": "penalties",
+    "effect_mean": 2.825452366627891,
+    "effect_std": 0.18159455452232767,
+    "effect_lower": 2.471993217861582,
+    "effect_upper": 3.1833497068132535
+  },
+  {
+    "player": "Thomas Salles",
+    "score_type": "penalties",
+    "effect_mean": 2.7907975923210357,
+    "effect_std": 0.17636959779355812,
+    "effect_lower": 2.442042439630009,
+    "effect_upper": 3.1385002016913788
+  },
+  {
+    "player": "Jules Plisson",
+    "score_type": "penalties",
+    "effect_mean": 2.780298374104276,
+    "effect_std": 0.1797210087526165,
+    "effect_lower": 2.4254845224938393,
+    "effect_upper": 3.1450056614442925
+  },
+  {
+    "player": "Iban Laclau",
+    "score_type": "penalties",
+    "effect_mean": 2.773698792687867,
+    "effect_std": 0.20668881815972046,
+    "effect_lower": 2.3788803571445816,
+    "effect_upper": 3.1819677725518956
+  },
+  {
+    "player": "Marc Palmier",
+    "score_type": "penalties",
+    "effect_mean": 2.7735525228565745,
+    "effect_std": 0.16108875591407265,
+    "effect_lower": 2.460759351956059,
+    "effect_upper": 3.1061969681772807
+  },
+  {
+    "player": "L\u00e9o Berdeu",
+    "score_type": "penalties",
+    "effect_mean": 2.759311721719929,
+    "effect_std": 0.11512702375129906,
+    "effect_lower": 2.5414270362005653,
+    "effect_upper": 2.9924511027205782
+  },
+  {
+    "player": "Joris Segonds",
+    "score_type": "penalties",
+    "effect_mean": 2.752913544336197,
+    "effect_std": 0.1154785165549426,
+    "effect_lower": 2.521130181281927,
+    "effect_upper": 2.9876208464412968
+  },
+  {
+    "player": "George Barton",
+    "score_type": "penalties",
+    "effect_mean": 2.752722632850045,
+    "effect_std": 0.17123723829437879,
+    "effect_lower": 2.416290666133473,
+    "effect_upper": 3.0875705699574962
+  },
+  {
+    "player": "Camille Lopez",
+    "score_type": "penalties",
+    "effect_mean": 2.750070915552407,
+    "effect_std": 0.19743507213200687,
+    "effect_lower": 2.365836331161233,
+    "effect_upper": 3.1393492747398537
+  },
+  {
+    "player": "James Williams",
+    "score_type": "penalties",
+    "effect_mean": 2.7487476101226673,
+    "effect_std": 0.20048610435270514,
+    "effect_lower": 2.341979119202642,
+    "effect_upper": 3.1410582083770904
+  },
+  {
+    "player": "Theo Vidal",
+    "score_type": "penalties",
+    "effect_mean": 2.742340949523238,
+    "effect_std": 0.30149442075287947,
+    "effect_lower": 2.166264803047592,
+    "effect_upper": 3.3253098475730947
+  },
+  {
+    "player": "Enzo Selponi",
+    "score_type": "penalties",
+    "effect_mean": 2.738313098933231,
+    "effect_std": 0.21782198620412363,
+    "effect_lower": 2.3347196072043346,
+    "effect_upper": 3.1861196113968693
+  },
+  {
+    "player": "Paddy Jackson",
+    "score_type": "penalties",
+    "effect_mean": 2.732259103251042,
+    "effect_std": 0.20088852836613738,
+    "effect_lower": 2.3428036169802526,
+    "effect_upper": 3.135741251143827
+  },
+  {
+    "player": "Zack Henry",
+    "score_type": "penalties",
+    "effect_mean": 2.728568286728919,
+    "effect_std": 0.15377657821088198,
+    "effect_lower": 2.43770068672186,
+    "effect_upper": 3.0353126554505137
+  },
+  {
+    "player": "Callum Grieve",
+    "score_type": "penalties",
+    "effect_mean": 2.715190056692976,
+    "effect_std": 0.15434184721774033,
+    "effect_lower": 2.4202696005305273,
+    "effect_upper": 3.009234798676487
+  },
+  {
+    "player": "Hugo Goyenech",
+    "score_type": "penalties",
+    "effect_mean": 2.7067880352308933,
+    "effect_std": 0.4875959027785817,
+    "effect_lower": 1.7805546436721216,
+    "effect_upper": 3.647163324196208
+  },
+  {
+    "player": "Pete Lydon",
+    "score_type": "penalties",
+    "effect_mean": 2.6955550019652885,
+    "effect_std": 0.519800820869016,
+    "effect_lower": 1.6945267502985797,
+    "effect_upper": 3.750270627000936
+  },
+  {
+    "player": "Hugo Cerisier",
+    "score_type": "penalties",
+    "effect_mean": 2.6871347534757724,
+    "effect_std": 0.15598991806455484,
+    "effect_lower": 2.3775628649990628,
+    "effect_upper": 2.99385165287943
+  },
+  {
+    "player": "Enzo Herve",
+    "score_type": "penalties",
+    "effect_mean": 2.6738106183822015,
+    "effect_std": 0.14736982577602525,
+    "effect_lower": 2.3970151250260074,
+    "effect_upper": 2.972308968509086
+  },
+  {
+    "player": "Thomas Dolhagaray",
+    "score_type": "penalties",
+    "effect_mean": 2.6655303539349036,
+    "effect_std": 0.13748465331660115,
+    "effect_lower": 2.380981272571613,
+    "effect_upper": 2.9331915816984178
+  },
+  {
+    "player": "Johnny McPhillips",
+    "score_type": "penalties",
+    "effect_mean": 2.659237693968141,
+    "effect_std": 0.18579426888129869,
+    "effect_lower": 2.3038009913506308,
+    "effect_upper": 3.0293325608507016
+  },
+  {
+    "player": "Angus O'Brien",
+    "score_type": "penalties",
+    "effect_mean": 2.6584130292503985,
+    "effect_std": 0.15273982321705043,
+    "effect_lower": 2.359743782411457,
+    "effect_upper": 2.966525641344299
+  },
+  {
+    "player": "Shaun Reynolds",
+    "score_type": "penalties",
+    "effect_mean": 2.653909897937331,
+    "effect_std": 0.135599126576085,
+    "effect_lower": 2.4019584181050186,
+    "effect_upper": 2.928090708266367
+  },
+  {
+    "player": "Tanguy Menoret",
+    "score_type": "penalties",
+    "effect_mean": 2.652728290121109,
+    "effect_std": 0.27046253543902626,
+    "effect_lower": 2.1076803457664717,
+    "effect_upper": 3.174365643403677
+  },
+  {
+    "player": "Josh Hodge",
+    "score_type": "penalties",
+    "effect_mean": 2.644555138729279,
+    "effect_std": 0.19787450575892848,
+    "effect_lower": 2.2475125867292998,
+    "effect_upper": 3.0344050574590566
+  },
+  {
+    "player": "Ewan Ashman",
+    "score_type": "penalties",
+    "effect_mean": 2.6408256821231295,
+    "effect_std": 0.44880548896428346,
+    "effect_lower": 1.7945961796722423,
+    "effect_upper": 3.4944430274303766
+  },
+  {
+    "player": "Hugo Reus",
+    "score_type": "penalties",
+    "effect_mean": 2.6398084131834487,
+    "effect_std": 0.15663932941616496,
+    "effect_lower": 2.33456482027719,
+    "effect_upper": 2.963655145750226
+  },
+  {
+    "player": "Axel Desperes",
+    "score_type": "penalties",
+    "effect_mean": 2.6352695153307897,
+    "effect_std": 0.1246983070451713,
+    "effect_lower": 2.4025957173912613,
+    "effect_upper": 2.8826744760981207
+  },
+  {
+    "player": "Willie du Plessis",
+    "score_type": "penalties",
+    "effect_mean": 2.628299918060253,
+    "effect_std": 0.13901618069997568,
+    "effect_lower": 2.364621291282409,
+    "effect_upper": 2.9001930376251828
+  },
+  {
+    "player": "Martin Meliande",
+    "score_type": "penalties",
+    "effect_mean": 2.622737697703188,
+    "effect_std": 0.1442916055930467,
+    "effect_lower": 2.351589851068056,
+    "effect_upper": 2.9076900749127534
+  },
+  {
+    "player": "Dan Sheehan",
+    "score_type": "penalties",
+    "effect_mean": 2.6199865862322262,
+    "effect_std": 0.40918102135177475,
+    "effect_lower": 1.8281538978486922,
+    "effect_upper": 3.3967986701492645
+  },
+  {
+    "player": "Domingo Miotti",
+    "score_type": "penalties",
+    "effect_mean": 2.619281754222053,
+    "effect_std": 0.12722254662146057,
+    "effect_lower": 2.3732151892194078,
+    "effect_upper": 2.8718032490479497
+  },
+  {
+    "player": "Thibault Santoro",
+    "score_type": "penalties",
+    "effect_mean": 2.5873678972120944,
+    "effect_std": 0.2948866781444662,
+    "effect_lower": 2.017804182665287,
+    "effect_upper": 3.1559868556592248
+  },
+  {
+    "player": "Ugo Seunes",
+    "score_type": "penalties",
+    "effect_mean": 2.579901168116825,
+    "effect_std": 0.1321081920721894,
+    "effect_lower": 2.332911042144868,
+    "effect_upper": 2.848456395187831
+  },
+  {
+    "player": "Jamie Shillcock",
+    "score_type": "penalties",
+    "effect_mean": 2.57793253499326,
+    "effect_std": 0.13389006750034502,
+    "effect_lower": 2.3123083063254013,
+    "effect_upper": 2.830526022054381
+  },
+  {
+    "player": "Ben Botica",
+    "score_type": "penalties",
+    "effect_mean": 2.57752745663102,
+    "effect_std": 0.13961822520923883,
+    "effect_lower": 2.3054340534208135,
+    "effect_upper": 2.8494481605220536
+  },
+  {
+    "player": "Yohan le Bourhis",
+    "score_type": "penalties",
+    "effect_mean": 2.5707733254007796,
+    "effect_std": 0.18258127951238523,
+    "effect_lower": 2.213019723103807,
+    "effect_upper": 2.9206424033902465
+  },
+  {
+    "player": "Leo Berdeu",
+    "score_type": "penalties",
+    "effect_mean": 2.560447097892008,
+    "effect_std": 0.40201540592952084,
+    "effect_lower": 1.7726140524623242,
+    "effect_upper": 3.3279872073101857
+  },
+  {
+    "player": "Louis Carbonel",
+    "score_type": "penalties",
+    "effect_mean": 2.558690363338429,
+    "effect_std": 0.1119329019045333,
+    "effect_lower": 2.3455076912687187,
+    "effect_upper": 2.7760069275100516
+  },
+  {
+    "player": "Romain Riguet",
+    "score_type": "penalties",
+    "effect_mean": 2.5509799197502057,
+    "effect_std": 0.30380822504886446,
+    "effect_lower": 1.9521927740651532,
+    "effect_upper": 3.1546847122310937
+  },
+  {
+    "player": "Justin Bouraux",
+    "score_type": "penalties",
+    "effect_mean": 2.549492190664494,
+    "effect_std": 0.13688341318068928,
+    "effect_lower": 2.294915612843514,
+    "effect_upper": 2.8295005681163454
+  },
+  {
+    "player": "Joaquin de la Vega Mendia",
+    "score_type": "penalties",
+    "effect_mean": 2.549046810894982,
+    "effect_std": 0.179300468635477,
+    "effect_lower": 2.210955852955279,
+    "effect_upper": 2.914616021438711
+  },
+  {
+    "player": "Marius Domon",
+    "score_type": "penalties",
+    "effect_mean": 2.5375236152771223,
+    "effect_std": 0.1856906280495883,
+    "effect_lower": 2.178282110991571,
+    "effect_upper": 2.8983546276657495
+  },
+  {
+    "player": "Thomas Fortunel",
+    "score_type": "penalties",
+    "effect_mean": 2.53555951391491,
+    "effect_std": 0.1641371854919691,
+    "effect_lower": 2.225348365093264,
+    "effect_upper": 2.863937259599055
+  },
+  {
+    "player": "Valentin Delpy",
+    "score_type": "penalties",
+    "effect_mean": 2.525506448258917,
+    "effect_std": 0.13523858945888612,
+    "effect_lower": 2.2703111286932645,
+    "effect_upper": 2.8013114933152723
+  },
+  {
+    "player": "Craig Willis",
+    "score_type": "penalties",
+    "effect_mean": 2.519845186171784,
+    "effect_std": 0.14541968301651448,
+    "effect_lower": 2.240632765559765,
+    "effect_upper": 2.80674700145242
+  },
+  {
+    "player": "Baptiste Germain",
+    "score_type": "penalties",
+    "effect_mean": 2.5187722952921874,
+    "effect_std": 0.27753556478266284,
+    "effect_lower": 1.9782419831970726,
+    "effect_upper": 3.0655008246040945
+  },
+  {
+    "player": "Robert du Preez",
+    "score_type": "penalties",
+    "effect_mean": 2.5178335860162404,
+    "effect_std": 0.19280119801437653,
+    "effect_lower": 2.16003555082279,
+    "effect_upper": 2.901769429861404
+  },
+  {
+    "player": "Santiago Videla",
+    "score_type": "penalties",
+    "effect_mean": 2.5111259299452757,
+    "effect_std": 0.628207892817306,
+    "effect_lower": 1.3012250032466501,
+    "effect_upper": 3.803872849378275
+  },
+  {
+    "player": "Ben Urdapilleta",
+    "score_type": "penalties",
+    "effect_mean": 2.489161598723596,
+    "effect_std": 0.13638568824378736,
+    "effect_lower": 2.2144612844055076,
+    "effect_upper": 2.7550624123074936
+  },
+  {
+    "player": "Maxime Lafage",
+    "score_type": "penalties",
+    "effect_mean": 2.4844401128595837,
+    "effect_std": 0.110605760007163,
+    "effect_lower": 2.274899386630154,
+    "effect_upper": 2.7102008078771966
+  },
+  {
+    "player": "Chris Smith",
+    "score_type": "penalties",
+    "effect_mean": 2.469579465209957,
+    "effect_std": 0.12517858115932926,
+    "effect_lower": 2.2346466889806167,
+    "effect_upper": 2.722482468482619
+  },
+  {
+    "player": "Jules Soulan",
+    "score_type": "penalties",
+    "effect_mean": 2.465659331537718,
+    "effect_std": 0.17964136661106192,
+    "effect_lower": 2.1197204524610718,
+    "effect_upper": 2.818639797789492
+  },
+  {
+    "player": "Kurt Eklund",
+    "score_type": "penalties",
+    "effect_mean": 2.457319001777627,
+    "effect_std": 0.7506462016497504,
+    "effect_lower": 0.9441454748461778,
+    "effect_upper": 3.8701952474555257
+  },
+  {
+    "player": "Jurie Matthee",
+    "score_type": "penalties",
+    "effect_mean": 2.457126505472711,
+    "effect_std": 0.16619539279509693,
+    "effect_lower": 2.1249054229961035,
+    "effect_upper": 2.771293383309212
+  },
+  {
+    "player": "Tristan Tedder",
+    "score_type": "penalties",
+    "effect_mean": 2.4565308149266505,
+    "effect_std": 0.21208963714703233,
+    "effect_lower": 2.0441636807954344,
+    "effect_upper": 2.8923919517518
+  },
+  {
+    "player": "Corentin Glenat",
+    "score_type": "penalties",
+    "effect_mean": 2.444870950910032,
+    "effect_std": 0.21551282189907756,
+    "effect_lower": 2.030466440003435,
+    "effect_upper": 2.854985524170574
+  },
+  {
+    "player": "Benjam\u00edn Bonasso",
+    "score_type": "penalties",
+    "effect_mean": 2.431518667691371,
+    "effect_std": 1.1501961640823022,
+    "effect_lower": 0.05842842841133941,
+    "effect_upper": 4.659612314695436
+  },
+  {
+    "player": "Tedo Abzhandadze",
+    "score_type": "penalties",
+    "effect_mean": 2.4253750825367764,
+    "effect_std": 0.1417366614289415,
+    "effect_lower": 2.1614416356678148,
+    "effect_upper": 2.7041308998807296
+  },
+  {
+    "player": "Matt Faessler",
+    "score_type": "penalties",
+    "effect_mean": 2.419619968419828,
+    "effect_std": 0.7110997755351035,
+    "effect_lower": 1.0807769636299838,
+    "effect_upper": 3.8358786913044804
+  },
+  {
+    "player": "Tiaan Swanepoel",
+    "score_type": "penalties",
+    "effect_mean": 2.418335449686989,
+    "effect_std": 0.37917596975151774,
+    "effect_lower": 1.6842029412860675,
+    "effect_upper": 3.1542358832890693
+  },
+  {
+    "player": "Tom Raffy",
+    "score_type": "penalties",
+    "effect_mean": 2.4012149223187165,
+    "effect_std": 0.30310550891413884,
+    "effect_lower": 1.829136441575707,
+    "effect_upper": 3.0267100137516425
+  },
+  {
+    "player": "Louis le Brun",
+    "score_type": "penalties",
+    "effect_mean": 2.3984317819548977,
+    "effect_std": 0.14634845881918604,
+    "effect_lower": 2.1177205763544404,
+    "effect_upper": 2.6817517382630935
+  },
+  {
+    "player": "Curwin Bosch",
+    "score_type": "penalties",
+    "effect_mean": 2.395803288412018,
+    "effect_std": 0.14504051409430038,
+    "effect_lower": 2.123411672948754,
+    "effect_upper": 2.694149402302679
+  },
+  {
+    "player": "Luka Matkava",
+    "score_type": "penalties",
+    "effect_mean": 2.3881306883157363,
+    "effect_std": 0.14694374602434657,
+    "effect_lower": 2.102535356779798,
+    "effect_upper": 2.670888920097896
+  },
+  {
+    "player": "Duncan Weir",
+    "score_type": "penalties",
+    "effect_mean": 2.384880993321339,
+    "effect_std": 0.2627881330153718,
+    "effect_lower": 1.8780514456613007,
+    "effect_upper": 2.9034036315194767
+  },
+  {
+    "player": "Luka Keletaona",
+    "score_type": "penalties",
+    "effect_mean": 2.3818195763730494,
+    "effect_std": 0.36623137985550414,
+    "effect_lower": 1.6874118445292217,
+    "effect_upper": 3.130170290308658
+  },
+  {
+    "player": "Christophe Loustalot",
+    "score_type": "conversions",
+    "effect_mean": 4.071483053628973,
+    "effect_std": 0.16903190408170374,
+    "effect_lower": 3.7452926573623326,
+    "effect_upper": 4.400600929362742
+  },
+  {
+    "player": "Lloyd Hayes",
+    "score_type": "conversions",
+    "effect_mean": 3.9186706210734736,
+    "effect_std": 0.3910595000207049,
+    "effect_lower": 3.163540076514582,
+    "effect_upper": 4.7244819700068925
+  },
+  {
+    "player": "Melvyn Jaminet",
+    "score_type": "conversions",
+    "effect_mean": 3.7356544812972765,
+    "effect_std": 0.13693566090867312,
+    "effect_lower": 3.476324548165864,
+    "effect_upper": 4.010665269586316
+  },
+  {
+    "player": "Romain Trouilloud",
+    "score_type": "conversions",
+    "effect_mean": 3.7251543994043828,
+    "effect_std": 0.16440483589573818,
+    "effect_lower": 3.410583531718016,
+    "effect_upper": 4.047363769041194
+  },
+  {
+    "player": "Samuel Marques",
+    "score_type": "conversions",
+    "effect_mean": 3.708944356684893,
+    "effect_std": 0.14359732980469864,
+    "effect_lower": 3.424425156782804,
+    "effect_upper": 3.990993056323103
+  },
+  {
+    "player": "Jeremy Fernandez",
+    "score_type": "conversions",
+    "effect_mean": 3.7035032998814463,
+    "effect_std": 0.1516925742960935,
+    "effect_lower": 3.417368599111893,
+    "effect_upper": 4.0129808366710895
+  },
+  {
+    "player": "Alin Conache",
+    "score_type": "conversions",
+    "effect_mean": 3.691340775835993,
+    "effect_std": 0.2789649402912351,
+    "effect_lower": 3.156118835863197,
+    "effect_upper": 4.242602344237119
+  },
+  {
+    "player": "Nolann le Garrec",
+    "score_type": "conversions",
+    "effect_mean": 3.625554117331184,
+    "effect_std": 0.13187704872725606,
+    "effect_lower": 3.376007012991437,
+    "effect_upper": 3.8870901183503284
+  },
+  {
+    "player": "Henry Slade",
+    "score_type": "conversions",
+    "effect_mean": 3.2957755110078972,
+    "effect_std": 0.13937407668175134,
+    "effect_lower": 3.023661855333401,
+    "effect_upper": 3.5750356676905843
+  },
+  {
+    "player": "Alex Lozowski",
+    "score_type": "conversions",
+    "effect_mean": 3.2168469525033765,
+    "effect_std": 0.21282912908455207,
+    "effect_lower": 2.7964986875045907,
+    "effect_upper": 3.629984665356057
+  },
+  {
+    "player": "Gonzalo L\u00f3pez-Bontempo",
+    "score_type": "conversions",
+    "effect_mean": 3.165257793299477,
+    "effect_std": 0.3716866336021646,
+    "effect_lower": 2.4063823408092833,
+    "effect_upper": 3.913586447022641
+  },
+  {
+    "player": "Franck Pourteau",
+    "score_type": "conversions",
+    "effect_mean": 3.145401444271497,
+    "effect_std": 0.15227725243613457,
+    "effect_lower": 2.857590018229317,
+    "effect_upper": 3.4436075735380016
+  },
+  {
+    "player": "Rhys Carr\u00e9",
+    "score_type": "conversions",
+    "effect_mean": 3.1400483437978504,
+    "effect_std": 1.024948093975659,
+    "effect_lower": 1.0388757620450997,
+    "effect_upper": 5.006470494728142
+  },
+  {
+    "player": "Tommaso Allan",
+    "score_type": "conversions",
+    "effect_mean": 3.082833143287554,
+    "effect_std": 0.14164090659067116,
+    "effect_lower": 2.8127589113212177,
+    "effect_upper": 3.3676817345963816
+  },
+  {
+    "player": "Antoine Aucagne",
+    "score_type": "conversions",
+    "effect_mean": 3.0770845178507984,
+    "effect_std": 0.15254675630624318,
+    "effect_lower": 2.7899821206472764,
+    "effect_upper": 3.377064649533009
+  },
+  {
+    "player": "Jimmy Gopperth",
+    "score_type": "conversions",
+    "effect_mean": 3.060669716013758,
+    "effect_std": 0.26381814832380934,
+    "effect_lower": 2.5391497977641064,
+    "effect_upper": 3.587806627910272
+  },
+  {
+    "player": "Sam Gilbert",
+    "score_type": "conversions",
+    "effect_mean": 3.050767319093743,
+    "effect_std": 0.14933971435863563,
+    "effect_lower": 2.769328526177993,
+    "effect_upper": 3.3369385039738355
+  },
+  {
+    "player": "Lucas Meret",
+    "score_type": "conversions",
+    "effect_mean": 3.0279279853731986,
+    "effect_std": 0.11235280827281609,
+    "effect_lower": 2.812123947357258,
+    "effect_upper": 3.2470206794996863
+  },
+  {
+    "player": "Dachi Papunashvili",
+    "score_type": "conversions",
+    "effect_mean": 3.0203577198736613,
+    "effect_std": 0.19733602794076535,
+    "effect_lower": 2.6332430528927975,
+    "effect_upper": 3.4068432659233405
+  },
+  {
+    "player": "Leo Coly",
+    "score_type": "conversions",
+    "effect_mean": 2.9169866010357084,
+    "effect_std": 0.1679680102227582,
+    "effect_lower": 2.572502009881749,
+    "effect_upper": 3.2481857950617283
+  },
+  {
+    "player": "Richie Asiata",
+    "score_type": "conversions",
+    "effect_mean": 2.9123273988784475,
+    "effect_std": 0.7648208340490523,
+    "effect_lower": 1.428186745423796,
+    "effect_upper": 4.419391183010832
+  },
+  {
+    "player": "Joe Simmonds",
+    "score_type": "conversions",
+    "effect_mean": 2.8628639939155054,
+    "effect_std": 0.11373611166546763,
+    "effect_lower": 2.638692321971556,
+    "effect_upper": 3.0883419221172894
+  },
+  {
+    "player": "Thomas Ramos",
+    "score_type": "conversions",
+    "effect_mean": 2.8373462200457453,
+    "effect_std": 0.10515510925069688,
+    "effect_lower": 2.6402620433700252,
+    "effect_upper": 3.0477116058673435
+  },
+  {
+    "player": "Edgar Retiere",
+    "score_type": "conversions",
+    "effect_mean": 2.825901423676408,
+    "effect_std": 0.15709680135946194,
+    "effect_lower": 2.522351593196874,
+    "effect_upper": 3.137868857920456
+  },
+  {
+    "player": "Cohen Jasper",
+    "score_type": "conversions",
+    "effect_mean": 2.8255736494022035,
+    "effect_std": 0.5649499387119495,
+    "effect_lower": 1.6977703504895714,
+    "effect_upper": 3.9400536129510524
+  },
+  {
+    "player": "Nathan Doak",
+    "score_type": "conversions",
+    "effect_mean": 2.8036875902912906,
+    "effect_std": 0.14528605124915886,
+    "effect_lower": 2.5263910591233745,
+    "effect_upper": 3.0964931693681033
+  },
+  {
+    "player": "Paul Berges",
+    "score_type": "conversions",
+    "effect_mean": 2.7949457714619745,
+    "effect_std": 0.19071472371838816,
+    "effect_lower": 2.413807336112175,
+    "effect_upper": 3.1742114851176075
+  },
+  {
+    "player": "Romuald Seguy",
+    "score_type": "conversions",
+    "effect_mean": 2.789648438858951,
+    "effect_std": 0.1233113789572192,
+    "effect_lower": 2.5548257069525966,
+    "effect_upper": 3.031153713370925
+  },
+  {
+    "player": "Jerome Bosviel",
+    "score_type": "conversions",
+    "effect_mean": 2.7861274619362835,
+    "effect_std": 0.12841331053235377,
+    "effect_lower": 2.542269657986331,
+    "effect_upper": 3.043099521414084
+  },
+  {
+    "player": "John Cooney",
+    "score_type": "conversions",
+    "effect_mean": 2.7729450490493393,
+    "effect_std": 0.1791390339002548,
+    "effect_lower": 2.425979760844447,
+    "effect_upper": 3.131497035781192
+  },
+  {
+    "player": "Maxime Lucu",
+    "score_type": "conversions",
+    "effect_mean": 2.7682907456699857,
+    "effect_std": 0.13203245871821354,
+    "effect_lower": 2.5149870176630595,
+    "effect_upper": 3.0278750992247883
+  },
+  {
+    "player": "Sam Davies",
+    "score_type": "conversions",
+    "effect_mean": 2.760942736092644,
+    "effect_std": 0.142265834730251,
+    "effect_lower": 2.478406467800736,
+    "effect_upper": 3.0493437134055044
+  },
+  {
+    "player": "Nicol\u00e1s Garafulic",
+    "score_type": "conversions",
+    "effect_mean": 2.759333649011468,
+    "effect_std": 0.7472681013699338,
+    "effect_lower": 1.3020374826101662,
+    "effect_upper": 4.234540832861946
+  },
+  {
+    "player": "Zack Holmes",
+    "score_type": "conversions",
+    "effect_mean": 2.754500793124756,
+    "effect_std": 0.17636420363473929,
+    "effect_lower": 2.418460964988773,
+    "effect_upper": 3.099413092360396
+  },
+  {
+    "player": "Thomas Salles",
+    "score_type": "conversions",
+    "effect_mean": 2.7206510964725306,
+    "effect_std": 0.17033128859833846,
+    "effect_lower": 2.3974108849913334,
+    "effect_upper": 3.0460805704180207
+  },
+  {
+    "player": "Jules Plisson",
+    "score_type": "conversions",
+    "effect_mean": 2.7103522048965116,
+    "effect_std": 0.17254452506065002,
+    "effect_lower": 2.3877027893581446,
+    "effect_upper": 3.060500566578869
+  },
+  {
+    "player": "Iban Laclau",
+    "score_type": "conversions",
+    "effect_mean": 2.703924763603485,
+    "effect_std": 0.19946039685189418,
+    "effect_lower": 2.3286818057917635,
+    "effect_upper": 3.095830071162601
+  },
+  {
+    "player": "Marc Palmier",
+    "score_type": "conversions",
+    "effect_mean": 2.703749385451729,
+    "effect_std": 0.15362330061000407,
+    "effect_lower": 2.4190888276473426,
+    "effect_upper": 3.0143341013916793
+  },
+  {
+    "player": "L\u00e9o Berdeu",
+    "score_type": "conversions",
+    "effect_mean": 2.689934124150283,
+    "effect_std": 0.10904647796389834,
+    "effect_lower": 2.4772259986514547,
+    "effect_upper": 2.9084268329919714
+  },
+  {
+    "player": "Joris Segonds",
+    "score_type": "conversions",
+    "effect_mean": 2.6836294373777,
+    "effect_std": 0.10767309137867806,
+    "effect_lower": 2.4781604217259616,
+    "effect_upper": 2.899263232368826
+  },
+  {
+    "player": "George Barton",
+    "score_type": "conversions",
+    "effect_mean": 2.683478229426305,
+    "effect_std": 0.1643857885517515,
+    "effect_lower": 2.359917169840675,
+    "effect_upper": 3.005493169279096
+  },
+  {
+    "player": "Camille Lopez",
+    "score_type": "conversions",
+    "effect_mean": 2.680883343231461,
+    "effect_std": 0.18997199194415537,
+    "effect_lower": 2.309660835671327,
+    "effect_upper": 3.0553521396500445
+  },
+  {
+    "player": "James Williams",
+    "score_type": "conversions",
+    "effect_mean": 2.679621296510876,
+    "effect_std": 0.19306903790089042,
+    "effect_lower": 2.297853960487241,
+    "effect_upper": 3.045029418856988
+  },
+  {
+    "player": "Theo Vidal",
+    "score_type": "conversions",
+    "effect_mean": 2.673218932687576,
+    "effect_std": 0.2909732537290807,
+    "effect_lower": 2.1260192722722935,
+    "effect_upper": 3.221550513729869
+  },
+  {
+    "player": "Enzo Selponi",
+    "score_type": "conversions",
+    "effect_mean": 2.669475226655638,
+    "effect_std": 0.21047119297009254,
+    "effect_lower": 2.2618844916803944,
+    "effect_upper": 3.0851980973950095
+  },
+  {
+    "player": "Paddy Jackson",
+    "score_type": "conversions",
+    "effect_mean": 2.663452864845725,
+    "effect_std": 0.1926599168825273,
+    "effect_lower": 2.292300591396641,
+    "effect_upper": 3.034790465727961
+  },
+  {
+    "player": "Zack Henry",
+    "score_type": "conversions",
+    "effect_mean": 2.660084931985337,
+    "effect_std": 0.1497254816005613,
+    "effect_lower": 2.370342873910192,
+    "effect_upper": 2.9620324889225587
+  },
+  {
+    "player": "Callum Grieve",
+    "score_type": "conversions",
+    "effect_mean": 2.646950481171692,
+    "effect_std": 0.14895855306891007,
+    "effect_lower": 2.3631840179055166,
+    "effect_upper": 2.9507592815242836
+  },
+  {
+    "player": "Hugo Goyenech",
+    "score_type": "conversions",
+    "effect_mean": 2.6387179737961795,
+    "effect_std": 0.47440986793046197,
+    "effect_lower": 1.7139340945487818,
+    "effect_upper": 3.58032330346568
+  },
+  {
+    "player": "Pete Lydon",
+    "score_type": "conversions",
+    "effect_mean": 2.6280234951934935,
+    "effect_std": 0.5068484347890919,
+    "effect_lower": 1.6506743389633445,
+    "effect_upper": 3.6304048827629054
+  },
+  {
+    "player": "Hugo Cerisier",
+    "score_type": "conversions",
+    "effect_mean": 2.619737580424456,
+    "effect_std": 0.1527323110695273,
+    "effect_lower": 2.325742634565489,
+    "effect_upper": 2.9060189813669037
+  },
+  {
+    "player": "Enzo Herve",
+    "score_type": "conversions",
+    "effect_mean": 2.6065975426028927,
+    "effect_std": 0.1415095804768315,
+    "effect_lower": 2.339249896200292,
+    "effect_upper": 2.8884722322817518
+  },
+  {
+    "player": "Thomas Dolhagaray",
+    "score_type": "conversions",
+    "effect_mean": 2.5985217955758153,
+    "effect_std": 0.13174275975218053,
+    "effect_lower": 2.3331421418999065,
+    "effect_upper": 2.859646551828012
+  },
+  {
+    "player": "Johnny McPhillips",
+    "score_type": "conversions",
+    "effect_mean": 2.5925331215591365,
+    "effect_std": 0.18148488639381766,
+    "effect_lower": 2.243762385748613,
+    "effect_upper": 2.9541336183244855
+  },
+  {
+    "player": "Angus O'Brien",
+    "score_type": "conversions",
+    "effect_mean": 2.591541947473572,
+    "effect_std": 0.14600517159367843,
+    "effect_lower": 2.3119445553769435,
+    "effect_upper": 2.8765317144181055
+  },
+  {
+    "player": "Shaun Reynolds",
+    "score_type": "conversions",
+    "effect_mean": 2.587302420899348,
+    "effect_std": 0.13186712862657957,
+    "effect_lower": 2.3354213454095967,
+    "effect_upper": 2.849223884254371
+  },
+  {
+    "player": "Tanguy Menoret",
+    "score_type": "conversions",
+    "effect_mean": 2.5863546831206587,
+    "effect_std": 0.2658303378352426,
+    "effect_lower": 2.0598578936233087,
+    "effect_upper": 3.1078477653143857
+  },
+  {
+    "player": "Josh Hodge",
+    "score_type": "conversions",
+    "effect_mean": 2.5779913317090037,
+    "effect_std": 0.1902264317216695,
+    "effect_lower": 2.1919374134003915,
+    "effect_upper": 2.95105967365793
+  },
+  {
+    "player": "Ewan Ashman",
+    "score_type": "conversions",
+    "effect_mean": 2.5745484709929682,
+    "effect_std": 0.4374212829917435,
+    "effect_lower": 1.7495286290655663,
+    "effect_upper": 3.415309412896666
+  },
+  {
+    "player": "Hugo Reus",
+    "score_type": "conversions",
+    "effect_mean": 2.573393290027809,
+    "effect_std": 0.14989258909745745,
+    "effect_lower": 2.2947476725478597,
+    "effect_upper": 2.875975226795262
+  },
+  {
+    "player": "Axel Desperes",
+    "score_type": "conversions",
+    "effect_mean": 2.5690528172183806,
+    "effect_std": 0.1196639073949253,
+    "effect_lower": 2.3401620518982065,
+    "effect_upper": 2.7970268121733937
+  },
+  {
+    "player": "Willie du Plessis",
+    "score_type": "conversions",
+    "effect_mean": 2.562341320292663,
+    "effect_std": 0.1355624306269258,
+    "effect_lower": 2.312121997946933,
+    "effect_upper": 2.8420742786097053
+  },
+  {
+    "player": "Martin Meliande",
+    "score_type": "conversions",
+    "effect_mean": 2.5568097590326593,
+    "effect_std": 0.1386795203901372,
+    "effect_lower": 2.29618448001499,
+    "effect_upper": 2.8345439580675027
+  },
+  {
+    "player": "Dan Sheehan",
+    "score_type": "conversions",
+    "effect_mean": 2.554055925295447,
+    "effect_std": 0.3979642285204662,
+    "effect_lower": 1.7812329608262742,
+    "effect_upper": 3.34568096223463
+  },
+  {
+    "player": "Domingo Miotti",
+    "score_type": "conversions",
+    "effect_mean": 2.5534762283328507,
+    "effect_std": 0.12252345035679736,
+    "effect_lower": 2.323923350043991,
+    "effect_upper": 2.8042792826360663
+  },
+  {
+    "player": "Thibault Santoro",
+    "score_type": "conversions",
+    "effect_mean": 2.5222315319377087,
+    "effect_std": 0.285694743080994,
+    "effect_lower": 1.9563641297084626,
+    "effect_upper": 3.0766585237784265
+  },
+  {
+    "player": "Ugo Seunes",
+    "score_type": "conversions",
+    "effect_mean": 2.515098357031418,
+    "effect_std": 0.1274370538416273,
+    "effect_lower": 2.267996096579327,
+    "effect_upper": 2.761193321810795
+  },
+  {
+    "player": "Jamie Shillcock",
+    "score_type": "conversions",
+    "effect_mean": 2.5131169161684417,
+    "effect_std": 0.12829533245545297,
+    "effect_lower": 2.255199453669583,
+    "effect_upper": 2.760888918740115
+  },
+  {
+    "player": "Ben Botica",
+    "score_type": "conversions",
+    "effect_mean": 2.5126679152852214,
+    "effect_std": 0.13279710629082164,
+    "effect_lower": 2.251919185233249,
+    "effect_upper": 2.767492222543402
+  },
+  {
+    "player": "Yohan le Bourhis",
+    "score_type": "conversions",
+    "effect_mean": 2.5062973125239894,
+    "effect_std": 0.1782949517458227,
+    "effect_lower": 2.161616711794278,
+    "effect_upper": 2.849846367837227
+  },
+  {
+    "player": "Leo Berdeu",
+    "score_type": "conversions",
+    "effect_mean": 2.4958847206747508,
+    "effect_std": 0.39010189872983797,
+    "effect_lower": 1.7347201020498297,
+    "effect_upper": 3.2589931141499817
+  },
+  {
+    "player": "Louis Carbonel",
+    "score_type": "conversions",
+    "effect_mean": 2.4943052128615175,
+    "effect_std": 0.1050654879540804,
+    "effect_lower": 2.283970354382205,
+    "effect_upper": 2.704403953683381
+  },
+  {
+    "player": "Romain Riguet",
+    "score_type": "conversions",
+    "effect_mean": 2.4867411912967596,
+    "effect_std": 0.29459670612477823,
+    "effect_lower": 1.8923987083610405,
+    "effect_upper": 3.065263141826937
+  },
+  {
+    "player": "Justin Bouraux",
+    "score_type": "conversions",
+    "effect_mean": 2.485371921676874,
+    "effect_std": 0.13072185819763435,
+    "effect_lower": 2.242063519960915,
+    "effect_upper": 2.7504260141644883
+  },
+  {
+    "player": "Joaquin de la Vega Mendia",
+    "score_type": "conversions",
+    "effect_mean": 2.4849618834799325,
+    "effect_std": 0.1731077588280284,
+    "effect_lower": 2.1493447383923883,
+    "effect_upper": 2.8254492652687206
+  },
+  {
+    "player": "Marius Domon",
+    "score_type": "conversions",
+    "effect_mean": 2.4737402606532597,
+    "effect_std": 0.1795963132723908,
+    "effect_lower": 2.1204829875302504,
+    "effect_upper": 2.8271214222349834
+  },
+  {
+    "player": "Thomas Fortunel",
+    "score_type": "conversions",
+    "effect_mean": 2.471719651156954,
+    "effect_std": 0.15687291683736124,
+    "effect_lower": 2.184330860870899,
+    "effect_upper": 2.79579249382429
+  },
+  {
+    "player": "Valentin Delpy",
+    "score_type": "conversions",
+    "effect_mean": 2.462035793151968,
+    "effect_std": 0.1300259420058125,
+    "effect_lower": 2.2202937458127083,
+    "effect_upper": 2.7195051638103322
+  },
+  {
+    "player": "Craig Willis",
+    "score_type": "conversions",
+    "effect_mean": 2.4565038085793964,
+    "effect_std": 0.13987872667612675,
+    "effect_lower": 2.1837362996325442,
+    "effect_upper": 2.733057781118879
+  },
+  {
+    "player": "Baptiste Germain",
+    "score_type": "conversions",
+    "effect_mean": 2.4554634319944135,
+    "effect_std": 0.26943779178017463,
+    "effect_lower": 1.9256813876347805,
+    "effect_upper": 2.9915416066064435
+  },
+  {
+    "player": "Robert du Preez",
+    "score_type": "conversions",
+    "effect_mean": 2.454446014436063,
+    "effect_std": 0.1854434789790773,
+    "effect_lower": 2.1023638767859727,
+    "effect_upper": 2.8286676785039857
+  },
+  {
+    "player": "Santiago Videla",
+    "score_type": "conversions",
+    "effect_mean": 2.4481891952801274,
+    "effect_std": 0.612099883760655,
+    "effect_lower": 1.2841459591748656,
+    "effect_upper": 3.6995858126751635
+  },
+  {
+    "player": "Ben Urdapilleta",
+    "score_type": "conversions",
+    "effect_mean": 2.4267038003309938,
+    "effect_std": 0.133104332564435,
+    "effect_lower": 2.1601701991142894,
+    "effect_upper": 2.68006634540533
+  },
+  {
+    "player": "Maxime Lafage",
+    "score_type": "conversions",
+    "effect_mean": 2.42202209817459,
+    "effect_std": 0.10612548450716784,
+    "effect_lower": 2.207544695125178,
+    "effect_upper": 2.6352251339104025
+  },
+  {
+    "player": "Chris Smith",
+    "score_type": "conversions",
+    "effect_mean": 2.4075898128574966,
+    "effect_std": 0.12182234226463588,
+    "effect_lower": 2.1772325587973826,
+    "effect_upper": 2.6566694224204217
+  },
+  {
+    "player": "Jules Soulan",
+    "score_type": "conversions",
+    "effect_mean": 2.403816071507871,
+    "effect_std": 0.17586269904438714,
+    "effect_lower": 2.0631367573856325,
+    "effect_upper": 2.7568469817684127
+  },
+  {
+    "player": "Kurt Eklund",
+    "score_type": "conversions",
+    "effect_mean": 2.3959898667200283,
+    "effect_std": 0.7333901684062623,
+    "effect_lower": 0.9122008615911616,
+    "effect_upper": 3.7861104637215566
+  },
+  {
+    "player": "Jurie Matthee",
+    "score_type": "conversions",
+    "effect_mean": 2.3953039846781166,
+    "effect_std": 0.15954791595866646,
+    "effect_lower": 2.0664230063162865,
+    "effect_upper": 2.690145980944839
+  },
+  {
+    "player": "Tristan Tedder",
+    "score_type": "conversions",
+    "effect_mean": 2.394749019668158,
+    "effect_std": 0.20555143974246243,
+    "effect_lower": 2.0057612354184937,
+    "effect_upper": 2.803580822596835
+  },
+  {
+    "player": "Corentin Glenat",
+    "score_type": "conversions",
+    "effect_mean": 2.383488593609325,
+    "effect_std": 0.20985159780847656,
+    "effect_lower": 1.9838929021056515,
+    "effect_upper": 2.795413957473697
+  },
+  {
+    "player": "Benjam\u00edn Bonasso",
+    "score_type": "conversions",
+    "effect_mean": 2.370905747246431,
+    "effect_std": 1.1226673928368676,
+    "effect_lower": 0.056021369803864414,
+    "effect_upper": 4.558513923202882
+  },
+  {
+    "player": "Tedo Abzhandadze",
+    "score_type": "conversions",
+    "effect_mean": 2.3644462980974446,
+    "effect_std": 0.13711684503956367,
+    "effect_lower": 2.1048630242444846,
+    "effect_upper": 2.6420779827345084
+  },
+  {
+    "player": "Matt Faessler",
+    "score_type": "conversions",
+    "effect_mean": 2.3586729762135614,
+    "effect_std": 0.6922674193451823,
+    "effect_lower": 1.0528082720236973,
+    "effect_upper": 3.7178436733850764
+  },
+  {
+    "player": "Tiaan Swanepoel",
+    "score_type": "conversions",
+    "effect_mean": 2.357593502745545,
+    "effect_std": 0.36868806269209026,
+    "effect_lower": 1.627502639884321,
+    "effect_upper": 3.064500981091552
+  },
+  {
+    "player": "Tom Raffy",
+    "score_type": "conversions",
+    "effect_mean": 2.3410922476855354,
+    "effect_std": 0.29668803076455413,
+    "effect_lower": 1.7871854633059046,
+    "effect_upper": 2.957379334606476
+  },
+  {
+    "player": "Louis le Brun",
+    "score_type": "conversions",
+    "effect_mean": 2.338239048278342,
+    "effect_std": 0.14247058147970093,
+    "effect_lower": 2.0613577268616177,
+    "effect_upper": 2.6116740712533217
+  },
+  {
+    "player": "Curwin Bosch",
+    "score_type": "conversions",
+    "effect_mean": 2.3355394154769615,
+    "effect_std": 0.13898900766299938,
+    "effect_lower": 2.0784167236579196,
+    "effect_upper": 2.6133665451447365
+  },
+  {
+    "player": "Luka Matkava",
+    "score_type": "conversions",
+    "effect_mean": 2.32807831430305,
+    "effect_std": 0.14129766069579744,
+    "effect_lower": 2.0597687781237655,
+    "effect_upper": 2.605705484607677
+  },
+  {
+    "player": "Duncan Weir",
+    "score_type": "conversions",
+    "effect_mean": 2.3248027607146606,
+    "effect_std": 0.25421194516074663,
+    "effect_lower": 1.8313808773008176,
+    "effect_upper": 2.818477087923665
+  },
+  {
+    "player": "Luka Keletaona",
+    "score_type": "conversions",
+    "effect_mean": 2.321565111901616,
+    "effect_std": 0.3542806494245194,
+    "effect_lower": 1.63749900932652,
+    "effect_upper": 3.0539581309313255
+  }
+]
