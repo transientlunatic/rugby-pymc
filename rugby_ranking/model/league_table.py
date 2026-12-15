@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Literal
 
+import re
+
 import pandas as pd
 import numpy as np
 
@@ -29,6 +31,14 @@ class BonusPointRules(Enum):
     EURO_CHALLENGE = "euro-challenge"  # European Rugby Challenge Cup
 
 
+def _season_start_year(season: str | None) -> int | None:
+    """Start year of a season string like "2026-2027"/"2026-27", else None."""
+    if not season:
+        return None
+    m = re.match(r"\s*(\d{4})", str(season))
+    return int(m.group(1)) if m else None
+
+
 @dataclass
 class BonusPointConfig:
     """Configuration for bonus point calculation."""
@@ -41,10 +51,21 @@ class BonusPointConfig:
     win_points: int = 4  # Points for a win
     draw_points: int = 2  # Points for a draw
     loss_points: int = 0  # Points for a loss (excluding bonuses)
+    wins_before_diff: bool = False  # Tie-break: matches won ranked before points difference
 
     @classmethod
-    def from_competition(cls, competition: BonusPointRules | str) -> BonusPointConfig:
-        """Get bonus point configuration for a competition."""
+    def from_competition(
+        cls, competition: BonusPointRules | str, season: str | None = None
+    ) -> BonusPointConfig:
+        """Get bonus point configuration for a competition.
+
+        ``season`` (e.g. "2026-2027") selects era-specific rules. From 2026-27
+        the Champions Cup and Challenge Cup award the try bonus for scoring
+        three or more tries *more than the opponent* (as in the Top 14),
+        instead of four or more tries. The losing bonus (lose by <=7) is
+        unchanged. With no season given, the current rules are used for
+        backwards compatibility with existing callers.
+        """
         if isinstance(competition, str):
             competition = BonusPointRules(competition.lower())
 
@@ -109,6 +130,19 @@ class BonusPointConfig:
             )
         elif competition == BonusPointRules.EURO_CHAMPIONS:
             # European Champions Cup - same rules as URC/Premiership
+            if _season_start_year(season) is None or _season_start_year(season) >= 2026:
+                # 2026-27 onwards: try bonus for 3+ tries more than the opponent
+                return cls(
+                    try_bonus_threshold=3,
+                    try_bonus_points=1,
+                    try_bonus_relative=True,
+                    losing_bonus_margin=7,
+                    losing_bonus_points=1,
+                    win_points=4,
+                    draw_points=2,
+                    loss_points=0,
+                    wins_before_diff=True,
+                )
             return cls(
                 try_bonus_threshold=4,
                 try_bonus_points=1,
@@ -121,6 +155,19 @@ class BonusPointConfig:
             )
         elif competition == BonusPointRules.EURO_CHALLENGE:
             # European Challenge Cup - same rules as URC/Premiership
+            if _season_start_year(season) is None or _season_start_year(season) >= 2026:
+                # 2026-27 onwards: try bonus for 3+ tries more than the opponent
+                return cls(
+                    try_bonus_threshold=3,
+                    try_bonus_points=1,
+                    try_bonus_relative=True,
+                    losing_bonus_margin=7,
+                    losing_bonus_points=1,
+                    win_points=4,
+                    draw_points=2,
+                    loss_points=0,
+                    wins_before_diff=True,
+                )
             return cls(
                 try_bonus_threshold=4,
                 try_bonus_points=1,
@@ -149,6 +196,7 @@ class LeagueTable:
         self,
         bonus_rules: BonusPointRules | str = BonusPointRules.URC,
         config: BonusPointConfig | None = None,
+        season: str | None = None,
     ):
         """
         Initialize league table calculator.
@@ -156,11 +204,18 @@ class LeagueTable:
         Args:
             bonus_rules: Competition to use for bonus point rules
             config: Custom bonus point configuration (overrides bonus_rules)
+            season: Optional season (e.g. "2026-2027") for era-specific rules
         """
         if config is not None:
             self.config = config
         else:
-            self.config = BonusPointConfig.from_competition(bonus_rules)
+            self.config = BonusPointConfig.from_competition(bonus_rules, season=season)
+
+    def _sort_columns(self) -> list[str]:
+        """Ranking criteria; 2026-27 European cups rank matches won before points difference."""
+        if self.config.wins_before_diff:
+            return ['total_points', 'won', 'points_diff', 'tries_for']
+        return ['total_points', 'points_diff', 'tries_for']
 
     def compute_standings(
         self,
@@ -298,8 +353,8 @@ class LeagueTable:
 
         # Sort by total points (desc), then points difference (desc), then tries scored (desc)
         df = df.sort_values(
-            by=['total_points', 'points_diff', 'tries_for'],
-            ascending=[False, False, False]
+            by=self._sort_columns(),
+            ascending=False
         ).reset_index(drop=True)
 
         # Add position
@@ -375,8 +430,8 @@ class LeagueTable:
         merged['points_diff'] = merged['points_for'] - merged['points_against']
 
         merged = merged.sort_values(
-            by=['total_points', 'points_diff', 'tries_for'],
-            ascending=[False, False, False]
+            by=self._sort_columns(),
+            ascending=False
         ).reset_index(drop=True)
 
         merged['position'] = range(1, len(merged) + 1)
@@ -474,3 +529,24 @@ def format_table(
         lines.append(line)
 
     return "\n".join(lines)
+
+
+def european_qualifiers(
+    pool_tables: list[pd.DataFrame], auto_per_pool: int = 3, wildcards: int = 4
+) -> pd.DataFrame:
+    """Round of 16 qualifiers for the 2026-27 Champions Cup format.
+
+    The top ``auto_per_pool`` of each pool qualify automatically; the remaining
+    ``wildcards`` places go to the best of the other teams across all pools by
+    match points (then matches won, then points difference). Each table is the
+    output of ``LeagueTable.compute_standings`` for one pool. Returns the
+    qualifiers with a ``route`` column ("automatic" or "wildcard").
+    """
+    auto, rest = [], []
+    for t in pool_tables:
+        t = t.sort_values('position')
+        auto.append(t.head(auto_per_pool).assign(route='automatic'))
+        rest.append(t.iloc[auto_per_pool:])
+    keys = ['total_points', 'won', 'points_diff', 'tries_for']
+    wild = pd.concat(rest).sort_values(keys, ascending=False).head(wildcards).assign(route='wildcard')
+    return pd.concat(auto + [wild]).reset_index(drop=True)
