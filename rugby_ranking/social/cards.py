@@ -92,11 +92,6 @@ def headline(d: MatchCardData) -> str:
     return f"{fav} are favourites at {phrase}"
 
 
-def dots_split(d: MatchCardData) -> tuple[int, int, int]:
-    h, dr = round(100 * d.home_win_prob), round(100 * d.draw_prob)
-    return h, dr, 100 - h - dr
-
-
 # ------------------------------------------------------------ svg helpers
 def _t(x, y, s, size, weight=400, fill="#000", anchor="start", family=SANS, style="normal", extra=""):
     return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
@@ -121,28 +116,42 @@ def _frame(w, h, c, inner, source) -> str:
             + _t(w - 48, h - 28, URL, 18, 400, c["ink"], "end", family=MONO) + "</svg>")
 
 
-def _waffle(x, y, pitch, r, d: MatchCardData, c) -> str:
-    h, dr, a = dots_split(d)
-    cols = [d.home_colour] * h + [c["draw"]] * dr + [d.away_colour] * a
-    out = ""
-    for i, col in enumerate(cols):
-        cx, cy = x + (i % 10) * pitch + r, y + (i // 10) * pitch + r
-        out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}"/>'
+def _winbar(x, y, w, hgt, d: MatchCardData, c, size=34) -> str:
+    """One bar split by win chance, each share labelled directly."""
+    ph, pd_, pa = d.home_win_prob, d.draw_prob, d.away_win_prob
+    xs = [(ph, d.home_colour, f"{d.home} {ph*100:.0f}%"), (pd_, c["draw"], ""), (pa, d.away_colour, f"{d.away} {pa*100:.0f}%")]
+    out, cx = "", x
+    for frac, col, _ in xs:
+        out += f'<rect x="{cx:.1f}" y="{y}" width="{w*frac:.1f}" height="{hgt}" fill="{col}"/>'
+        cx += w * frac
+    out += f'<rect x="{x}" y="{y}" width="{w}" height="{hgt}" fill="none" stroke="{c["surface"]}" stroke-width="0"/>'
+    out += _t(x, y - 18, f"{d.home}  {ph*100:.0f}%", size, 900, c["ink"], style="italic")
+    out += _t(x + w, y - 18, f"{pa*100:.0f}%  {d.away}", size, 900, c["ink"], "end", style="italic")
+    if pd_ >= .02:
+        out += _t(x + w * ph + w * pd_ / 2, y + hgt + 28, f"draw {pd_*100:.0f}%", 20, 300, c["muted"], "middle")
     return out
 
 
-def _legend(x, y, d: MatchCardData, c, size=64, gap=112) -> str:
-    h, dr, a = dots_split(d)
-    items = [(h, d.home, d.home_colour), (a, d.away, d.away_colour)]
-    if dr:
-        items.append((dr, "Draw", c["draw"]))
-    out = ""
-    for i, (n, name, col) in enumerate(items):
-        yy = y + i * gap
-        out += f'<circle cx="{x+12}" cy="{yy-size*0.3}" r="12" fill="{col}"/>'
-        out += _t(x + 36, yy, n, size, 900, c["ink"], style="italic")
-        out += _t(x + 36 + size * 1.5, yy - size * 0.1, name, 30, 700, c["ink"])
+def _range(x, y, w, d: MatchCardData, c, size=24) -> str:
+    """Likely margin as a credible band: 50% and 90% ranges on a plain axis."""
+    lo, hi = -40, 40
+    sx = lambda m: x + (m - lo) / (hi - lo) * w  # noqa: E731
+    mu, sd = d.margin, d.margin_sd
+    clamp = lambda m: max(lo, min(hi, m))  # noqa: E731
+    out = f'<line x1="{x}" x2="{x+w}" y1="{y}" y2="{y}" stroke="{c["muted"]}" stroke-width="2"/>'
+    out += f'<rect x="{sx(clamp(mu-1.645*sd)):.1f}" y="{y-14}" width="{sx(clamp(mu+1.645*sd))-sx(clamp(mu-1.645*sd)):.1f}" height="28" rx="4" fill="{c["primary"]}" opacity=".3"/>'
+    out += f'<rect x="{sx(clamp(mu-.674*sd)):.1f}" y="{y-14}" width="{sx(clamp(mu+.674*sd))-sx(clamp(mu-.674*sd)):.1f}" height="28" rx="4" fill="{c["primary"]}" opacity=".7"/>'
+    out += f'<circle cx="{sx(clamp(mu)):.1f}" cy="{y}" r="11" fill="{c["ink"]}"/>'
+    out += f'<line x1="{sx(0)}" x2="{sx(0)}" y1="{y-26}" y2="{y+26}" stroke="{c["ink"]}" stroke-width="2"/>'
+    out += _t(x, y + 62, f"{d.away} ahead", size, 400, c["muted"]) + _t(x + w, y + 62, f"{d.home} ahead", size, 400, c["muted"], "end")
+    out += _t(sx(0), y + 62, "level", size, 400, c["muted"], "middle")
     return out
+
+
+def _range_text(d: MatchCardData) -> str:
+    lo, hi = d.margin - 1.645 * d.margin_sd, d.margin + 1.645 * d.margin_sd
+    f = lambda m: f"{d.home} by {m:.0f}" if m >= 0.5 else (f"{d.away} by {-m:.0f}" if m <= -0.5 else "a draw")  # noqa: E731
+    return f"Nine times in ten, somewhere between {f(lo)} and {f(hi)}"
 
 
 # ------------------------------------------------------------ cards
@@ -153,15 +162,18 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     fav = d.home if d.home_win_prob >= d.away_win_prob else d.away
     inner = _lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
     inner += _t(48, 360, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"])
-    inner += _t(48, 470, "If this match were played 100 times…", 30, 700, c["ink"])
-    inner += _waffle(48, 500, 56, 22, d, c)
-    inner += _legend(680, 570, d, c)
+    inner += _t(48, 470, "Chance of winning", 26, 300, c["muted"])
+    inner += _winbar(48, 540, 984, 56, d, c, 40)
+    inner += _t(48, 700, "Likely margin", 26, 300, c["muted"])
+    inner += _t(48, 760, f"{fav} by {abs(d.margin):.0f} points", 52, 900, c["ink"], style="italic")
+    inner += _range(48 + 40, 860, 984 - 80, d, c)
+    inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
+    inner += _t(48, 1030, "Dark band: the middle half of results. Light band: nine in ten.", 22, 300, c["muted"])
     inner += '<rect x="48" y="1100" width="984" height="1" fill="%s"/>' % c["muted"]
-    margin = abs(d.margin)
     inner += _t(48, 1160, "Most likely score", 22, 300, c["muted"])
     inner += _t(48, 1220, f"{d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 44, 900, c["ink"], style="italic")
     inner += _t(1032, 1160, "How to read this", 22, 300, c["muted"], "end")
-    inner += _lines(1032, 1196, "One dot is one match out of 100. The more dots, the likelier that team wins. Upsets happen.",
+    inner += _lines(1032, 1196, "Odds of 3 to 1 mean the favourites win about three times for each one they lose.",
                     22, 28, 34, fill=c["ink"], anchor="end", weight=300)
     return _frame(w, h, c, inner, d.source)
 
@@ -172,11 +184,10 @@ def prediction_card_landscape(d: MatchCardData, theme="light") -> str:
     w, h = 1200, 675
     inner = _lines(48, 150, headline(d), 56, 62, 30, fill=c["ink"], family=SERIF, style="italic")
     inner += _t(48, 296, f"{d.competition} · {d.kickoff}", 24, 300, c["muted"])
-    inner += _legend(48, 372, d, c, size=46, gap=64)
-    inner += _t(48, 604, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
-    inner += _t(760, 108, "Out of 100 matches", 22, 700, c["ink"])
-    inner += _waffle(760, 130, 40, 16, d, c)
-    inner += _t(760, 562, "One dot = one match. Upsets happen.", 20, 300, c["muted"])
+    inner += _t(48, 332, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
+    inner += _winbar(48, 410, 1104, 40, d, c, 32)
+    inner += _range(48 + 40, 534, 1104 - 80, d, c, 20)
+    inner += _t(48, 494, _range_text(d), 22, 400, c["ink"])
     return _frame(w, h, c, inner, d.source)
 
 
