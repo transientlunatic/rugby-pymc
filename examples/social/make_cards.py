@@ -5,13 +5,15 @@
 import sys
 from pathlib import Path
 
-from rugby_ranking.social import MatchCardData, StatRow, prediction_card, prediction_card_landscape, stats_card, svg_to_png
+from rugby_ranking.social import FormResult as F, MatchCardData, StatRow, prediction_card, prediction_card_landscape, stats_card, svg_to_png
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "social_out")
 d = MatchCardData(
     home="Leinster", away="Munster", competition="URC · Round 9", kickoff="Sat 27 Dec · 17:15",
     venue="Aviva Stadium, Dublin", home_mean=29.4, away_mean=19.8, home_win_prob=0.72, draw_prob=0.02,
     margin_sd=13.6, home_colour="#1e5bd6", away_colour="#d8232a",
+    home_form=[F("ULS", 31, 17), F("EDI", 24, 13), F("GLA", 19, 22, False), F("BEN", 38, 10), F("SAR", 27, 25, False)],
+    away_form=[F("CAR", 22, 15), F("SCA", 12, 20, False), F("OSP", 30, 19), F("CON", 28, 28, False), F("ZEB", 17, 24)],
     stats=[
         StatRow("Points scored per game", 31.2, 24.5, "{:.1f}"),
         StatRow("Points conceded per game", 15.8, 19.3, "{:.1f}", higher_is_better=False),

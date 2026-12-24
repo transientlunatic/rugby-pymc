@@ -37,6 +37,19 @@ class StatRow:
 
 
 @dataclass
+class FormResult:
+    """One recent match for a team: opponent code and the team's score first."""
+    opponent: str  # e.g. "ULS"
+    scored: int
+    conceded: int
+    home: bool = True
+
+    @property
+    def result(self) -> str:
+        return "W" if self.scored > self.conceded else "L" if self.scored < self.conceded else "D"
+
+
+@dataclass
 class MatchCardData:
     home: str
     away: str
@@ -51,6 +64,8 @@ class MatchCardData:
     home_colour: str = "#1e5bd6"  # rugby colours are fine for data (light theme)
     away_colour: str = "#c8202a"
     stats: list[StatRow] = field(default_factory=list)
+    home_form: list[FormResult] = field(default_factory=list)  # oldest first
+    away_form: list[FormResult] = field(default_factory=list)
     source: str = "Source: rugby-pymc Bayesian rating model"
 
     @property
@@ -159,6 +174,29 @@ def _range_text(d: MatchCardData) -> str:
     return f"Likely range: {f(lo)} to {f(hi)}"
 
 
+FORM_FILL = {"light": {"W": "#008300", "L": "#e34948", "D": "#898781"},
+             "dark": {"W": "#008300", "L": "#e66767", "D": "#898781"}}
+FORM_TEXT = {"light": {"W": "#ffffff", "L": "#2c1e10", "D": "#ffffff"},
+             "dark": {"W": "#ffffff", "L": "#0e1521", "D": "#ffffff"}}
+
+
+def _form_rows(x, y, d: MatchCardData, c, theme, w=984) -> str:
+    """Last results for each side, oldest to newest. Letter + score so colour isn't the only cue."""
+    out = _t(x, y, "Recent form", 24, 300, c["muted"]) + _t(x + w, y, "oldest → latest", 20, 300, c["muted"], "end")
+    gap, tw, th, lab = 8, 150, 68, 200
+    for r, (name, form) in enumerate(((d.home, d.home_form), (d.away, d.away_form))):
+        yy = y + 24 + r * (th + 14)
+        out += _t(x, yy + 42, name, 28, 700, c["ink"])
+        for i, m in enumerate(form[-5:]):
+            tx = x + lab + i * (tw + gap) - (0 if len(form) >= 5 else 0)
+            res = m.result
+            out += f'<rect x="{tx}" y="{yy}" width="{tw}" height="{th}" rx="4" fill="{FORM_FILL[theme][res]}"/>'
+            tc = FORM_TEXT[theme][res]
+            out += _t(tx + tw / 2, yy + 32, f"{res} {m.scored}–{m.conceded}", 28, 900, tc, "middle")
+            out += _t(tx + tw / 2, yy + 56, f"{'v' if m.home else '@'} {m.opponent}", 20, 400, tc, "middle")
+    return out
+
+
 # ------------------------------------------------------------ cards
 def prediction_card(d: MatchCardData, theme="light") -> str:
     """1080x1350. Odds headline, 100-dot picture, likely score, how to read it."""
@@ -167,15 +205,15 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     fav = d.home if d.home_win_prob >= d.away_win_prob else d.away
     inner = _lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
     inner += _t(48, 360, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"])
+    inner += _t(48, 410, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"])
     inner += _t(48, 470, "Chance of winning", 24, 300, c["muted"])
     inner += _winbar(48, 540, 984, 56, d, c, 40)
     inner += _t(48, 700, "Likely margin", 26, 300, c["muted"])
     inner += _t(48, 760, f"{fav} by {abs(d.margin):.0f} points", 52, 900, c["ink"], style="italic")
     inner += _range(48 + 40, 860, 984 - 80, d, c)
     inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
-    inner += '<rect x="48" y="1100" width="984" height="1" fill="%s"/>' % c["muted"]
-    inner += _t(48, 1170, "Most likely score", 22, 300, c["muted"])
-    inner += _t(48, 1230, f"{d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 44, 900, c["ink"], style="italic")
+    if d.home_form or d.away_form:
+        inner += _form_rows(48, 1060, d, c, theme)
     return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
 
 
