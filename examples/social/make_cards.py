@@ -14,7 +14,7 @@ d = MatchCardData(
     margin_sd=13.6, home_colour="#1e5bd6", away_colour="#d8232a",
     stats=[
         StatRow("Points scored per game", 31.2, 24.5, "{:.1f}"),
-        StatRow("Points conceded per game (fewer is better)", 15.8, 19.3, "{:.1f}", higher_is_better=False),
+        StatRow("Points conceded per game", 15.8, 19.3, "{:.1f}", higher_is_better=False),
         StatRow("Tries per game", 4.3, 3.2, "{:.1f}"),
         StatRow("Wins in the last 5 meetings", 3, 2, "{:.0f}"),
         StatRow("Wins in the last 5 games", 5, 3, "{:.0f}"),

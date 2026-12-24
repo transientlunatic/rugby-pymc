@@ -156,7 +156,7 @@ def _range(x, y, w, d: MatchCardData, c, size=24) -> str:
 def _range_text(d: MatchCardData) -> str:
     lo, hi = d.margin - 1.645 * d.margin_sd, d.margin + 1.645 * d.margin_sd
     f = lambda m: f"{d.home} by {m:.0f}" if m >= 0.5 else (f"{d.away} by {-m:.0f}" if m <= -0.5 else "a draw")  # noqa: E731
-    return f"Nine times in ten, somewhere between {f(lo)} and {f(hi)}"
+    return f"Likely range: {f(lo)} to {f(hi)}"
 
 
 # ------------------------------------------------------------ cards
@@ -167,19 +167,15 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     fav = d.home if d.home_win_prob >= d.away_win_prob else d.away
     inner = _lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
     inner += _t(48, 360, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"])
-    inner += _t(48, 470, "Chance of winning", 26, 300, c["muted"])
+    inner += _t(48, 470, "Chance of winning", 24, 300, c["muted"])
     inner += _winbar(48, 540, 984, 56, d, c, 40)
     inner += _t(48, 700, "Likely margin", 26, 300, c["muted"])
     inner += _t(48, 760, f"{fav} by {abs(d.margin):.0f} points", 52, 900, c["ink"], style="italic")
     inner += _range(48 + 40, 860, 984 - 80, d, c)
     inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
-    inner += _t(48, 1030, "Dark band: the middle half of results. Light band: nine in ten.", 22, 300, c["muted"])
     inner += '<rect x="48" y="1100" width="984" height="1" fill="%s"/>' % c["muted"]
-    inner += _t(48, 1160, "Most likely score", 22, 300, c["muted"])
-    inner += _t(48, 1220, f"{d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 44, 900, c["ink"], style="italic")
-    inner += _t(1032, 1160, "How to read this", 22, 300, c["muted"], "end")
-    inner += _lines(1032, 1196, "Odds of 3 to 1 mean the favourites win about three times for each one they lose.",
-                    22, 28, 34, fill=c["ink"], anchor="end", weight=300)
+    inner += _t(48, 1170, "Most likely score", 22, 300, c["muted"])
+    inner += _t(48, 1230, f"{d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 44, 900, c["ink"], style="italic")
     return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
 
 
@@ -201,7 +197,7 @@ def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str
     c = TOKENS[theme]
     w, h = 1080, 1350
     inner = _lines(48, 190, title or f"{d.home} v {d.away}: how they compare", 64, 72, 28, fill=c["ink"], family=SERIF, style="italic")
-    inner += _t(48, 330, "Bold numbers mark who is ahead on each measure", 26, 300, c["muted"])
+    inner += _t(48, 330, "Bold = ahead", 26, 300, c["muted"])
     inner += f'<circle cx="60" cy="388" r="12" fill="{d.home_colour}"/>' + _t(84, 397, d.home, 28, 700, c["ink"])
     inner += f'<circle cx="{w-48-len(d.away)*17-30}" cy="388" r="12" fill="{d.away_colour}"/>' + _t(w - 48, 397, d.away, 28, 700, c["ink"], "end")
     y0, step, bar_w = 480, 150, 360
