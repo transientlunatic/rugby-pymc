@@ -45,6 +45,7 @@ class TableRow:
     diff: int
     points: int
     moved: int = 0  # places gained since the previous round
+    strength: list[float] | None = None  # rating through time, oldest first
 
 
 def _bar(x, y, w, hgt, r: RoundRow, c):
@@ -110,9 +111,12 @@ def table_card(rows: list[TableRow], round_label: str, competition: str, theme="
     w, h = 1080, 1350
     lead = rows[0]
     inner = _lines(48, 180, f"{lead.team} lead the table after {round_label}", 64, 70, 30, fill=c["ink"], family=SERIF, style="italic")
+    allv = [v for r in rows if r.strength for v in r.strength]
     cols = [("P", 600), ("W", 668), ("D", 736), ("L", 804), ("+/−", 892), ("Pts", 980), ("", 1032)]
     y0 = 330
     inner += _t(48, y0, "League table", 24, 300, c["muted"])
+    if allv:
+        inner += _t(350, y0, "Strength, 12 months", 20, 300, c["muted"])
     for lab, x in cols[:-1]:
         inner += _t(x, y0, lab, 22, 300, c["muted"], "end")
     pitch = 54
@@ -122,9 +126,16 @@ def table_card(rows: list[TableRow], round_label: str, competition: str, theme="
             inner += f'<rect x="40" y="{y-36}" width="1000" height="{pitch}" fill="{c["muted"]}" opacity=".08"/>'
         inner += _t(48, y, i + 1, 24, 400, c["muted"])
         inner += _t(96, y, r.team, 28, 700 if i < 8 else 400, c["ink"])
+        if r.strength:
+            sx0, sw, sh = 350, 170, 34
+            lo_, hi_ = min(r.strength), max(r.strength)
+            mid, span = (lo_ + hi_) / 2, max(hi_ - lo_, 6.0)  # each line on its own scale, at least 6 points tall
+            pts = [(sx0 + k / (len(r.strength) - 1) * sw, y - 9 + sh / 2 - ((v - mid) / span + .5) * sh) for k, v in enumerate(r.strength)]
+            inner += f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="none" stroke="{c["primary"]}" stroke-width="2.5" stroke-linejoin="round"/>'
+            inner += f'<circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="4.5" fill="{c["primary"]}"/>'
         for (lab, x), v in zip(cols, (r.played, r.won, r.drawn, r.lost, f"{r.diff:+d}".replace("-", "−"), r.points)):
             inner += _t(x, y, v, 26 if lab != "Pts" else 28, 900 if lab == "Pts" else 400, c["ink"], "end", style="italic" if lab == "Pts" else "normal")
         if r.moved:
             inner += _t(1032, y, f"{'▲' if r.moved > 0 else '▼'}{abs(r.moved)}", 22, 700, c["primary"] if r.moved > 0 else c["muted"], "end")
-    inner += _t(48, y0 + 54 + len(rows) * pitch + 20, "Bold: top eight. ▲▼ places moved this round." + note, 20, 300, c["muted"])
+    inner += _t(48, y0 + 54 + len(rows) * pitch + 20, "Bold: top eight. ▲▼ places moved this round. Lines: strength trend." + note, 20, 300, c["muted"])
     return _frame(w, h, c, inner, "Source: Rugby-Data match results", f"{competition} · Table after {round_label}")

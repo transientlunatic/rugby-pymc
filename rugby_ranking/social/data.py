@@ -93,6 +93,17 @@ class SocialData:
             labels.append(t.strftime("%b"))
         return StrengthSeries(labels, means, sds)
 
+    def strengths(self, as_of, months: int = 12) -> dict[str, list[float]]:
+        """Monthly rating for every team: one forecaster stepped through the month-ends."""
+        end = utc(as_of)
+        fc, out = RatingForecaster(), {}
+        for k in range(months - 1, -1, -1):
+            t = end - pd.DateOffset(months=k)
+            fc.fit(self.store.history(t))
+            for _, r in fc.ratings(as_of=t).iterrows():
+                out.setdefault(r["team"], []).append(float(r["rating"]))
+        return out
+
     # -- history ---------------------------------------------------------
     def _played_before(self, as_of, team=None):
         m = self.store.matches
@@ -246,8 +257,12 @@ class SocialData:
             return sorted(t.items(), key=lambda kv: (-kv[1]["pts"], -kv[1]["w"], -kv[1]["diff"]))
         now, prev = build(upto_round), build(upto_round - 1)
         prev_pos = {k: i for i, (k, _) in enumerate(prev)}
+        last = max(m.date for m in self._md.values() if m.competition == self.competition and m.season == self.season
+                   and m.round_type == "league" and m.is_played and m.round <= upto_round)
+        st = self.strengths(last)
         return [TableRow(display_name(k), v["p"], v["w"], v["d"], v["l"], v["diff"], v["pts"],
-                         prev_pos[k] - i if k in prev_pos else 0) for i, (k, v) in enumerate(now)]
+                         prev_pos[k] - i if k in prev_pos else 0,
+                         st.get(k) if len(st.get(k, [])) == 12 else None) for i, (k, v) in enumerate(now)]
 
     def latest_round(self) -> int:
         return max(m.round for m in self._md.values() if m.competition == self.competition and m.season == self.season
