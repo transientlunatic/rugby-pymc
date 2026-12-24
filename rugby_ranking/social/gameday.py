@@ -27,15 +27,27 @@ def _lineups(y, d: MatchCardData, c, w=1080) -> str:
     for k, (team, pl) in enumerate(((d.home, d.home_lineup), (d.away, d.away_lineup))):
         x = 48 + k * (colw + gap)
         out += _t(x, y + 62, team, 30, 700, c["ink"])
-        out += _t(x + colw - 80, y + 62, "Apps", 18, 300, c["muted"], "end") + _t(x + colw, y + 62, "Points", 18, 300, c["muted"], "end")
+        has_imp = any(p.impact is not None for p in pl)
+        r = 90 if has_imp else 0
+        out += _t(x + colw - 80 - r, y + 62, "Apps", 18, 300, c["muted"], "end") + _t(x + colw - r, y + 62, "Points", 18, 300, c["muted"], "end")
+        if has_imp:
+            out += _t(x + colw, y + 62, "Impact", 18, 300, c["muted"], "end")
         for i, p in enumerate(pl[:15]):
             yy = y + 104 + i * 46
             out += _t(x, yy, p.number, 20, 700, c["muted"])
             out += _t(x + 34, yy, p.name, 24, 400, c["ink"])
-            out += _t(x + colw - 80, yy, "–" if p.apps is None else p.apps, 22, 400, c["muted"], "end")
-            out += _t(x + colw, yy, "–" if p.points is None else p.points, 22, 700 if p.points else 400,
+            out += _t(x + colw - 80 - r, yy, "–" if p.apps is None else p.apps, 22, 400, c["muted"], "end")
+            out += _t(x + colw - r, yy, "–" if p.points is None else p.points, 22, 700 if p.points else 400,
                       c["ink"] if p.points else c["muted"], "end")
-    out += _t(48, y + 104 + 15 * 46 + 10, "Apps and points are this season, in this competition. Bench not shown.", 20, 300, c["muted"])
+            if has_imp:
+                if p.impact is None:
+                    out += _t(x + colw, yy, "–", 22, 400, c["muted"], "end")
+                else:
+                    out += _t(x + colw, yy, f"{p.impact:+.1f}", 22, 700, c["primary"] if p.impact > 0.05 else c["muted"], "end")
+    fy = y + 104 + 15 * 46 + 10
+    out += _t(48, fy, "Apps and points are this season, in this competition. Bench not shown.", 20, 300, c["muted"])
+    if any(p.impact is not None for p in d.home_lineup + d.away_lineup):
+        out += _t(48, fy + 28, "Impact: points a game the model expects them to add over an average player in that shirt.", 20, 300, c["muted"])
     return out
 
 

@@ -9,7 +9,8 @@ from rugby_ranking.social import evaluation_card, gameday_card, svg_to_png
 from rugby_ranking.social.data import SocialData
 
 data_dir, out = sys.argv[1], Path(sys.argv[2])
-sd = SocialData(data_dir)
+import os
+sd = SocialData(data_dir, checkpoint_dir=os.environ.get("RUGBY_CHECKPOINT"))
 ids = sys.argv[3:]
 if not ids:
     played, todo = sd.league[sd.league.home_score.notna()], sd.league[sd.league.home_score.isna()]

@@ -58,12 +58,17 @@ def team_colours(home: str, away: str) -> tuple[str, str]:
 class SocialData:
     """Data adapter for one competition season."""
 
-    def __init__(self, data_dir, competition: str = "celtic", season: str = "2026-2027", store: MatchStore | None = None):
+    def __init__(self, data_dir, competition: str = "celtic", season: str = "2026-2027", store: MatchStore | None = None,
+                 checkpoint_dir=None):
         self.store = store or MatchStore.from_data_dir(data_dir)
         self.competition, self.season = competition, season
         m = self.store.matches
         self.league = m[(m["competition"] == competition) & (m["season"] == season)].reset_index(drop=True)
         self._md = {x.match_id: x for x in self.store._dataset.matches}
+        self.player_impact = None
+        if checkpoint_dir:
+            from rugby_ranking.social.impact import PlayerImpact
+            self.player_impact = PlayerImpact(checkpoint_dir, [x for x in self._md.values() if x.is_played])
         self._fc_cache: dict[pd.Timestamp, RatingForecaster] = {}
         self.estimated_bonus: set[str] = set()  # matches whose try bonus was estimated (events incomplete)
 
@@ -158,7 +163,13 @@ class SocialData:
         for num in range(1, 16):
             pl = lu.get(str(num)) if lu else None
             if pl:
-                players.append(Player(num, POSITIONS[num - 1], pl["name"], apps=apps.get(pl["name"], 0), points=pts.get(pl["name"], 0)))
+                imp = None
+                players.append(Player(num, POSITIONS[num - 1], pl["name"], apps=apps.get(pl["name"], 0), points=pts.get(pl["name"], 0),
+                                      impact=None))
+        if self.player_impact:
+            imps = self.player_impact.impacts([(p.name, p.number) for p in players])
+            for p in players:
+                p.impact = imps[p.number].mean if p.number in imps else None
         return players, title
 
     def standouts(self, match_row, n=3) -> list[Standout]:
