@@ -105,7 +105,7 @@ def round_review_card(rows: list[RoundRow], round_label: str, competition: str, 
     return _frame(w, h, c, inner, "Source: rugby-pymc Bayesian rating model", f"{competition} · {round_label} review")
 
 
-def table_card(rows: list[TableRow], round_label: str, competition: str, theme="light") -> str:
+def table_card(rows: list[TableRow], round_label: str, competition: str, theme="light", note: str = "") -> str:
     c = TOKENS[theme]
     w, h = 1080, 1350
     lead = rows[0]
@@ -126,5 +126,5 @@ def table_card(rows: list[TableRow], round_label: str, competition: str, theme="
             inner += _t(x, y, v, 26 if lab != "Pts" else 28, 900 if lab == "Pts" else 400, c["ink"], "end", style="italic" if lab == "Pts" else "normal")
         if r.moved:
             inner += _t(1032, y, f"{'▲' if r.moved > 0 else '▼'}{abs(r.moved)}", 22, 700, c["primary"] if r.moved > 0 else c["muted"], "end")
-    inner += _t(48, y0 + 54 + len(rows) * pitch + 20, "Bold: top eight. ▲▼ places moved this round. Table points: 4 win, 2 draw, plus bonus points.", 20, 300, c["muted"])
+    inner += _t(48, y0 + 54 + len(rows) * pitch + 20, "Bold: top eight. ▲▼ places moved this round." + note, 20, 300, c["muted"])
     return _frame(w, h, c, inner, "Source: Rugby-Data match results", f"{competition} · Table after {round_label}")

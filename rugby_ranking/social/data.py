@@ -65,6 +65,7 @@ class SocialData:
         self.league = m[(m["competition"] == competition) & (m["season"] == season)].reset_index(drop=True)
         self._md = {x.match_id: x for x in self.store._dataset.matches}
         self._fc_cache: dict[pd.Timestamp, RatingForecaster] = {}
+        self.estimated_bonus: set[str] = set()  # matches whose try bonus was estimated (events incomplete)
 
     # -- model -----------------------------------------------------------
     def forecaster_at(self, as_of) -> RatingForecaster:
@@ -236,9 +237,13 @@ class SocialData:
                     r["p"] += 1
                     r["diff"] += sc - op
                     tries = sum(1 for e in scores if e.get("type") in ("Try", "Penalty Try"))
+                    if sum(e.get("value", 0) or 0 for e in scores) != sc:
+                        # scoring events missing or incomplete: estimate tries from the score (about 7 points a try)
+                        tries = max(tries, round(sc / 7))
+                        self.estimated_bonus.add(m.match_id)
                     r["pts"] += (4 if sc > op else 2 if sc == op else 0) + (tries >= 4) + (sc < op and op - sc <= 7)
                     r["w"] += sc > op; r["d"] += sc == op; r["l"] += sc < op
-            return sorted(t.items(), key=lambda kv: (-kv[1]["pts"], -kv[1]["diff"]))
+            return sorted(t.items(), key=lambda kv: (-kv[1]["pts"], -kv[1]["w"], -kv[1]["diff"]))
         now, prev = build(upto_round), build(upto_round - 1)
         prev_pos = {k: i for i, (k, _) in enumerate(prev)}
         return [TableRow(display_name(k), v["p"], v["w"], v["d"], v["l"], v["diff"], v["pts"],
