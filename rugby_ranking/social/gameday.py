@@ -9,7 +9,7 @@ Instagram feed posts are capped at 4:5, so split it at the section breaks
 from __future__ import annotations
 
 from rugby_ranking.social.cards import (
-    TOKENS, MatchCardData, _frame, _headline_svg, accent_for, _form_rows, _lines, _range, _range_text, _strength_plot, _t, _winbar, headline,
+    TOKENS, MatchCardData, _frame, _headline_svg, accent_for, margin_phrase, _form_rows, _lines, _range, _range_text, _strength_plot, _t, _winbar, headline,
 )
 
 # y offsets of each section in the game-day card, for carousel splitting
@@ -71,7 +71,7 @@ def gameday_card(d: MatchCardData, theme="light") -> str:
     m = GAMEDAY_SECTIONS["margin"]
     fav = d.home if d.margin >= 0 else d.away
     parts.append(_section_title(m + 50, "Likely margin", c))
-    parts.append(_t(48, m + 120, f"{fav} by {abs(d.margin):.0f} points", 48, 900, c["ink"], style="italic"))
+    parts.append(_t(48, m + 120, margin_phrase(d), 48, 900, c["ink"], style="italic"))
     parts.append(_range(48 + 40, m + 210, 984 - 80, d, c))
     parts.append(_t(48, m + 340, _range_text(d), 26, 400, c["ink"]))
     s = GAMEDAY_SECTIONS["strength"]
@@ -123,7 +123,7 @@ def gameday_set(d: MatchCardData, theme="light") -> list[tuple[str, str]]:
             _t(48, 400, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"]),
             _section_title(490, "Chance of winning", c), _winbar(48, 580, 984, 56, d, c, 40)]
     fav = d.home if d.margin >= 0 else d.away
-    pred += [_section_title(720, "Likely margin", c), _t(48, 790, f"{fav} by {abs(d.margin):.0f} points", 48, 900, c["ink"], style="italic"),
+    pred += [_section_title(720, "Likely margin", c), _t(48, 790, margin_phrase(d), 48, 900, c["ink"], style="italic"),
              _range(48 + 40, 860, 984 - 80, d, c), _t(48, 985, _range_text(d), 26, 400, c["ink"])]
     ctx = [_compact_form(140, d, c, theme), _section_title(470, "Team strength over the last 12 months", c),
            _strength_plot(d, c, 120, 840, 540, 900, 20)]

@@ -163,6 +163,15 @@ def headline(d: MatchCardData) -> str:
     return f"{fav} are favourites at {phrase}"
 
 
+def margin_phrase(d: MatchCardData) -> str:
+    """"Leinster by 5 points", or a plain "Level" when the middle of the forecast is under a point."""
+    fav = d.home if d.margin >= 0 else d.away
+    n = round(abs(d.margin))
+    if n == 0:
+        return "Level at the final whistle"
+    return f"{fav} by {n} point{'s' if n != 1 else ''}"
+
+
 def is_even(d: MatchCardData) -> bool:
     return odds_phrase(max(d.home_win_prob, d.away_win_prob), min(d.home_win_prob, d.away_win_prob))[1]
 
@@ -298,7 +307,7 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     inner += _t(48, 470, "Chance of winning", 24, 300, c["muted"])
     inner += _winbar(48, 540, 984, 56, d, c, 40)
     inner += _t(48, 700, "Likely margin", 26, 300, c["muted"])
-    inner += _t(48, 760, f"{fav} by {abs(d.margin):.0f} points", 52, 900, c["ink"], style="italic")
+    inner += _t(48, 760, margin_phrase(d), 52, 900, c["ink"], style="italic")
     inner += _range(48 + 40, 860, 984 - 80, d, c)
     inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
     if d.home_form or d.away_form or d.meetings:
