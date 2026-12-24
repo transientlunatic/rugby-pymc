@@ -79,6 +79,24 @@ def blank(team) -> bool:
     return not team or bool(re.fullmatch(r"\d+px", str(team)))
 
 
+def unattributed_conversions(scores: list, lineup: dict) -> bool:
+    """Whether a side's conversions merely repeat the try scorers' names rather than naming the kicker.
+
+    Some sources write "try, converted" against the scorer, which arrives here as a conversion by that player at the
+    same minute or the one after.  A kicker converting their own try looks the same, so a side is only rejected if
+    every conversion fits the pattern and either several players "kicked" or one of them is a forward.
+    """
+    kicks = [e for e in scores if e["type"].lower() in ("conversion", "missed conversion") and e.get("player")]
+    if not kicks:
+        return False
+    tries = {(e.get("player"), e.get("minute") or 0) for e in scores if e["type"].lower() == "try"}
+    if not all(any((e["player"], (e.get("minute") or 0) - d) in tries for d in (0, 1)) for e in kicks):
+        return False
+    resolve = resolver(lineup)
+    names = {resolve(e["player"]) for e in kicks}
+    return len(names) > 1 or any(int(j) <= 8 and p["name"] in names for j, p in lineup.items())
+
+
 def load_matches(data_dir: str):
     for path in sorted(glob.glob(os.path.join(data_dir, "*.json"))):
         name = os.path.basename(path)
@@ -116,9 +134,12 @@ def build(data_dir: str):
             resolve = resolver(lineup)
             counts = collections.defaultdict(collections.Counter)
             if ev:
+                skip = {"penalty try"}
+                if unattributed_conversions(team["scores"], lineup):
+                    skip |= {"conversion", "missed conversion"}
                 for e in team["scores"]:
                     who = resolve(e.get("player") or "")
-                    if who and e["type"].lower() != "penalty try":
+                    if who and e["type"].lower() not in skip:
                         counts[who][e["type"].lower()] += 1
             for jersey, p in lineup.items():
                 minutes = sum(b - a for a, b in stints(p))
