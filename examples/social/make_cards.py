@@ -5,7 +5,7 @@
 import sys
 from pathlib import Path
 
-from rugby_ranking.social import MatchCardData, StatRow, margin_card, prediction_card, stats_card, svg_to_png
+from rugby_ranking.social import MatchCardData, StatRow, margin_card, prediction_card, prediction_card_landscape, stats_card, svg_to_png
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "social_out")
 d = MatchCardData(
@@ -25,3 +25,7 @@ for name, fn in (("prediction", prediction_card), ("margin", margin_card), ("sta
     (out).mkdir(parents=True, exist_ok=True)
     (out / f"{name}.svg").write_text(svg)
     print(svg_to_png(svg, out / f"{name}.png"))
+
+svg = prediction_card_landscape(d)  # Bluesky / link-card size
+(out / "prediction_landscape.svg").write_text(svg)
+print(svg_to_png(svg, out / "prediction_landscape.png", 1200, 675))

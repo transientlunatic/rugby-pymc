@@ -186,3 +186,26 @@ def stats_card(d: MatchCardData) -> str:
                 body += f'<rect x="{W/2+50}" y="{yy+20}" width="{w}" height="34" rx="8" fill="url(#{colour})" opacity="{1 if better else .45}"/>'
                 body += _t(W-72, yy + 50, r.fmt.format(val), 42, 800 if better else 500, "#fff" if better else "#9fb0d0", "end")
     return _frame(d, body, "Head to head")
+
+
+def prediction_card_landscape(d: MatchCardData) -> str:
+    """1200x675 (16:9) variant for Bluesky / X link-card style posts."""
+    w, h = 1200, 675
+    ph, pd_, pa = d.home_win_prob, d.draw_prob, d.away_win_prob
+    bx, bw, by, bh = 60, w - 120, 520, 64
+    wh, wd = bw * ph, bw * pd_
+    wa = bw - wh - wd
+    bar = (f'<clipPath id="r"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="14"/></clipPath><g clip-path="url(#r)">'
+           f'<rect x="{bx}" y="{by}" width="{wh}" height="{bh}" fill="url(#hb)"/>'
+           f'<rect x="{bx+wh}" y="{by}" width="{wd}" height="{bh}" fill="#64748b"/>'
+           f'<rect x="{bx+wh+wd}" y="{by}" width="{wa}" height="{bh}" fill="url(#ab)"/></g>')
+    body = (_t(60, 80, d.competition.upper(), 22, 700, "#9fb0d0", spacing=4)
+            + _t(w-60, 80, f"{d.kickoff}", 22, 600, "#9fb0d0", "end")
+            + _t(60, 200, d.home, 64, 800) + _t(w-60, 200, d.away, 64, 800, "#fff", "end")
+            + _t(w/2, 410, f"{d.home_mean:.0f} – {d.away_mean:.0f}", 150, 800, "#fff", "middle", spacing=-3)
+            + _t(w/2, 460, "PREDICTED SCORE", 20, 700, "#9fb0d0", "middle", spacing=5)
+            + bar + _t(bx+20, by+45, f"{ph*100:.0f}%", 36, 800) + _t(bx+bw-20, by+45, f"{pa*100:.0f}%", 36, 800, "#fff", "end")
+            + _t(60, h-24, d.footnote, 18, 500, "#7d8aa8") + _t(w-60, h-24, "@rugby-ranking", 18, 700, "#7d8aa8", "end"))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
+            f'{_defs(d)}<rect width="{w}" height="{h}" fill="url(#bg)"/>'
+            f'<ellipse cx="0" cy="0" rx="560" ry="560" fill="url(#gh)"/><ellipse cx="{w}" cy="0" rx="560" ry="560" fill="url(#ga)"/>{body}</svg>')
