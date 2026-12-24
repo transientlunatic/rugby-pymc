@@ -3,8 +3,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from export_blog_figures import survival  # noqa: E402
-from export_player_careers import unattributed_conversions  # noqa: E402
+from export_blog_figures import build_trends, survival  # noqa: E402
+from export_player_careers import subs_known, unattributed_conversions  # noqa: E402
 
 LINEUP = {"2": {"name": "Ewan Ashman"}, "10": {"name": "Finn Russell"}, "14": {"name": "Kyle Steyn"}}
 
@@ -34,3 +34,21 @@ def test_survival_is_non_increasing_with_ordered_intervals():
     means = [r[1] for r in rows]
     assert means == sorted(means, reverse=True)
     assert all(low <= mean <= high for _, mean, low, high, _ in rows)
+
+
+def match(off, yellows=()):
+    player = {"name": "A", "on": [0], "off": off, "yellows": list(yellows)}
+    side = {"team": "T", "score": 0, "scores": [], "lineup": {"1": player}}
+    return {"date": "2010-10-01", "home": side, "away": side}
+
+
+def test_lineups_without_substitutions_are_recognised():
+    assert not subs_known(match([]))
+    assert subs_known(match([60]))
+
+
+def test_cards_are_left_out_where_few_matches_record_any():
+    sparse = [("celtic", match([60], [10]))] * 2 + [("celtic", match([60]))] * 18
+    full = [("celtic", match([60], [10]))] * 15 + [("celtic", match([60]))] * 5
+    assert build_trends(sparse)[0]["yel"] is None
+    assert build_trends(full)[0]["yel"] == 30
