@@ -164,11 +164,11 @@ def headline(d: MatchCardData) -> str:
 
 
 def margin_phrase(d: MatchCardData) -> str:
-    """"Leinster by 5 points", or a plain "Level" when the middle of the forecast is under a point."""
+    """"Leinster by 5 points", or "A draw" when the middle of the forecast is under a point."""
     fav = d.home if d.margin >= 0 else d.away
     n = round(abs(d.margin))
     if n == 0:
-        return "Level at the final whistle"
+        return "A draw"
     return f"{fav} by {n} point{'s' if n != 1 else ''}"
 
 
