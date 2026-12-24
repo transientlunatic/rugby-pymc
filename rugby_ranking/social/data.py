@@ -116,7 +116,7 @@ class SocialData:
         for r in m.tail(n).itertuples():
             at_home = r.home_team == home
             sc, co = (r.home_score, r.away_score) if at_home else (r.away_score, r.home_score)
-            out.append(FormResult(code(away), int(sc), int(co), at_home, label=r.date.strftime("%b %Y")))
+            out.append(FormResult(code(away), int(sc), int(co), at_home, label=r.date.strftime("%b ’%y")))
         return out
 
     # -- players ---------------------------------------------------------

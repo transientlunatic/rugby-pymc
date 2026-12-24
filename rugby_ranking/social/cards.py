@@ -178,6 +178,7 @@ def _winbar(x, y, w, hgt, d: MatchCardData, c, size=34) -> str:
     out += f'<rect x="{x}" y="{y}" width="{w}" height="{hgt}" fill="none" stroke="{c["surface"]}" stroke-width="0"/>'
     out += _t(x, y - 18, f"{d.home}  {ph*100:.0f}%", size, 900, c["ink"], style="italic")
     out += _t(x + w, y - 18, f"{pa*100:.0f}%  {d.away}", size, 900, c["ink"], "end", style="italic")
+    out += _t(x, y + hgt + 28, "home", 20, 300, c["muted"]) + _t(x + w, y + hgt + 28, "away", 20, 300, c["muted"], "end")
     if pd_ >= .02:
         out += _t(x + w * ph + w * pd_ / 2, y + hgt + 28, f"draw {pd_*100:.0f}%", 20, 300, c["muted"], "middle")
     return out
@@ -222,23 +223,24 @@ def _tiles(x, yy, form, theme, gap=8, tw=150, th=60):
         res, tc = m.result, FORM_TEXT[theme][m.result]
         out += f'<rect x="{tx}" y="{yy}" width="{tw}" height="{th}" rx="4" fill="{FORM_FILL[theme][res]}"/>'
         out += _t(tx + tw / 2, yy + 28, f"{res} {m.scored}–{m.conceded}", 27, 900, tc, "middle")
-        out += _t(tx + tw / 2, yy + 50, m.label or f"{'v' if m.home else '@'} {m.opponent}", 19, 400, tc, "middle")
+        out += _t(tx + tw / 2, yy + 50, (f"{m.label} · {'H' if m.home else 'A'}" if m.label else f"{'H' if m.home else 'A'} · {m.opponent}"), 19, 400, tc, "middle")
     return out
 
 
 def _form_rows(x, y, d: MatchCardData, c, theme, w=984) -> str:
     """Recent results for each side, then their meetings. Letter + score so colour isn't the only cue."""
-    out = _t(x, y, "Recent form", 24, 300, c["muted"]) + _t(x + w, y, "oldest → latest", 20, 300, c["muted"], "end")
-    rows = [(d.home, "", d.home_form), (d.away, "", d.away_form)]
+    out = _t(x, y, "Recent form · green win, red loss, grey draw", 24, 300, c["muted"]) + _t(x + w, y, "H = home, A = away · oldest → latest", 20, 300, c["muted"], "end")
+    rows = [(d.home, "", d.home_form, d.home_colour), (d.away, "", d.away_form, d.away_colour)]
     if d.meetings:
         poss = "'" if d.home.endswith("s") else "'s"
-        rows.append(("Head to head", f"{d.home}{poss} results", d.meetings))
+        rows.append(("Head to head", f"{d.home}{poss} results", d.meetings, d.home_colour))
     pitch, lab = 68, 200
-    for r, (name, sub, form) in enumerate(rows):
+    for r, (name, sub, form, col) in enumerate(rows):
         yy = y + 20 + r * pitch
-        out += _t(x, yy + (30 if sub else 38), name, 26, 700, c["ink"])
+        out += f'<circle cx="{x+10}" cy="{yy+(24 if sub else 30)}" r="9" fill="{col}"/>'
+        out += _t(x + 28, yy + (30 if sub else 38), name, 26, 700, c["ink"])
         if sub:
-            out += _t(x, yy + 54, sub, 18, 300, c["muted"])
+            out += _t(x + 28, yy + 54, sub, 18, 300, c["muted"])
         out += _tiles(x + lab, yy, form, theme)
     return out
 
