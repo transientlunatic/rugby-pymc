@@ -22,9 +22,13 @@ TOKENS = {
     "dark": dict(surface="#0e1521", ink="#f0efec", muted="#a1a69c", grid="#1f3f5c", primary="#5bb8d4", draw="#898781"),
 }
 # One subtle accent per competition (top band, title, pill) so a long thread of posts stays legible.
-ACCENTS = {
-    "URC": ("#6f4bb0", "#a98be0"), "PREMIERSHIP": ("#b5304f", "#e8708a"), "TOP 14": ("#1f4f8f", "#6fa0e0"),
-    "CHAMPIONS": ("#a67c00", "#e0b840"), "CHALLENGE": ("#2f8f5b", "#6fcf9a"), "SUPER": ("#2f8f5b", "#6fcf9a"),
+ACCENTS = {  # Kentigern categorical hues cat-1..cat-6 (light, dark); gold darkened for text on parchment, see docs
+    "URC": ("#6250d6", "#9085e9"),          # cat-4 indigo
+    "PREMIERSHIP": ("#e34948", "#e66767"),  # cat-6 red
+    "TOP 14": ("#2a78d6", "#3987e5"),       # cat-2 blue
+    "CHAMPIONS": ("#b86e00", "#c98500"),    # cat-1 gold (viz-warn on light: cat-1 itself is 1.9:1)
+    "CHALLENGE": ("#008300", "#0ca30c"),    # cat-5 green (viz-good on dark for contrast)
+    "SUPER": ("#d4521e", "#d95926"),        # cat-3 orange, darkened on light for 3:1 title text
 }
 
 
