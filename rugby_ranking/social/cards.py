@@ -55,7 +55,9 @@ class Player:
     number: int
     position: str
     name: str
-    impact: float  # model estimate: points per game added vs an average player in that position
+    impact: float | None = None  # optional model estimate: points per game added vs an average player
+    apps: int | None = None  # appearances this season
+    points: int | None = None  # points scored this season
 
 
 @dataclass
@@ -96,6 +98,7 @@ class MatchCardData:
     away_lineup: list[Player] = field(default_factory=list)
     result: tuple[int, int] | None = None  # actual (home, away) once played
     season_record: tuple[int, int] | None = None  # (winners called, matches) so far
+    lineup_title: str = "Starting XV"
     standouts: list[Standout] = field(default_factory=list)
     meetings: list[FormResult] = field(default_factory=list)  # home side's results v away side, oldest first
     source: str = "Source: rugby-pymc Bayesian rating model"
@@ -228,7 +231,8 @@ def _form_rows(x, y, d: MatchCardData, c, theme, w=984) -> str:
     out = _t(x, y, "Recent form", 24, 300, c["muted"]) + _t(x + w, y, "oldest → latest", 20, 300, c["muted"], "end")
     rows = [(d.home, "", d.home_form), (d.away, "", d.away_form)]
     if d.meetings:
-        rows.append(("Head to head", f"{d.home}'s results", d.meetings))
+        poss = "'" if d.home.endswith("s") else "'s"
+        rows.append(("Head to head", f"{d.home}{poss} results", d.meetings))
     pitch, lab = 68, 200
     for r, (name, sub, form) in enumerate(rows):
         yy = y + 20 + r * pitch
@@ -328,7 +332,7 @@ def _strength_plot(d: MatchCardData, c, x0, x1, y0, y1, fs=22) -> str:
     if ys[1][0] - ys[0][0] < 60:
         ys[0] = (ys[0][0] - 30, *ys[0][1:]); ys[1] = (ys[1][0] + 30, *ys[1][1:])
     for yy, name, col, val in ys:
-        inner += _t(x1 + 18, yy - 4, name, 26, 700, c["ink"]) + _t(x1 + 18, yy + 24, f"{val:+.1f}", 24, 400, c["muted"])
+        inner += _t(x1 + 18, yy - 4, name, 26, 700, c["ink"]) + _t(x1 + 18, yy + 24, f"{val:+.1f}".replace("-", "−"), 24, 400, c["muted"])
     return inner
 
 

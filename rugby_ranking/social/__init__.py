@@ -15,7 +15,8 @@ from rugby_ranking.social.cards import (
     stats_card,
 )
 from rugby_ranking.social.gameday import evaluation_card, gameday_card
+from rugby_ranking.social.league import RoundRow, TableRow, round_preview_card, round_review_card, table_card
 from rugby_ranking.social.render import svg_to_png
 
-__all__ = ["Player", "Standout", "evaluation_card", "gameday_card", "StrengthSeries", "strength_card", "FormResult", "MatchCardData", "StatRow", "headline", "odds_phrase", "prediction_card",
+__all__ = ["RoundRow", "TableRow", "round_preview_card", "round_review_card", "table_card", "Player", "Standout", "evaluation_card", "gameday_card", "StrengthSeries", "strength_card", "FormResult", "MatchCardData", "StatRow", "headline", "odds_phrase", "prediction_card",
            "prediction_card_landscape", "stats_card", "svg_to_png"]
