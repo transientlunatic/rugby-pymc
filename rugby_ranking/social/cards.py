@@ -21,6 +21,22 @@ TOKENS = {
     "light": dict(surface="#f4f2f0", ink="#2c1e10", muted="#6b665f", grid="#bfd7ea", primary="#2d6a7f", draw="#898781"),
     "dark": dict(surface="#0e1521", ink="#f0efec", muted="#a1a69c", grid="#1f3f5c", primary="#5bb8d4", draw="#898781"),
 }
+# One subtle accent per competition (top band, title, pill) so a long thread of posts stays legible.
+ACCENTS = {
+    "URC": ("#6f4bb0", "#a98be0"), "PREMIERSHIP": ("#b5304f", "#e8708a"), "TOP 14": ("#1f4f8f", "#6fa0e0"),
+    "CHAMPIONS": ("#a67c00", "#e0b840"), "CHALLENGE": ("#2f8f5b", "#6fcf9a"), "SUPER": ("#2f8f5b", "#6fcf9a"),
+}
+
+
+def accent_for(label: str, c: dict) -> str:
+    """Accent colour for a competition label such as "URC · Round 8"; the theme primary if unknown."""
+    up = (label or "").upper()
+    for key, (light, dark) in ACCENTS.items():
+        if key in up:
+            return dark if c["surface"] == TOKENS["dark"]["surface"] else light
+    return c["primary"]
+
+
 SANS = "Lato, sans-serif"
 SERIF = "'EB Garamond', serif"
 MONO = "'Source Code Pro', monospace"
@@ -139,8 +155,25 @@ def headline(d: MatchCardData) -> str:
     fav, other = (d.home, d.away) if ph >= pa else (d.away, d.home)
     phrase, even = odds_phrase(max(ph, pa), min(ph, pa))
     if even:
-        return f"{d.home} v {d.away} is too close to call"
+        return f"{d.home} v {d.away}"
     return f"{fav} are favourites at {phrase}"
+
+
+def is_even(d: MatchCardData) -> bool:
+    return odds_phrase(max(d.home_win_prob, d.away_win_prob), min(d.home_win_prob, d.away_win_prob))[1]
+
+
+def _headline_svg(x, y, d: MatchCardData, c, size=68, lh=76, width=28, family=None, accent=None) -> str:
+    """The serif headline; a close match gets its two teams and a "Too close to call" pill."""
+    fam = family or SERIF
+    lines = textwrap.wrap(headline(d), width)
+    out = "".join(_t(x, y + i * lh, ln, size, fill=c["ink"], family=fam, style="italic") for i, ln in enumerate(lines))
+    if is_even(d):
+        col = accent or c["primary"]
+        py = y + (len(lines) - 1) * lh + 28
+        out += (f'<rect x="{x}" y="{py}" width="272" height="44" rx="22" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-width="2"/>'
+                + _t(x + 136, py + 30, "Too close to call", 24, 700, col, "middle"))
+    return out
 
 
 # ------------------------------------------------------------ svg helpers
@@ -153,8 +186,10 @@ def _lines(x, y, text, size, lh, width_chars, **kw):
     return "".join(_t(x, y + i * lh, ln, size, **kw) for i, ln in enumerate(textwrap.wrap(text, width_chars)))
 
 
-def _frame(w, h, c, inner, source, title="") -> str:
-    inner = (_t(48, 84, title, 30, 700, c["primary"], family=SANS, extra='letter-spacing="1"') if title else "") + inner
+def _frame(w, h, c, inner, source, title="", accent=None) -> str:
+    accent = accent or c["primary"]
+    inner = (_t(48, 84, title, 30, 700, accent, family=SANS, extra='letter-spacing="1"') if title else "") + inner
+    inner = f'<rect width="{w}" height="10" fill="{accent}"/>' + inner
     grid = (f'<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse" x="12" y="12">'
             f'<path d="M24 0H0V24" fill="none" stroke="{c["grid"]}" stroke-width="1"/></pattern>')
     tab = (f'<svg x="48" y="-12" width="72" height="96" viewBox="0 0 56 56"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="56" height="56">'
@@ -252,7 +287,8 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     c = TOKENS[theme]
     w, h = 1080, 1350
     fav = d.home if d.home_win_prob >= d.away_win_prob else d.away
-    inner = _lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
+    acc = accent_for(d.competition, c)
+    inner = _headline_svg(48, 190, d, c, 68, 76, 28, accent=acc)
     inner += _t(48, 360, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"])
     inner += _t(48, 410, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"])
     inner += _t(48, 470, "Chance of winning", 24, 300, c["muted"])
@@ -263,20 +299,21 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
     if d.home_form or d.away_form or d.meetings:
         inner += _form_rows(48, 1030, d, c, theme)
-    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
+    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}", acc)
 
 
 def prediction_card_landscape(d: MatchCardData, theme="light") -> str:
     """1200x675 (links, timelines, Bluesky)."""
     c = TOKENS[theme]
     w, h = 1200, 675
-    inner = _lines(48, 160, headline(d), 56, 62, 30, fill=c["ink"], family=SERIF, style="italic")
+    acc = accent_for(d.competition, c)
+    inner = _headline_svg(48, 160, d, c, 56, 62, 30, accent=acc)
     inner += _t(48, 270, f"{d.competition} · {d.kickoff}", 24, 300, c["muted"])
     inner += _t(48, 308, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
     inner += _winbar(48, 372, 1104, 40, d, c, 32)
     inner += _range(48 + 40, 500, 1104 - 80, d, c, 20)
     inner += _t(48, 458, _range_text(d), 22, 400, c["ink"])
-    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
+    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}", acc)
 
 
 def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str:
@@ -300,7 +337,7 @@ def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str
             inner += f'<rect x="{x}" y="{y+22}" width="{ln}" height="36" rx="4" fill="{col}" opacity="{op}"/>'
             tx, an = (48, "start") if side == "h" else (w - 48, "end")
             inner += _t(tx, y + 54, r.fmt.format(v), 40 if lead else 34, 900 if lead else 300, c["ink"] if lead else c["muted"], an, style="italic" if lead else "normal")
-    return _frame(w, h, c, inner, d.source, f"Team comparison · {d.home} v {d.away}")
+    return _frame(w, h, c, inner, d.source, f"Team comparison · {d.home} v {d.away}", accent_for(d.competition, c))
 
 
 def _strength_plot(d: MatchCardData, c, x0, x1, y0, y1, fs=22) -> str:
@@ -349,4 +386,4 @@ def strength_card(d: MatchCardData, theme="light") -> str:
     inner = _lines(48, 190, f"{lead} are rated {abs(gap):.0f} points stronger", 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
     inner += _t(48, 330, "Rating through the last 12 months", 26, 300, c["muted"])
     inner += _strength_plot(d, c, 120, 860, 440, 1080)
-    return _frame(w, h, c, inner, d.source, f"Team strength · {d.home} v {d.away}")
+    return _frame(w, h, c, inner, d.source, f"Team strength · {d.home} v {d.away}", accent_for(d.competition, c))

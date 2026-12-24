@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from rugby_ranking.social.cards import TOKENS, SERIF, _frame, _lines, _t
+from rugby_ranking.social.cards import TOKENS, SERIF, _frame, _lines, _t, accent_for
 
 
 @dataclass
@@ -73,7 +73,7 @@ def round_preview_card(rows: list[RoundRow], round_label: str, competition: str,
         inner += _t(48, y + 68, f"{r.p_home*100:.0f}%", 24, 900, c["ink"], style="italic")
         inner += _t(1032, y + 68, f"{r.p_away*100:.0f}%", 24, 900, c["ink"], "end", style="italic")
         inner += _t(540, y + 68, r.when, 20, 300, c["muted"], "middle")
-    return _frame(w, h, c, inner, "Source: rugby-pymc Bayesian rating model", f"{competition} · {round_label} preview")
+    return _frame(w, h, c, inner, "Source: rugby-pymc Bayesian rating model", f"{competition} · {round_label} preview", accent_for(competition, c))
 
 
 def round_review_card(rows: list[RoundRow], round_label: str, competition: str, theme="light") -> str:
@@ -103,7 +103,7 @@ def round_review_card(rows: list[RoundRow], round_label: str, competition: str, 
             tag, col = f"Upset · gave the winner {p*100:.0f}% (about 1 in {max(2, round(1/p))})", c["primary"]
         inner += _t(540, y + 40, tag, 20, 700 if r.called is False else 300, col, "middle")
         inner += f'<rect x="48" y="{y+54}" width="984" height="1" fill="{c["muted"]}" opacity=".25"/>'
-    return _frame(w, h, c, inner, "Source: rugby-pymc Bayesian rating model", f"{competition} · {round_label} review")
+    return _frame(w, h, c, inner, "Source: rugby-pymc Bayesian rating model", f"{competition} · {round_label} review", accent_for(competition, c))
 
 
 def table_card(rows: list[TableRow], round_label: str, competition: str, theme="light", note: str = "") -> str:
@@ -138,4 +138,4 @@ def table_card(rows: list[TableRow], round_label: str, competition: str, theme="
         if r.moved:
             inner += _t(1032, y, f"{'▲' if r.moved > 0 else '▼'}{abs(r.moved)}", 22, 700, c["primary"] if r.moved > 0 else c["muted"], "end")
     inner += _t(48, y0 + 54 + len(rows) * pitch + 20, "Bold: top eight. ▲▼ places moved this round. Lines: strength trend." + note, 20, 300, c["muted"])
-    return _frame(w, h, c, inner, "Source: Rugby-Data match results", f"{competition} · Table after {round_label}")
+    return _frame(w, h, c, inner, "Source: Rugby-Data match results", f"{competition} · Table after {round_label}", accent_for(competition, c))

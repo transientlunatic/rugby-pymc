@@ -9,7 +9,7 @@ Instagram feed posts are capped at 4:5, so split it at the section breaks
 from __future__ import annotations
 
 from rugby_ranking.social.cards import (
-    TOKENS, MatchCardData, _frame, _form_rows, _lines, _range, _range_text, _strength_plot, _t, _winbar, headline,
+    TOKENS, MatchCardData, _frame, _headline_svg, accent_for, _form_rows, _lines, _range, _range_text, _strength_plot, _t, _winbar, headline,
 )
 
 # y offsets of each section in the game-day card, for carousel splitting
@@ -62,7 +62,8 @@ def gameday_card(d: MatchCardData, theme="light") -> str:
     """Everything for game day on one tall image."""
     c = TOKENS[theme]
     w, h = 1080, 2760
-    parts = [_lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF_, style="italic")]
+    acc = accent_for(d.competition, c)
+    parts = [_headline_svg(48, 190, d, c, 68, 76, 28, accent=acc)]
     parts.append(_t(48, 350, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"]))
     parts.append(_t(48, 400, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"]))
     parts.append(_section_title(GAMEDAY_SECTIONS["odds"] + 50, "Chance of winning", c))
@@ -78,7 +79,7 @@ def gameday_card(d: MatchCardData, theme="light") -> str:
     parts.append(_strength_plot(d, c, 120, 840, s + 110, s + 390, 20))
     parts.append(_compact_form(GAMEDAY_SECTIONS["form"] + 50, d, c, theme))
     parts.append(_lineups(GAMEDAY_SECTIONS["lineups"] + 50, d, c))
-    return _frame(w, h, c, "".join(parts), d.source, f"Game day · {d.home} v {d.away}")
+    return _frame(w, h, c, "".join(parts), d.source, f"Game day · {d.home} v {d.away}", acc)
 
 
 def _xv_square(y, team, pl, title, c, colour, w=1080) -> str:
@@ -116,7 +117,8 @@ def gameday_set(d: MatchCardData, theme="light") -> list[tuple[str, str]]:
     c = TOKENS[theme]
     w = h = 1080
     title = f"Game day · {d.home} v {d.away}"
-    pred = [_lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF_, style="italic"),
+    acc = accent_for(d.competition, c)
+    pred = [_headline_svg(48, 190, d, c, 68, 76, 28, accent=acc),
             _t(48, 350, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"]),
             _t(48, 400, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"]),
             _section_title(490, "Chance of winning", c), _winbar(48, 580, 984, 56, d, c, 40)]
@@ -127,13 +129,13 @@ def gameday_set(d: MatchCardData, theme="light") -> list[tuple[str, str]]:
            _strength_plot(d, c, 120, 840, 540, 900, 20)]
     xv = [_xv_square(140, d.home, d.home_lineup, d.lineup_title, c, d.home_colour),
           _xv_square(140, d.away, d.away_lineup, d.lineup_title, c, d.away_colour)]
-    out = [("1-prediction", _frame(w, h, c, "".join(pred), d.source, title)),
-           ("2-context", _frame(w, h, c, "".join(ctx), d.source, title))]
+    out = [("1-prediction", _frame(w, h, c, "".join(pred), d.source, title, acc)),
+           ("2-context", _frame(w, h, c, "".join(ctx), d.source, title, acc))]
     for k, nm in enumerate(("3-home-xv", "4-away-xv")):
         extra = _t(48, 1000, "Apps and points: this season, this competition.", 20, 300, c["muted"])
         if any(p.impact is not None for p in d.home_lineup + d.away_lineup):
             extra += _t(48, 1024, "Impact: try points a game vs an average player in that shirt. Kicker: most recent kicks.", 20, 300, c["muted"])
-        out.append((nm, _frame(w, h, c, xv[k] + extra, d.source, title)))
+        out.append((nm, _frame(w, h, c, xv[k] + extra, d.source, title, acc)))
     return out
 
 
@@ -207,4 +209,4 @@ def evaluation_card(d: MatchCardData, theme="light") -> str:
         inner += _t(48, y, f"Model this season: {k} of {n} winners called ({100*k/n:.0f}%)", 26, 700, c["ink"])
     for i, st in enumerate(d.standouts[:2]):
         inner += _t(48, y + 32 + i * 26, f"{st.name} ({st.team}): {st.text}", 22, 300, c["muted"])
-    return _frame(w, h, c, inner, d.source, f"Match review · {d.home} v {d.away}")
+    return _frame(w, h, c, inner, d.source, f"Match review · {d.home} v {d.away}", accent_for(d.competition, c))
