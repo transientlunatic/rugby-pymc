@@ -248,9 +248,9 @@ class SocialData:
                     r["p"] += 1
                     r["diff"] += sc - op
                     tries = sum(1 for e in scores if e.get("type") in ("Try", "Penalty Try"))
-                    if sum(e.get("value", 0) or 0 for e in scores) != sc:
-                        # scoring events missing or incomplete: estimate tries from the score (about 7 points a try)
-                        tries = max(tries, round(sc / 7))
+                    if not scores and sc:
+                        # no scoring events at all: infer tries from the score (about 7 points a try)
+                        tries = round(sc / 7)
                         self.estimated_bonus.add(m.match_id)
                     r["pts"] += (4 if sc > op else 2 if sc == op else 0) + (tries >= 4) + (sc < op and op - sc <= 7)
                     r["w"] += sc > op; r["d"] += sc == op; r["l"] += sc < op

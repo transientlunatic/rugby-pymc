@@ -26,7 +26,7 @@ from rugby_ranking.social import round_preview_card, round_review_card, table_ca
 
 last = sd.latest_round()
 tbl = sd.table(last)
-note = f" Try bonus estimated for {len(sd.estimated_bonus)} matches." if sd.estimated_bonus else ""
+note = f" Try bonus inferred for {len(sd.estimated_bonus)} matches with no scoring data." if sd.estimated_bonus else ""
 for theme in ("light", "dark"):
     print(svg_to_png(round_review_card(sd.round_rows(last), f"Round {last}", "URC", theme), out / f"round-review-{theme}.png", 1080, 1350))
     print(svg_to_png(table_card(tbl, f"Round {last}", "URC", theme, note), out / f"table-{theme}.png", 1080, 1350))
