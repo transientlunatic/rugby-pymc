@@ -51,6 +51,14 @@ class FormResult:
 
 
 @dataclass
+class StrengthSeries:
+    """A team's rating through time, in points better than an average team."""
+    labels: list[str]  # x tick labels, e.g. months
+    mean: list[float]
+    sd: list[float]
+
+
+@dataclass
 class MatchCardData:
     home: str
     away: str
@@ -67,6 +75,8 @@ class MatchCardData:
     stats: list[StatRow] = field(default_factory=list)
     home_form: list[FormResult] = field(default_factory=list)  # oldest first
     away_form: list[FormResult] = field(default_factory=list)
+    home_strength: StrengthSeries | None = None
+    away_strength: StrengthSeries | None = None
     meetings: list[FormResult] = field(default_factory=list)  # home side's results v away side, oldest first
     source: str = "Source: rugby-pymc Bayesian rating model"
 
@@ -264,3 +274,46 @@ def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str
             tx, an = (48, "start") if side == "h" else (w - 48, "end")
             inner += _t(tx, y + 54, r.fmt.format(v), 40 if lead else 34, 900 if lead else 300, c["ink"] if lead else c["muted"], an, style="italic" if lead else "normal")
     return _frame(w, h, c, inner, d.source, f"Team comparison · {d.home} v {d.away}")
+
+
+def strength_card(d: MatchCardData, theme="light") -> str:
+    """1080x1350 slide 2: both teams' strength over time, 90% bands, direct end labels."""
+    c = TOKENS[theme]
+    w, h = 1080, 1350
+    hs, as_ = d.home_strength, d.away_strength
+    gap = hs.mean[-1] - as_.mean[-1]
+    lead = d.home if gap >= 0 else d.away
+    inner = _lines(48, 190, f"{lead} are rated {abs(gap):.0f} points stronger", 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 330, "Rating through the last 12 months", 26, 300, c["muted"])
+    x0, x1, y0, y1 = 120, 860, 440, 1080
+    n = len(hs.mean)
+    lo = min(min(m - 0.674 * s_ for m, s_ in zip(t.mean, t.sd)) for t in (hs, as_))
+    hi = max(max(m + 0.674 * s_ for m, s_ in zip(t.mean, t.sd)) for t in (hs, as_))
+    step = 5
+    lo, hi = (lo // step) * step, -(-hi // step) * step
+    sx = lambda i: x0 + i / (n - 1) * (x1 - x0)  # noqa: E731
+    sy = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)  # noqa: E731
+    v = lo
+    while v <= hi:
+        inner += f'<line x1="{x0}" x2="{x1}" y1="{sy(v)}" y2="{sy(v)}" stroke="{c["muted"]}" stroke-width="{2 if v == 0 else 1}" opacity="{.9 if v == 0 else .25}"/>'
+        inner += _t(x0 - 14, sy(v) + 8, (f"{v:+.0f}".replace("-", "−") if v else "0"), 22, 400, c["muted"], "end")
+        v += step
+    for i, lab in enumerate(hs.labels):
+        if i % 3 == 0 or i == n - 1:
+            if i == n - 2 or (i % 3 == 0 and i == n - 2):
+                continue
+            inner += _t(sx(i), y1 + 40, lab, 22, 400, c["muted"], "middle")
+    inner += _t(x0, y1 + 84, "Rating: points better than an average team (shaded: middle half of likely values)", 20, 300, c["muted"])
+    for t, col, name in ((hs, d.home_colour, d.home), (as_, d.away_colour, d.away)):
+        up = " ".join(f"{sx(i):.1f},{sy(m + 0.674 * s_):.1f}" for i, (m, s_) in enumerate(zip(t.mean, t.sd)))
+        dn = " ".join(f"{sx(i):.1f},{sy(m - 0.674 * s_):.1f}" for i, (m, s_) in reversed(list(enumerate(zip(t.mean, t.sd)))))
+        inner += f'<polygon points="{up} {dn}" fill="{col}" opacity=".18"/>'
+        inner += f'<polyline points="{" ".join(f"{sx(i):.1f},{sy(m):.1f}" for i, m in enumerate(t.mean))}" fill="none" stroke="{col}" stroke-width="5" stroke-linejoin="round"/>'
+        inner += f'<circle cx="{sx(n-1)}" cy="{sy(t.mean[-1])}" r="9" fill="{col}"/>'
+    # direct labels at the right end, nudged apart
+    ys = sorted([(sy(hs.mean[-1]), d.home, d.home_colour, hs.mean[-1]), (sy(as_.mean[-1]), d.away, d.away_colour, as_.mean[-1])])
+    if ys[1][0] - ys[0][0] < 60:
+        ys[0] = (ys[0][0] - 30, *ys[0][1:]); ys[1] = (ys[1][0] + 30, *ys[1][1:])
+    for yy, name, col, val in ys:
+        inner += _t(x1 + 18, yy - 4, name, 26, 700, c["ink"]) + _t(x1 + 18, yy + 24, f"{val:+.1f}", 24, 400, c["muted"])
+    return _frame(w, h, c, inner, d.source, f"Team strength · {d.home} v {d.away}")

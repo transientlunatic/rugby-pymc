@@ -4,6 +4,8 @@ from rugby_ranking.social.cards import (
     FormResult,
     MatchCardData,
     StatRow,
+    StrengthSeries,
+    strength_card,
     headline,
     odds_phrase,
     prediction_card,
@@ -12,5 +14,5 @@ from rugby_ranking.social.cards import (
 )
 from rugby_ranking.social.render import svg_to_png
 
-__all__ = ["FormResult", "MatchCardData", "StatRow", "headline", "odds_phrase", "prediction_card",
+__all__ = ["StrengthSeries", "strength_card", "FormResult", "MatchCardData", "StatRow", "headline", "odds_phrase", "prediction_card",
            "prediction_card_landscape", "stats_card", "svg_to_png"]

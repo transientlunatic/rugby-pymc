@@ -5,7 +5,7 @@
 import sys
 from pathlib import Path
 
-from rugby_ranking.social import FormResult as F, MatchCardData, StatRow, prediction_card, prediction_card_landscape, stats_card, svg_to_png
+from rugby_ranking.social import FormResult as F, StrengthSeries, strength_card, MatchCardData, StatRow, prediction_card, prediction_card_landscape, stats_card, svg_to_png
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "social_out")
 d = MatchCardData(
@@ -16,6 +16,10 @@ d = MatchCardData(
     away_form=[F("CAR", 22, 15), F("SCA", 12, 20, False), F("OSP", 30, 19), F("CON", 28, 28, False), F("ZEB", 17, 24)],
     meetings=[F("MUN", 24, 17, label="Mar 24"), F("MUN", 19, 26, False, label="Oct 24"), F("MUN", 33, 6, label="Mar 25"),
               F("MUN", 21, 21, False, label="Oct 25"), F("MUN", 28, 13, label="Apr 26")],
+    home_strength=StrengthSeries(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        [5.1, 5.6, 6.2, 6.0, 6.9, 7.3, 7.1, 7.6, 8.0, 7.8, 8.2, 8.4], [3.0, 2.8, 2.6, 2.5, 2.4, 2.3, 2.3, 2.2, 2.2, 2.1, 2.1, 2.0]),
+    away_strength=StrengthSeries(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        [4.0, 3.8, 4.4, 3.9, 3.5, 3.6, 3.0, 3.3, 2.8, 3.2, 3.0, 3.1], [3.2, 3.0, 2.8, 2.7, 2.6, 2.5, 2.5, 2.4, 2.4, 2.3, 2.3, 2.2]),
     stats=[
         StatRow("Points scored per game", 31.2, 24.5, "{:.1f}"),
         StatRow("Points conceded per game", 15.8, 19.3, "{:.1f}", higher_is_better=False),
@@ -26,7 +30,7 @@ d = MatchCardData(
 )
 for theme in ("light", "dark"):
     out.mkdir(parents=True, exist_ok=True)
-    for name, fn, size in (("prediction", prediction_card, (1080, 1350)), ("stats", stats_card, (1080, 1350)),
+    for name, fn, size in (("prediction", prediction_card, (1080, 1350)), ("stats", stats_card, (1080, 1350)), ("strength", strength_card, (1080, 1350)),
                            ("prediction_landscape", prediction_card_landscape, (1200, 675))):
         svg = fn(d, theme)
         (out / f"{name}-{theme}.svg").write_text(svg)
