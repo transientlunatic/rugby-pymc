@@ -1,22 +1,35 @@
-"""SVG templates for 1080x1350 (4:5) Instagram cards.
+"""SVG social cards in the Kentigern design language (github.com/transientlunatic/kentigern).
 
-Pure functions returning SVG strings: no model needed, just numbers. Build a
-``MatchCardData`` by hand or from a ``Forecast`` via ``MatchCardData.from_forecast``.
+Frame (design-system/social.md): graph-paper ground, ripple tab in the primary
+colour hanging from the top-left, serif-italic headline that states the finding,
+Lato 300 subtitle, mono source line bottom-left and the site URL bottom-right.
+Colours are the Kentigern light/dark tokens; teams may use their own rugby
+colours for data. Fonts: Lato, EB Garamond (italic), Source Code Pro.
+
+The audience is not statisticians, so probabilities are shown as odds ("about
+3 to 1") and as "out of 100" dots, never as sigma or distributions.
 """
 
 from __future__ import annotations
 
+import textwrap
 from dataclasses import dataclass, field
+from fractions import Fraction
 from html import escape
-from math import erf, exp, pi, sqrt
 
-W, H = 1080, 1350
-FONT = "Inter, 'DejaVu Sans', sans-serif"
+TOKENS = {
+    "light": dict(surface="#f4f2f0", ink="#2c1e10", muted="#6b665f", grid="#bfd7ea", primary="#2d6a7f", draw="#898781"),
+    "dark": dict(surface="#0e1521", ink="#f0efec", muted="#a1a69c", grid="#1f3f5c", primary="#5bb8d4", draw="#898781"),
+}
+SANS = "Lato, sans-serif"
+SERIF = "'EB Garamond', serif"
+MONO = "'Source Code Pro', monospace"
+URL = "daniel-williams.co.uk"
 
 
 @dataclass
 class StatRow:
-    label: str
+    label: str  # plain words, e.g. "Points scored per game"
     home: float
     away: float
     fmt: str = "{:.0f}"
@@ -28,17 +41,17 @@ class MatchCardData:
     home: str
     away: str
     competition: str
-    kickoff: str  # display string, e.g. "Sat 27 Dec · 15:00"
+    kickoff: str
     venue: str = ""
     home_mean: float = 0.0
     away_mean: float = 0.0
     home_win_prob: float = 0.5
     draw_prob: float = 0.0
     margin_sd: float = 14.0
-    home_colour: str = "#1d4ed8"
-    away_colour: str = "#dc2626"
+    home_colour: str = "#1e5bd6"  # rugby colours are fine for data (light theme)
+    away_colour: str = "#c8202a"
     stats: list[StatRow] = field(default_factory=list)
-    footnote: str = "Bayesian rating model · 90% intervals"
+    source: str = "Source: rugby-pymc Bayesian rating model"
 
     @property
     def away_win_prob(self) -> float:
@@ -55,157 +68,137 @@ class MatchCardData:
                    draw_prob=fc.draw_prob, margin_sd=fc.margin_sd or 14.0, **kw)
 
 
-# ---------------------------------------------------------------- helpers
-def _t(x, y, s, size=32, weight=500, fill="#fff", anchor="start", opacity=1.0, spacing=0):
-    return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
-            f'text-anchor="{anchor}" opacity="{opacity}" letter-spacing="{spacing}">{escape(str(s))}</text>')
+# ------------------------------------------------------------ plain language
+def odds_phrase(p_fav: float, p_other: float) -> tuple[str, bool]:
+    """Odds of the favourite beating the other side, as 'about 3 to 1'.
+
+    Draws are ignored (ratio of the two win chances). Returns (phrase, is_even).
+    """
+    r = p_fav / max(p_other, 1e-6)
+    if r < 1.25:
+        return "about evens", True
+    f = Fraction(r).limit_denominator(2)
+    if f.denominator == 1:
+        return f"about {f.numerator} to 1", False
+    return f"about {f.numerator} to {f.denominator}", False
 
 
-def _defs(d: MatchCardData) -> str:
-    return f"""<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#05070f"/></linearGradient>
-<radialGradient id="gh" cx="0" cy="0" r="1"><stop offset="0" stop-color="{d.home_colour}" stop-opacity=".55"/><stop offset="1" stop-color="{d.home_colour}" stop-opacity="0"/></radialGradient>
-<radialGradient id="ga" cx="1" cy="0" r="1"><stop offset="0" stop-color="{d.away_colour}" stop-opacity=".55"/><stop offset="1" stop-color="{d.away_colour}" stop-opacity="0"/></radialGradient>
-<linearGradient id="hb" x1="0" x2="1"><stop offset="0" stop-color="{d.home_colour}"/><stop offset="1" stop-color="{d.home_colour}" stop-opacity=".75"/></linearGradient>
-<linearGradient id="ab" x1="1" x2="0"><stop offset="0" stop-color="{d.away_colour}"/><stop offset="1" stop-color="{d.away_colour}" stop-opacity=".75"/></linearGradient>
-</defs>"""
+def headline(d: MatchCardData) -> str:
+    ph, pa = d.home_win_prob, d.away_win_prob
+    fav, other = (d.home, d.away) if ph >= pa else (d.away, d.home)
+    phrase, even = odds_phrase(max(ph, pa), min(ph, pa))
+    if even:
+        return f"{d.home} v {d.away} is too close to call"
+    return f"{fav} are favourites at {phrase}"
 
 
-def _frame(d: MatchCardData, body: str, title: str) -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">
-{_defs(d)}
-<rect width="{W}" height="{H}" fill="url(#bg)"/>
-<ellipse cx="0" cy="0" rx="720" ry="720" fill="url(#gh)"/>
-<ellipse cx="{W}" cy="0" rx="720" ry="720" fill="url(#ga)"/>
-{_t(72, 110, d.competition.upper(), 26, 700, "#9fb0d0", spacing=5)}
-{_t(W-72, 110, title.upper(), 26, 700, "#fff", "end", spacing=5)}
-<rect x="72" y="134" width="{W-144}" height="2" fill="#fff" opacity=".12"/>
-{body}
-{_t(72, H-64, d.footnote, 22, 500, "#7d8aa8")}
-{_t(W-72, H-64, "@rugby-ranking", 22, 700, "#7d8aa8", "end")}
-</svg>"""
+def dots_split(d: MatchCardData) -> tuple[int, int, int]:
+    h, dr = round(100 * d.home_win_prob), round(100 * d.draw_prob)
+    return h, dr, 100 - h - dr
 
 
-def _teams_header(d: MatchCardData, y=300) -> str:
-    return (_t(72, y, d.home, 74, 800, "#fff") + _t(W-72, y, d.away, 74, 800, "#fff", "end")
-            + _t(W/2, y-8, "v", 34, 500, "#7d8aa8", "middle")
-            + _t(72, y+52, "HOME", 22, 700, d.home_colour, spacing=4, opacity=.95)
-            + _t(W-72, y+52, "AWAY", 22, 700, d.away_colour, "end", spacing=4, opacity=.95))
+# ------------------------------------------------------------ svg helpers
+def _t(x, y, s, size, weight=400, fill="#000", anchor="start", family=SANS, style="normal", extra=""):
+    return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
+            f'font-style="{style}" fill="{fill}" text-anchor="{anchor}" {extra}>{escape(str(s))}</text>')
 
 
-def _phi(z):
-    return 0.5 * (1 + erf(z / sqrt(2)))
+def _lines(x, y, text, size, lh, width_chars, **kw):
+    return "".join(_t(x, y + i * lh, ln, size, **kw) for i, ln in enumerate(textwrap.wrap(text, width_chars)))
 
 
-# ---------------------------------------------------------------- cards
-def prediction_card(d: MatchCardData) -> str:
-    """Headline win probability, predicted scoreline, kick-off details."""
-    ph, pd_, pa = d.home_win_prob, d.draw_prob, d.away_win_prob
-    bx, bw, by, bh = 72, W - 144, 680, 84
-    wh, wd = bw * ph, bw * pd_
-    wa = bw - wh - wd
-    bar = (f'<clipPath id="r"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="18"/></clipPath><g clip-path="url(#r)">'
-           f'<rect x="{bx}" y="{by}" width="{wh}" height="{bh}" fill="url(#hb)"/>'
-           f'<rect x="{bx+wh}" y="{by}" width="{wd}" height="{bh}" fill="#64748b"/>'
-           f'<rect x="{bx+wh+wd}" y="{by}" width="{wa}" height="{bh}" fill="url(#ab)"/></g>')
-    body = _teams_header(d)
-    body += _t(W/2, 510, f"{d.home_mean:.0f} – {d.away_mean:.0f}", 170, 800, "#fff", "middle", spacing=-4)
-    body += _t(W/2, 570, "PREDICTED SCORE", 24, 700, "#9fb0d0", "middle", spacing=6)
-    body += _t(72, 650, "WIN PROBABILITY", 24, 700, "#9fb0d0", spacing=5)
-    body += bar
-    body += _t(bx + 24, by + 58, f"{ph*100:.0f}%", 44, 800, "#fff")
-    body += _t(bx + bw - 24, by + 58, f"{pa*100:.0f}%", 44, 800, "#fff", "end")
-    if pd_ >= .02:
-        body += _t(bx + wh + wd/2, by + 58, f"{pd_*100:.0f}%", 26, 700, "#fff", "middle")
-    fav, p = (d.home, ph) if ph >= pa else (d.away, pa)
-    body += _t(72, 860, f"{fav} favoured by {abs(d.margin):.0f}", 52, 700, "#fff")
-    body += _t(72, 914, f"{p*100:.0f}% to win · margin ±{d.margin_sd:.0f} (1σ)", 30, 500, "#9fb0d0")
-    body += '<rect x="72" y="990" width="936" height="2" fill="#fff" opacity=".12"/>'
-    body += _t(72, 1070, d.kickoff, 40, 700, "#fff")
-    if d.venue:
-        body += _t(72, 1122, d.venue, 30, 500, "#9fb0d0")
-    return _frame(d, body, "Prediction")
+def _frame(w, h, c, inner, source) -> str:
+    grid = (f'<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse" x="12" y="12">'
+            f'<path d="M24 0H0V24" fill="none" stroke="{c["grid"]}" stroke-width="1"/></pattern>')
+    tab = (f'<svg x="48" y="-12" width="72" height="96" viewBox="0 0 56 56"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="56" height="56">'
+           '<rect width="56" height="56" fill="#fff"/>'
+           + "".join(f'<circle cx="38" cy="38" r="{r}" fill="none" stroke="#000" stroke-width="3"/>' for r in (7, 15, 23, 31))
+           + f'</mask></defs><rect width="56" height="56" rx="8" fill="{c["primary"]}" mask="url(#tm)"/></svg>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<defs>{grid}</defs><rect width="{w}" height="{h}" fill="{c["surface"]}"/>'
+            f'<rect width="{w}" height="{h}" fill="url(#g)" opacity=".6"/>{tab}{inner}'
+            + _t(48, h - 28, source, 18, 400, c["muted"], family=MONO)
+            + _t(w - 48, h - 28, URL, 18, 400, c["ink"], "end", family=MONO) + "</svg>")
 
 
-def margin_card(d: MatchCardData) -> str:
-    """Full predicted-margin distribution, shaded by who wins."""
-    mu, sd = d.margin, d.margin_sd
-    x0, x1, y0, y1 = 72, W - 72, 520, 1000
-    lo, hi = -50, 50
-    sx = lambda m: x0 + (m - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
-    pdf = lambda m: exp(-0.5 * ((m - mu) / sd) ** 2) / (sd * sqrt(2 * pi))  # noqa: E731
-    ymax = pdf(mu) * 1.08
-    sy = lambda v: y1 - v / ymax * (y1 - y0)  # noqa: E731
-    xs = [lo + i * (hi - lo) / 200 for i in range(201)]
-
-    def area(a, b, fill):
-        pts = [(sx(max(a, m)), sy(pdf(m))) for m in xs if a <= m <= b]
-        if not pts:
-            return ""
-        path = f"M{sx(a):.1f},{y1} " + " ".join(f"L{x:.1f},{y:.1f}" for x, y in pts) + f" L{sx(b):.1f},{y1} Z"
-        return f'<path d="{path}" fill="{fill}" opacity=".85"/>'
-
-    body = _teams_header(d)
-    body += _t(72, 440, "PREDICTED MARGIN", 24, 700, "#9fb0d0", spacing=6)
-    body += area(0.5, hi, "url(#hb)") + area(lo, -0.5, "url(#ab)") + area(-0.5, 0.5, "#64748b")
-    for g in range(-40, 41, 10):
-        body += f'<line x1="{sx(g)}" x2="{sx(g)}" y1="{y1}" y2="{y1+12}" stroke="#7d8aa8"/>'
-        body += _t(sx(g), y1 + 44, abs(g), 22, 500, "#7d8aa8", "middle")
-    body += f'<line x1="{x0}" x2="{x1}" y1="{y1}" y2="{y1}" stroke="#7d8aa8" stroke-width="2"/>'
-    body += f'<line x1="{sx(mu)}" x2="{sx(mu)}" y1="{sy(pdf(mu))-14}" y2="{y1}" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>'
-    body += _t(sx(mu), sy(pdf(mu)) - 28, f"{'+' if mu>=0 else '−'}{abs(mu):.0f}", 40, 800, "#fff", "middle")
-    body += _t(x0, y1 + 100, f"← {d.away} win by", 24, 600, d.away_colour, "start")
-    body += _t(x1, y1 + 100, f"{d.home} win by →", 24, 600, d.home_colour, "end")
-    # intervals
-    for k, z, lab in ((1, 0.674, "50%"), (2, 1.645, "90%")):
-        a, b = mu - z * sd, mu + z * sd
-        body += _t(72 + (k-1)*470, 1170, f"{lab} range", 22, 700, "#9fb0d0", spacing=3)
-        body += _t(72 + (k-1)*470, 1220, f"{a:+.0f} to {b:+.0f}".replace("-", "−"), 44, 800, "#fff")
-    return _frame(d, body, "Margin")
+def _waffle(x, y, pitch, r, d: MatchCardData, c) -> str:
+    h, dr, a = dots_split(d)
+    cols = [d.home_colour] * h + [c["draw"]] * dr + [d.away_colour] * a
+    out = ""
+    for i, col in enumerate(cols):
+        cx, cy = x + (i % 10) * pitch + r, y + (i // 10) * pitch + r
+        out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}"/>'
+    return out
 
 
-def stats_card(d: MatchCardData) -> str:
-    """Mirrored head-to-head bars for any list of ``StatRow``."""
-    body = _teams_header(d)
-    y, step = 460, 150
-    bar_w = 300
-    for i, r in enumerate(d.stats):
-        yy = y + i * step
-        tot = (r.home + r.away) or 1
-        fh, fa = r.home / tot, r.away / tot
-        hv, av = r.home, r.away
-        h_better = (hv > av) == r.higher_is_better
-        a_better = (av > hv) == r.higher_is_better
-        body += _t(W/2, yy, r.label.upper(), 22, 700, "#9fb0d0", "middle", spacing=4)
-        for side, f, colour, val, better in (("h", fh, "hb", hv, h_better), ("a", fa, "ab", av, a_better)):
-            w = max(8, bar_w * f / max(fh, fa))
-            if side == "h":
-                body += f'<rect x="{W/2-50-w}" y="{yy+20}" width="{w}" height="34" rx="8" fill="url(#{colour})" opacity="{1 if better else .45}"/>'
-                body += _t(72, yy + 50, r.fmt.format(val), 42, 800 if better else 500, "#fff" if better else "#9fb0d0")
-            else:
-                body += f'<rect x="{W/2+50}" y="{yy+20}" width="{w}" height="34" rx="8" fill="url(#{colour})" opacity="{1 if better else .45}"/>'
-                body += _t(W-72, yy + 50, r.fmt.format(val), 42, 800 if better else 500, "#fff" if better else "#9fb0d0", "end")
-    return _frame(d, body, "Head to head")
+def _legend(x, y, d: MatchCardData, c, size=64, gap=112) -> str:
+    h, dr, a = dots_split(d)
+    items = [(h, d.home, d.home_colour), (a, d.away, d.away_colour)]
+    if dr:
+        items.append((dr, "Draw", c["draw"]))
+    out = ""
+    for i, (n, name, col) in enumerate(items):
+        yy = y + i * gap
+        out += f'<circle cx="{x+12}" cy="{yy-size*0.3}" r="12" fill="{col}"/>'
+        out += _t(x + 36, yy, n, size, 900, c["ink"], style="italic")
+        out += _t(x + 36 + size * 1.5, yy - size * 0.1, name, 30, 700, c["ink"])
+    return out
 
 
-def prediction_card_landscape(d: MatchCardData) -> str:
-    """1200x675 (16:9) variant for Bluesky / X link-card style posts."""
+# ------------------------------------------------------------ cards
+def prediction_card(d: MatchCardData, theme="light") -> str:
+    """1080x1350. Odds headline, 100-dot picture, likely score, how to read it."""
+    c = TOKENS[theme]
+    w, h = 1080, 1350
+    fav = d.home if d.home_win_prob >= d.away_win_prob else d.away
+    inner = _lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 360, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"])
+    inner += _t(48, 470, "If this match were played 100 times…", 30, 700, c["ink"])
+    inner += _waffle(48, 500, 56, 22, d, c)
+    inner += _legend(680, 570, d, c)
+    inner += '<rect x="48" y="1100" width="984" height="1" fill="%s"/>' % c["muted"]
+    margin = abs(d.margin)
+    inner += _t(48, 1160, "Most likely score", 22, 300, c["muted"])
+    inner += _t(48, 1220, f"{d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 44, 900, c["ink"], style="italic")
+    inner += _t(1032, 1160, "How to read this", 22, 300, c["muted"], "end")
+    inner += _lines(1032, 1196, "One dot is one match out of 100. The more dots, the likelier that team wins. Upsets happen.",
+                    22, 28, 34, fill=c["ink"], anchor="end", weight=300)
+    return _frame(w, h, c, inner, d.source)
+
+
+def prediction_card_landscape(d: MatchCardData, theme="light") -> str:
+    """1200x675 (links, timelines, Bluesky)."""
+    c = TOKENS[theme]
     w, h = 1200, 675
-    ph, pd_, pa = d.home_win_prob, d.draw_prob, d.away_win_prob
-    bx, bw, by, bh = 60, w - 120, 520, 64
-    wh, wd = bw * ph, bw * pd_
-    wa = bw - wh - wd
-    bar = (f'<clipPath id="r"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="14"/></clipPath><g clip-path="url(#r)">'
-           f'<rect x="{bx}" y="{by}" width="{wh}" height="{bh}" fill="url(#hb)"/>'
-           f'<rect x="{bx+wh}" y="{by}" width="{wd}" height="{bh}" fill="#64748b"/>'
-           f'<rect x="{bx+wh+wd}" y="{by}" width="{wa}" height="{bh}" fill="url(#ab)"/></g>')
-    body = (_t(60, 80, d.competition.upper(), 22, 700, "#9fb0d0", spacing=4)
-            + _t(w-60, 80, f"{d.kickoff}", 22, 600, "#9fb0d0", "end")
-            + _t(60, 200, d.home, 64, 800) + _t(w-60, 200, d.away, 64, 800, "#fff", "end")
-            + _t(w/2, 410, f"{d.home_mean:.0f} – {d.away_mean:.0f}", 150, 800, "#fff", "middle", spacing=-3)
-            + _t(w/2, 460, "PREDICTED SCORE", 20, 700, "#9fb0d0", "middle", spacing=5)
-            + bar + _t(bx+20, by+45, f"{ph*100:.0f}%", 36, 800) + _t(bx+bw-20, by+45, f"{pa*100:.0f}%", 36, 800, "#fff", "end")
-            + _t(60, h-24, d.footnote, 18, 500, "#7d8aa8") + _t(w-60, h-24, "@rugby-ranking", 18, 700, "#7d8aa8", "end"))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">'
-            f'{_defs(d)}<rect width="{w}" height="{h}" fill="url(#bg)"/>'
-            f'<ellipse cx="0" cy="0" rx="560" ry="560" fill="url(#gh)"/><ellipse cx="{w}" cy="0" rx="560" ry="560" fill="url(#ga)"/>{body}</svg>')
+    inner = _lines(48, 150, headline(d), 56, 62, 30, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 296, f"{d.competition} · {d.kickoff}", 24, 300, c["muted"])
+    inner += _legend(48, 372, d, c, size=46, gap=64)
+    inner += _t(48, 604, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
+    inner += _t(760, 108, "Out of 100 matches", 22, 700, c["ink"])
+    inner += _waffle(760, 130, 40, 16, d, c)
+    inner += _t(760, 562, "One dot = one match. Upsets happen.", 20, 300, c["muted"])
+    return _frame(w, h, c, inner, d.source)
+
+
+def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str:
+    """1080x1350. Each row says in words what is measured and who is ahead."""
+    c = TOKENS[theme]
+    w, h = 1080, 1350
+    inner = _lines(48, 190, title or f"{d.home} v {d.away}: how they compare", 64, 72, 28, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 330, "Bold numbers mark who is ahead on each measure", 26, 300, c["muted"])
+    inner += f'<circle cx="60" cy="388" r="12" fill="{d.home_colour}"/>' + _t(84, 397, d.home, 28, 700, c["ink"])
+    inner += f'<circle cx="{w-48-len(d.away)*17-30}" cy="388" r="12" fill="{d.away_colour}"/>' + _t(w - 48, 397, d.away, 28, 700, c["ink"], "end")
+    y0, step, bar_w = 480, 150, 360
+    for i, r in enumerate(d.stats):
+        y = y0 + i * step
+        inner += _t(w / 2, y, r.label, 28, 400, c["ink"], "middle")
+        top = max(r.home, r.away, 1e-9)
+        hb, ab = (r.home > r.away) == r.higher_is_better, (r.away > r.home) == r.higher_is_better
+        for side, v, col, lead in (("h", r.home, d.home_colour, hb), ("a", r.away, d.away_colour, ab)):
+            ln = max(10, bar_w * abs(v) / top)
+            x = w / 2 - 40 - ln if side == "h" else w / 2 + 40
+            op = 1 if lead else .5
+            inner += f'<rect x="{x}" y="{y+22}" width="{ln}" height="36" rx="4" fill="{col}" opacity="{op}"/>'
+            tx, an = (48, "start") if side == "h" else (w - 48, "end")
+            inner += _t(tx, y + 54, r.fmt.format(v), 40 if lead else 34, 900 if lead else 300, c["ink"] if lead else c["muted"], an, style="italic" if lead else "normal")
+    return _frame(w, h, c, inner, d.source)
