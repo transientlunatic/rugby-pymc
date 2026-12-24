@@ -51,6 +51,21 @@ class FormResult:
 
 
 @dataclass
+class Player:
+    number: int
+    position: str
+    name: str
+    impact: float  # model estimate: points per game added vs an average player in that position
+
+
+@dataclass
+class Standout:
+    name: str
+    team: str
+    text: str  # plain-words line, e.g. "2 tries and 14 carries"
+
+
+@dataclass
 class StrengthSeries:
     """A team's rating through time, in points better than an average team."""
     labels: list[str]  # x tick labels, e.g. months
@@ -77,6 +92,11 @@ class MatchCardData:
     away_form: list[FormResult] = field(default_factory=list)
     home_strength: StrengthSeries | None = None
     away_strength: StrengthSeries | None = None
+    home_lineup: list[Player] = field(default_factory=list)
+    away_lineup: list[Player] = field(default_factory=list)
+    result: tuple[int, int] | None = None  # actual (home, away) once played
+    season_record: tuple[int, int] | None = None  # (winners called, matches) so far
+    standouts: list[Standout] = field(default_factory=list)
     meetings: list[FormResult] = field(default_factory=list)  # home side's results v away side, oldest first
     source: str = "Source: rugby-pymc Bayesian rating model"
 
@@ -276,16 +296,9 @@ def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str
     return _frame(w, h, c, inner, d.source, f"Team comparison · {d.home} v {d.away}")
 
 
-def strength_card(d: MatchCardData, theme="light") -> str:
-    """1080x1350 slide 2: both teams' strength over time, 90% bands, direct end labels."""
-    c = TOKENS[theme]
-    w, h = 1080, 1350
+def _strength_plot(d: MatchCardData, c, x0, x1, y0, y1, fs=22) -> str:
+    inner = ""
     hs, as_ = d.home_strength, d.away_strength
-    gap = hs.mean[-1] - as_.mean[-1]
-    lead = d.home if gap >= 0 else d.away
-    inner = _lines(48, 190, f"{lead} are rated {abs(gap):.0f} points stronger", 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
-    inner += _t(48, 330, "Rating through the last 12 months", 26, 300, c["muted"])
-    x0, x1, y0, y1 = 120, 860, 440, 1080
     n = len(hs.mean)
     lo = min(min(m - 0.674 * s_ for m, s_ in zip(t.mean, t.sd)) for t in (hs, as_))
     hi = max(max(m + 0.674 * s_ for m, s_ in zip(t.mean, t.sd)) for t in (hs, as_))
@@ -296,13 +309,13 @@ def strength_card(d: MatchCardData, theme="light") -> str:
     v = lo
     while v <= hi:
         inner += f'<line x1="{x0}" x2="{x1}" y1="{sy(v)}" y2="{sy(v)}" stroke="{c["muted"]}" stroke-width="{2 if v == 0 else 1}" opacity="{.9 if v == 0 else .25}"/>'
-        inner += _t(x0 - 14, sy(v) + 8, (f"{v:+.0f}".replace("-", "−") if v else "0"), 22, 400, c["muted"], "end")
+        inner += _t(x0 - 14, sy(v) + 8, (f"{v:+.0f}".replace("-", "−") if v else "0"), fs, 400, c["muted"], "end")
         v += step
     for i, lab in enumerate(hs.labels):
         if i % 3 == 0 or i == n - 1:
             if i == n - 2 or (i % 3 == 0 and i == n - 2):
                 continue
-            inner += _t(sx(i), y1 + 40, lab, 22, 400, c["muted"], "middle")
+            inner += _t(sx(i), y1 + 40, lab, fs, 400, c["muted"], "middle")
     inner += _t(x0, y1 + 84, "Rating: points better than an average team (shaded: middle half of likely values)", 20, 300, c["muted"])
     for t, col, name in ((hs, d.home_colour, d.home), (as_, d.away_colour, d.away)):
         up = " ".join(f"{sx(i):.1f},{sy(m + 0.674 * s_):.1f}" for i, (m, s_) in enumerate(zip(t.mean, t.sd)))
@@ -316,4 +329,17 @@ def strength_card(d: MatchCardData, theme="light") -> str:
         ys[0] = (ys[0][0] - 30, *ys[0][1:]); ys[1] = (ys[1][0] + 30, *ys[1][1:])
     for yy, name, col, val in ys:
         inner += _t(x1 + 18, yy - 4, name, 26, 700, c["ink"]) + _t(x1 + 18, yy + 24, f"{val:+.1f}", 24, 400, c["muted"])
+    return inner
+
+
+def strength_card(d: MatchCardData, theme="light") -> str:
+    """1080x1350 slide 2: both teams' strength over time, 90% bands, direct end labels."""
+    c = TOKENS[theme]
+    w, h = 1080, 1350
+    hs, as_ = d.home_strength, d.away_strength
+    gap = hs.mean[-1] - as_.mean[-1]
+    lead = d.home if gap >= 0 else d.away
+    inner = _lines(48, 190, f"{lead} are rated {abs(gap):.0f} points stronger", 68, 76, 28, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 330, "Rating through the last 12 months", 26, 300, c["muted"])
+    inner += _strength_plot(d, c, 120, 860, 440, 1080)
     return _frame(w, h, c, inner, d.source, f"Team strength · {d.home} v {d.away}")
