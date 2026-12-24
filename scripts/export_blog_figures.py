@@ -28,6 +28,7 @@ import random
 from export_player_careers import (GROUPS, INTERNATIONAL, MIN_MINUTES, NOT_A_NATION, POINTS, blank,
                                    events_reconcile, load_matches, resolver, season, stints, unattributed_conversions)
 
+CALENDAR_YEAR = {"super-rugby"}  # played February to August, so not split at July
 TREND_COMPS = ["celtic", "premiership", "top14", "pro-d2", "super-rugby", "euro-champions", "international"]
 FIRST_TREND_SEASON = 1995
 MIN_CARD_LINEUPS = 10
@@ -53,7 +54,8 @@ def competition(comp: str) -> str:
 def build_trends(matches: list) -> list[dict]:
     cells = collections.defaultdict(lambda: collections.defaultdict(float))
     for comp, m in matches:
-        c, s = competition(comp), season(m["date"])
+        c = competition(comp)
+        s = int(m["date"][:4]) if c in CALENDAR_YEAR else season(m["date"])
         if c not in TREND_COMPS or s < FIRST_TREND_SEASON:
             continue
         t = cells[c, s]
