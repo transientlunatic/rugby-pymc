@@ -95,6 +95,22 @@ class _LoadedVIApprox:
         )
 
 
+def _concat_draws(traces):
+    """Concatenate batched posterior samples along ``draw`` (ArviZ 0.x and 1.x)."""
+    if hasattr(az, "concat"):
+        return az.concat(traces, dim="draw")
+    import xarray as xr
+
+    groups = {}
+    for name in traces[0].children:
+        parts = [t[name].to_dataset() for t in traces]
+        merged = xr.concat(parts, dim="draw") if "draw" in parts[0].dims else parts[0]
+        if "draw" in merged.dims:
+            merged = merged.assign_coords(draw=range(merged.sizes["draw"]))
+        groups[name] = merged
+    return xr.DataTree.from_dict({k: v for k, v in groups.items()})
+
+
 class ModelFitter:
     """
     Handles model fitting with support for incremental updates.
@@ -322,7 +338,7 @@ class ModelFitter:
                 # Concatenate all batches
                 if verbose:
                     print("  Concatenating batches...", flush=True)
-                trace = az.concat(traces, dim="draw")
+                trace = _concat_draws(traces)
             else:
                 # Sample all at once (original behavior)
                 trace = approx.sample(n_samples)

@@ -91,6 +91,19 @@ def main():
     )
     subparsers = parser.add_subparsers(dest="command", help="Available commands")
 
+    # Social cards (batch)
+    social_parser = subparsers.add_parser("social", help="Render social media cards for matches in the next N days")
+    social_parser.add_argument("kind", help="prediction, landscape, stats, strength, gameday, bluesky (four-image post), or evaluation (past results)")
+    social_parser.add_argument("--days", type=int, default=7, help="Window in days: next N for previews, last N for evaluation (default 7)")
+    social_parser.add_argument("--out", type=Path, default=Path("social-cards"), help="Output directory")
+    social_parser.add_argument("--theme", choices=["light", "dark", "both"], default="both")
+    social_parser.add_argument("--competition", default="celtic")
+    social_parser.add_argument("--season", default="2026-2027")
+    social_parser.add_argument("--data-dir", type=Path, default=None, help="Rugby-Data json/ directory")
+    social_parser.add_argument("--checkpoint", type=Path, default=None,
+                               help="Unpacked weekly model checkpoint (trace.nc, metadata.pkl) for player impact")
+    social_parser.add_argument("--today", default=None, help="Treat this date as today (YYYY-MM-DD), for testing")
+
     # Update command
     update_parser = subparsers.add_parser(
         "update",
@@ -543,6 +556,14 @@ def main():
 
     args = parser.parse_args()
 
+    if args.command == "social":
+        from rugby_ranking.social.batch import run as run_social
+        data_dir = _resolve_data_dir(args.data_dir)
+        if data_dir is None:
+            raise SystemExit("Pass --data-dir (the Rugby-Data json/ directory)")
+        themes = ("light", "dark") if args.theme == "both" else (args.theme,)
+        run_social(data_dir, args.kind, args.days, args.out, themes, args.competition, args.season, args.checkpoint, args.today)
+        return
     if args.command == "update":
         run_update(args)
     elif args.command == "rankings":
