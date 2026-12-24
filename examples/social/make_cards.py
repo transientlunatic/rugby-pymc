@@ -14,6 +14,8 @@ d = MatchCardData(
     margin_sd=13.6, home_colour="#1e5bd6", away_colour="#d8232a",
     home_form=[F("ULS", 31, 17), F("EDI", 24, 13), F("GLA", 19, 22, False), F("BEN", 38, 10), F("SAR", 27, 25, False)],
     away_form=[F("CAR", 22, 15), F("SCA", 12, 20, False), F("OSP", 30, 19), F("CON", 28, 28, False), F("ZEB", 17, 24)],
+    meetings=[F("MUN", 24, 17, label="Mar 24"), F("MUN", 19, 26, False, label="Oct 24"), F("MUN", 33, 6, label="Mar 25"),
+              F("MUN", 21, 21, False, label="Oct 25"), F("MUN", 28, 13, label="Apr 26")],
     stats=[
         StatRow("Points scored per game", 31.2, 24.5, "{:.1f}"),
         StatRow("Points conceded per game", 15.8, 19.3, "{:.1f}", higher_is_better=False),

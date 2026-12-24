@@ -43,6 +43,7 @@ class FormResult:
     scored: int
     conceded: int
     home: bool = True
+    label: str = ""  # optional caption override, e.g. "Mar 25"
 
     @property
     def result(self) -> str:
@@ -66,6 +67,7 @@ class MatchCardData:
     stats: list[StatRow] = field(default_factory=list)
     home_form: list[FormResult] = field(default_factory=list)  # oldest first
     away_form: list[FormResult] = field(default_factory=list)
+    meetings: list[FormResult] = field(default_factory=list)  # home side's results v away side, oldest first
     source: str = "Source: rugby-pymc Bayesian rating model"
 
     @property
@@ -180,20 +182,30 @@ FORM_TEXT = {"light": {"W": "#ffffff", "L": "#2c1e10", "D": "#ffffff"},
              "dark": {"W": "#ffffff", "L": "#0e1521", "D": "#ffffff"}}
 
 
+def _tiles(x, yy, form, theme, gap=8, tw=150, th=60):
+    out = ""
+    for i, m in enumerate(form[-5:]):
+        tx = x + i * (tw + gap)
+        res, tc = m.result, FORM_TEXT[theme][m.result]
+        out += f'<rect x="{tx}" y="{yy}" width="{tw}" height="{th}" rx="4" fill="{FORM_FILL[theme][res]}"/>'
+        out += _t(tx + tw / 2, yy + 28, f"{res} {m.scored}–{m.conceded}", 27, 900, tc, "middle")
+        out += _t(tx + tw / 2, yy + 50, m.label or f"{'v' if m.home else '@'} {m.opponent}", 19, 400, tc, "middle")
+    return out
+
+
 def _form_rows(x, y, d: MatchCardData, c, theme, w=984) -> str:
-    """Last results for each side, oldest to newest. Letter + score so colour isn't the only cue."""
+    """Recent results for each side, then their meetings. Letter + score so colour isn't the only cue."""
     out = _t(x, y, "Recent form", 24, 300, c["muted"]) + _t(x + w, y, "oldest → latest", 20, 300, c["muted"], "end")
-    gap, tw, th, lab = 8, 150, 68, 200
-    for r, (name, form) in enumerate(((d.home, d.home_form), (d.away, d.away_form))):
-        yy = y + 24 + r * (th + 14)
-        out += _t(x, yy + 42, name, 28, 700, c["ink"])
-        for i, m in enumerate(form[-5:]):
-            tx = x + lab + i * (tw + gap) - (0 if len(form) >= 5 else 0)
-            res = m.result
-            out += f'<rect x="{tx}" y="{yy}" width="{tw}" height="{th}" rx="4" fill="{FORM_FILL[theme][res]}"/>'
-            tc = FORM_TEXT[theme][res]
-            out += _t(tx + tw / 2, yy + 32, f"{res} {m.scored}–{m.conceded}", 28, 900, tc, "middle")
-            out += _t(tx + tw / 2, yy + 56, f"{'v' if m.home else '@'} {m.opponent}", 20, 400, tc, "middle")
+    rows = [(d.home, "", d.home_form), (d.away, "", d.away_form)]
+    if d.meetings:
+        rows.append(("Head to head", f"{d.home}'s results", d.meetings))
+    pitch, lab = 68, 200
+    for r, (name, sub, form) in enumerate(rows):
+        yy = y + 20 + r * pitch
+        out += _t(x, yy + (30 if sub else 38), name, 26, 700, c["ink"])
+        if sub:
+            out += _t(x, yy + 54, sub, 18, 300, c["muted"])
+        out += _tiles(x + lab, yy, form, theme)
     return out
 
 
@@ -212,8 +224,8 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     inner += _t(48, 760, f"{fav} by {abs(d.margin):.0f} points", 52, 900, c["ink"], style="italic")
     inner += _range(48 + 40, 860, 984 - 80, d, c)
     inner += _t(48, 990, _range_text(d), 26, 400, c["ink"])
-    if d.home_form or d.away_form:
-        inner += _form_rows(48, 1060, d, c, theme)
+    if d.home_form or d.away_form or d.meetings:
+        inner += _form_rows(48, 1030, d, c, theme)
     return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
 
 
