@@ -102,7 +102,8 @@ def _lines(x, y, text, size, lh, width_chars, **kw):
     return "".join(_t(x, y + i * lh, ln, size, **kw) for i, ln in enumerate(textwrap.wrap(text, width_chars)))
 
 
-def _frame(w, h, c, inner, source) -> str:
+def _frame(w, h, c, inner, source, title="") -> str:
+    inner = (_t(48, 84, title, 30, 700, c["primary"], family=SANS, extra='letter-spacing="1"') if title else "") + inner
     grid = (f'<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse" x="12" y="12">'
             f'<path d="M24 0H0V24" fill="none" stroke="{c["grid"]}" stroke-width="1"/></pattern>')
     tab = (f'<svg x="48" y="-12" width="72" height="96" viewBox="0 0 56 56"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="56" height="56">'
@@ -111,7 +112,7 @@ def _frame(w, h, c, inner, source) -> str:
            + f'</mask></defs><rect width="56" height="56" rx="8" fill="{c["primary"]}" mask="url(#tm)"/></svg>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
             f'<defs>{grid}</defs><rect width="{w}" height="{h}" fill="{c["surface"]}"/>'
-            f'<rect width="{w}" height="{h}" fill="url(#g)" opacity=".6"/>{tab}{inner}'
+            f'<rect width="{w}" height="{h}" fill="url(#g)" opacity=".25"/>{inner}'
             + _t(48, h - 28, source, 18, 400, c["muted"], family=MONO)
             + _t(w - 48, h - 28, URL, 18, 400, c["ink"], "end", family=MONO) + "</svg>")
 
@@ -143,8 +144,12 @@ def _range(x, y, w, d: MatchCardData, c, size=24) -> str:
     out += f'<rect x="{sx(clamp(mu-.674*sd)):.1f}" y="{y-14}" width="{sx(clamp(mu+.674*sd))-sx(clamp(mu-.674*sd)):.1f}" height="28" rx="4" fill="{c["primary"]}" opacity=".7"/>'
     out += f'<circle cx="{sx(clamp(mu)):.1f}" cy="{y}" r="11" fill="{c["ink"]}"/>'
     out += f'<line x1="{sx(0)}" x2="{sx(0)}" y1="{y-26}" y2="{y+26}" stroke="{c["ink"]}" stroke-width="2"/>'
-    out += _t(x, y + 62, f"{d.away} ahead", size, 400, c["muted"]) + _t(x + w, y + 62, f"{d.home} ahead", size, 400, c["muted"], "end")
-    out += _t(sx(0), y + 62, "level", size, 400, c["muted"], "middle")
+    for m in range(-40, 41, 10):
+        out += f'<line x1="{sx(m)}" x2="{sx(m)}" y1="{y+20}" y2="{y+30}" stroke="{c["muted"]}" stroke-width="2"/>'
+        out += _t(sx(m), y + 54, abs(m) if m else 0, size - 2, 400, c["muted"], "middle")
+    out += f'<line x1="{x}" x2="{x+w}" y1="{y+20}" y2="{y+20}" stroke="{c["muted"]}" stroke-width="1"/>'
+    out += _t(x + w / 2, y + 90 + (size - 24), "Winning margin (points)", size - 2, 300, c["muted"], "middle")
+    out += _t(x, y + 90 + (size - 24), f"← {d.away} ahead", size - 2, 400, c["muted"]) + _t(x + w, y + 90 + (size - 24), f"{d.home} ahead →", size - 2, 400, c["muted"], "end")
     return out
 
 
@@ -175,20 +180,20 @@ def prediction_card(d: MatchCardData, theme="light") -> str:
     inner += _t(1032, 1160, "How to read this", 22, 300, c["muted"], "end")
     inner += _lines(1032, 1196, "Odds of 3 to 1 mean the favourites win about three times for each one they lose.",
                     22, 28, 34, fill=c["ink"], anchor="end", weight=300)
-    return _frame(w, h, c, inner, d.source)
+    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
 
 
 def prediction_card_landscape(d: MatchCardData, theme="light") -> str:
     """1200x675 (links, timelines, Bluesky)."""
     c = TOKENS[theme]
     w, h = 1200, 675
-    inner = _lines(48, 150, headline(d), 56, 62, 30, fill=c["ink"], family=SERIF, style="italic")
-    inner += _t(48, 296, f"{d.competition} · {d.kickoff}", 24, 300, c["muted"])
-    inner += _t(48, 332, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
-    inner += _winbar(48, 410, 1104, 40, d, c, 32)
-    inner += _range(48 + 40, 534, 1104 - 80, d, c, 20)
-    inner += _t(48, 494, _range_text(d), 22, 400, c["ink"])
-    return _frame(w, h, c, inner, d.source)
+    inner = _lines(48, 160, headline(d), 56, 62, 30, fill=c["ink"], family=SERIF, style="italic")
+    inner += _t(48, 270, f"{d.competition} · {d.kickoff}", 24, 300, c["muted"])
+    inner += _t(48, 308, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 26, 700, c["ink"])
+    inner += _winbar(48, 372, 1104, 40, d, c, 32)
+    inner += _range(48 + 40, 500, 1104 - 80, d, c, 20)
+    inner += _t(48, 458, _range_text(d), 22, 400, c["ink"])
+    return _frame(w, h, c, inner, d.source, f"Match prediction · {d.home} v {d.away}")
 
 
 def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str:
@@ -212,4 +217,4 @@ def stats_card(d: MatchCardData, theme="light", title: str | None = None) -> str
             inner += f'<rect x="{x}" y="{y+22}" width="{ln}" height="36" rx="4" fill="{col}" opacity="{op}"/>'
             tx, an = (48, "start") if side == "h" else (w - 48, "end")
             inner += _t(tx, y + 54, r.fmt.format(v), 40 if lead else 34, 900 if lead else 300, c["ink"] if lead else c["muted"], an, style="italic" if lead else "normal")
-    return _frame(w, h, c, inner, d.source)
+    return _frame(w, h, c, inner, d.source, f"Team comparison · {d.home} v {d.away}")
