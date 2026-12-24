@@ -166,13 +166,20 @@ class SocialData:
             for e in scores:
                 if e.get("player"):
                     pts[e["player"]] = pts.get(e["player"], 0) + int(e.get("value", 0))
+        kick_pts = {}
+        for m in past[-5:]:
+            for e in (m.home_scores if m.home_team == team else m.away_scores):
+                if e.get("player") and e.get("type") in ("Conversion", "Penalty", "Drop goal", "Drop Goal"):
+                    kick_pts[e["player"]] = kick_pts.get(e["player"], 0) + int(e.get("value", 0))
+        starters = {pl["name"] for pl in (lu or {}).values() if str(pl.get("name"))}
+        kicker = max((n for n in kick_pts if n in starters), key=kick_pts.get, default=None)
         players = []
         for num in range(1, 16):
             pl = lu.get(str(num)) if lu else None
             if pl:
                 imp = None
                 players.append(Player(num, POSITIONS[num - 1], pl["name"], apps=apps.get(pl["name"], 0), points=pts.get(pl["name"], 0),
-                                      impact=None))
+                                      kicker=pl["name"] == kicker, impact=None))
         if self.player_impact:
             imps = self.player_impact.impacts([(p.name, p.number) for p in players])
             for p in players:

@@ -55,6 +55,7 @@ class Player:
     number: int
     position: str
     name: str
+    kicker: bool = False  # took most of the team's kicks in recent matches
     impact: float | None = None  # optional model estimate: points per game added vs an average player
     apps: int | None = None  # appearances this season
     points: int | None = None  # points scored this season

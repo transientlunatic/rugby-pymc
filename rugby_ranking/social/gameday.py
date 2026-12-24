@@ -36,6 +36,8 @@ def _lineups(y, d: MatchCardData, c, w=1080) -> str:
             yy = y + 104 + i * 46
             out += _t(x, yy, p.number, 20, 700, c["muted"])
             out += _t(x + 34, yy, p.name, 24, 400, c["ink"])
+            if p.kicker:
+                out += _t(x + 34 + 13 * len(p.name) + 14, yy, "kicker", 18, 300, c["muted"], style="italic")
             out += _t(x + colw - 80 - r, yy, "–" if p.apps is None else p.apps, 22, 400, c["muted"], "end")
             out += _t(x + colw - r, yy, "–" if p.points is None else p.points, 22, 700 if p.points else 400,
                       c["ink"] if p.points else c["muted"], "end")
@@ -47,7 +49,8 @@ def _lineups(y, d: MatchCardData, c, w=1080) -> str:
     fy = y + 104 + 15 * 46 + 10
     out += _t(48, fy, "Apps and points are this season, in this competition. Bench not shown.", 20, 300, c["muted"])
     if any(p.impact is not None for p in d.home_lineup + d.away_lineup):
-        out += _t(48, fy + 28, "Impact: points a game the model expects them to add over an average player in that shirt.", 20, 300, c["muted"])
+        out += _t(48, fy + 26, "Impact: try points a game the model expects them to add over an average player in that shirt.", 20, 300, c["muted"])
+        out += _t(48, fy + 50, "Kicker: took the most kicks in the team's last five matches.", 20, 300, c["muted"])
     return out
 
 

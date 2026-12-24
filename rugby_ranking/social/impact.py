@@ -13,6 +13,11 @@ worn that shirt (kicking effects sit far from zero for goal-kickers, and an arit
 mean over a heavy right tail would put every normal kicker below average).
 The mean and a 90% credible interval are taken over posterior draws.
 
+Only the try-scoring effect is used. The kicking effect follows a player to every shirt and
+the model treats players as kicking independently, so it cannot tell that a team has one
+goal-kicker at a time (a former fly-half now at full-back keeps a huge kicking effect). The
+goal-kicker is instead named from who took the kicks in the team's recent matches.
+
 The checkpoint is the one the weekly training workflow in Rugby-Data uploads as the
 ``model-checkpoint-weekly`` Actions artifact (``trace.nc`` + ``metadata.pkl``).
 """
@@ -86,7 +91,7 @@ class PlayerImpact:
     def impacts(self, xv):
         """Impact for a starting XV, ``[(name, shirt), ...]`` -> ``{shirt: Impact}``.
 
-        Per posterior draw, each kind of points (try, kick) a typical XV scores is shared out
+        Per posterior draw, the try points a typical XV scores is shared out
         in proportion to ``base_n * exp(beta - reference_n)``; a player's impact is their share
         minus the base for their shirt. Sharing out a fixed total keeps one player's
         poorly-identified effect from claiming more than the whole team scores.
@@ -97,7 +102,7 @@ class PlayerImpact:
         if not known:
             return out
         draws = {n: np.zeros(self._try.shape[0]) for n, _ in known}
-        for k, beta in enumerate((self._try, self._kick)):
+        for k, beta in enumerate((self._try,)):  # try-scoring only: see module note
             base = {n: self.base[n][k] for n, _ in rows}
             total = sum(base.values())
             w = {n: base[n] * np.exp(beta[:, i] - np.log(self._ref_draws[n][k])) for n, i in known}
