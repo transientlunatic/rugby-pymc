@@ -93,7 +93,7 @@ def main():
 
     # Social cards (batch)
     social_parser = subparsers.add_parser("social", help="Render social media cards for matches in the next N days")
-    social_parser.add_argument("kind", help="prediction, landscape, stats, strength, gameday, bluesky (four-image post), or evaluation (past results)")
+    social_parser.add_argument("kind", help="prediction, landscape, stats, strength, gameday, bluesky (four-image post), evaluation (past results), or round (review + table for the latest round, preview for the next)")
     social_parser.add_argument("--days", type=int, default=7, help="Window in days: next N for previews, last N for evaluation (default 7)")
     social_parser.add_argument("--out", type=Path, default=Path("social-cards"), help="Output directory")
     social_parser.add_argument("--theme", choices=["light", "dark", "both"], default="both")
@@ -102,6 +102,7 @@ def main():
     social_parser.add_argument("--data-dir", type=Path, default=None, help="Rugby-Data json/ directory")
     social_parser.add_argument("--checkpoint", type=Path, default=None,
                                help="Unpacked weekly model checkpoint (trace.nc, metadata.pkl) for player impact")
+    social_parser.add_argument("--round", type=int, default=None, dest="round_no", help="For 'round': the round to review (default: latest played)")
     social_parser.add_argument("--today", default=None, help="Treat this date as today (YYYY-MM-DD), for testing")
 
     # Update command
@@ -562,7 +563,8 @@ def main():
         if data_dir is None:
             raise SystemExit("Pass --data-dir (the Rugby-Data json/ directory)")
         themes = ("light", "dark") if args.theme == "both" else (args.theme,)
-        run_social(data_dir, args.kind, args.days, args.out, themes, args.competition, args.season, args.checkpoint, args.today)
+        run_social(data_dir, args.kind, args.days, args.out, themes, args.competition, args.season, args.checkpoint, args.today,
+                   round_no=args.round_no)
         return
     if args.command == "update":
         run_update(args)

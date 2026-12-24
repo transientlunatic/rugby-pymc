@@ -3,6 +3,10 @@
     rugby-ranking social gameday --days 7 --out cards/
     rugby-ranking social bluesky --days 3 --theme light --competition celtic --season 2026-2027
     rugby-ranking social evaluation --days 2          # the last two days' results
+    rugby-ranking social round                        # review + table for the latest round, preview for the next
+
+``round`` is per round, not per match, so ``--days`` doesn't apply: it renders the review and the
+league table after the latest played round (or ``--round N``) and the preview of the round after.
 
 Upcoming kinds look forward ``--days`` from today, ``evaluation`` looks back. Each match gets
 files named ``<date>_<home>-v-<away>_<kind>[...]-<theme>.png``.
@@ -42,16 +46,42 @@ def window(sd, days: int, today=None, played: bool = False) -> pd.DataFrame:
     return sel.sort_values("date")
 
 
+def run_round(sd, out, themes, rnd=None, quiet=False) -> list[Path]:
+    from rugby_ranking.social import round_preview_card, round_review_card, svg_to_png, table_card
+
+    comp = "URC" if sd.competition == "celtic" else sd.competition.upper()
+    last = rnd if rnd is not None else sd.latest_round()
+    rows_last, rows_next = sd.round_rows(last), sd.round_rows(last + 1)
+    table = sd.table(last)
+    note = f" Try bonus inferred for {len(sd.estimated_bonus)} matches with no scoring data." if sd.estimated_bonus else ""
+    written = []
+    for theme in themes:
+        for name, svg in (("review", round_review_card(rows_last, f"Round {last}", comp, theme)),
+                          ("table", table_card(table, f"Round {last}", comp, theme, note)),
+                          ("preview", round_preview_card(rows_next, f"Round {last + 1}", comp, theme)) if rows_next else (None, None)):
+            if name:
+                rr = last + 1 if name == "preview" else last
+                written.append(svg_to_png(svg, out / f"{sd.competition}-{sd.season}_round-{rr:02d}_{name}-{theme}.png", 1080, 1350))
+                if not quiet:
+                    print(f"round {rr}: {name} ({theme})")
+    return written
+
+
 def run(data_dir, kind: str, days: int = 7, out="social-cards", themes=("light", "dark"), competition="celtic",
-        season="2026-2027", checkpoint=None, today=None, quiet=False) -> list[Path]:
+        season="2026-2027", checkpoint=None, today=None, quiet=False, round_no=None) -> list[Path]:
     from rugby_ranking.social import (
         evaluation_card, gameday_card, gameday_set, prediction_card, prediction_card_landscape, stats_card,
         strength_card, svg_to_png,
     )
     from rugby_ranking.social.data import SocialData, display_name
 
-    if kind not in KINDS:
-        raise SystemExit(f"unknown kind {kind!r}; choose from {', '.join(KINDS)}")
+    if kind not in KINDS and kind != "round":
+        raise SystemExit(f"unknown kind {kind!r}; choose from {', '.join([*KINDS, 'round'])}")
+    if kind == "round":
+        sd = SocialData(data_dir, competition=competition, season=season, checkpoint_dir=checkpoint)
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=True)
+        return run_round(sd, out, themes, round_no, quiet)
     (w, h), played = KINDS[kind]
     cards = {"prediction": prediction_card, "landscape": prediction_card_landscape, "stats": stats_card,
              "strength": strength_card, "gameday": gameday_card, "evaluation": evaluation_card}
