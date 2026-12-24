@@ -5,7 +5,7 @@
 import sys
 from pathlib import Path
 
-from rugby_ranking.social import evaluation_card, gameday_card, svg_to_png
+from rugby_ranking.social import evaluation_card, gameday_card, gameday_set, svg_to_png
 from rugby_ranking.social.data import SocialData
 
 data_dir, out = sys.argv[1], Path(sys.argv[2])
@@ -21,6 +21,9 @@ for mid in ids:
     for theme in ("light", "dark"):
         h = 1350 if d.result else 2760
         print(svg_to_png(fn(d, theme), out / f"{name}-{mid}-{theme}.png", 1080, h))
+        if not d.result:  # Bluesky: one post, four square images
+            for part, svg in gameday_set(d, theme):
+                print(svg_to_png(svg, out / f"bluesky-{mid}-{part}-{theme}.png", 1080, 1080))
 
 # League-wide weekly set: review + table for the latest round, preview for the next
 from rugby_ranking.social import round_preview_card, round_review_card, table_card

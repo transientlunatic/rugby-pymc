@@ -81,6 +81,62 @@ def gameday_card(d: MatchCardData, theme="light") -> str:
     return _frame(w, h, c, "".join(parts), d.source, f"Game day · {d.home} v {d.away}")
 
 
+def _xv_square(y, team, pl, title, c, colour, w=1080) -> str:
+    """One team's XV, a single wide column (for the square split images)."""
+    out = _section_title(y, title, c)
+    out += f'<rect x="48" y="{y+44}" width="14" height="40" fill="{colour}"/>' + _t(76, y + 80, team, 40, 900, c["ink"], style="italic")
+    has_imp = any(p.impact is not None for p in pl)
+    cols = {"apps": 650, "points": 790, "impact": 984}
+    hy = y + 124
+    out += _t(48 + cols["apps"], hy, "Apps", 20, 300, c["muted"], "end") + _t(48 + cols["points"], hy, "Points", 20, 300, c["muted"], "end")
+    if has_imp:
+        out += _t(48 + cols["impact"], hy, "Impact", 20, 300, c["muted"], "end")
+    for i, p in enumerate(pl[:15]):
+        yy = hy + 44 + i * 44
+        out += _t(48, yy, p.number, 22, 700, c["muted"]) + _t(92, yy, p.name, 28, 400, c["ink"])
+        if p.kicker:
+            out += _t(92 + 15 * len(p.name) + 14, yy, "kicker", 20, 300, c["muted"], style="italic")
+        out += _t(48 + cols["apps"], yy, "–" if p.apps is None else p.apps, 26, 400, c["muted"], "end")
+        out += _t(48 + cols["points"], yy, "–" if p.points is None else p.points, 26, 700 if p.points else 400,
+                  c["ink"] if p.points else c["muted"], "end")
+        if has_imp:
+            if p.impact is None:
+                out += _t(48 + cols["impact"], yy, "–", 26, 400, c["muted"], "end")
+            else:
+                out += _t(48 + cols["impact"], yy, f"{p.impact:+.1f}", 26, 700, c["primary"] if p.impact > 0.05 else c["muted"], "end")
+    return out
+
+
+def gameday_set(d: MatchCardData, theme="light") -> list[tuple[str, str]]:
+    """The game-day card as four 1080x1080 images for a Bluesky post (it shows up to four).
+
+    Each stands alone, and the first carries the whole story: headline, odds and likely margin.
+    Returns ``[(name, svg)]``: prediction, context (form, head-to-head, strength), home XV, away XV.
+    """
+    c = TOKENS[theme]
+    w = h = 1080
+    title = f"Game day · {d.home} v {d.away}"
+    pred = [_lines(48, 190, headline(d), 68, 76, 28, fill=c["ink"], family=SERIF_, style="italic"),
+            _t(48, 350, f"{d.competition} · {d.kickoff}" + (f" · {d.venue}" if d.venue else ""), 26, 300, c["muted"]),
+            _t(48, 400, f"Most likely score: {d.home} {d.home_mean:.0f} – {d.away_mean:.0f} {d.away}", 30, 700, c["ink"]),
+            _section_title(490, "Chance of winning", c), _winbar(48, 580, 984, 56, d, c, 40)]
+    fav = d.home if d.margin >= 0 else d.away
+    pred += [_section_title(720, "Likely margin", c), _t(48, 790, f"{fav} by {abs(d.margin):.0f} points", 48, 900, c["ink"], style="italic"),
+             _range(48 + 40, 860, 984 - 80, d, c), _t(48, 985, _range_text(d), 26, 400, c["ink"])]
+    ctx = [_compact_form(140, d, c, theme), _section_title(470, "Team strength over the last 12 months", c),
+           _strength_plot(d, c, 120, 840, 540, 900, 20)]
+    xv = [_xv_square(140, d.home, d.home_lineup, d.lineup_title, c, d.home_colour),
+          _xv_square(140, d.away, d.away_lineup, d.lineup_title, c, d.away_colour)]
+    out = [("1-prediction", _frame(w, h, c, "".join(pred), d.source, title)),
+           ("2-context", _frame(w, h, c, "".join(ctx), d.source, title))]
+    for k, nm in enumerate(("3-home-xv", "4-away-xv")):
+        extra = _t(48, 1000, "Apps and points: this season, this competition.", 20, 300, c["muted"])
+        if any(p.impact is not None for p in d.home_lineup + d.away_lineup):
+            extra += _t(48, 1024, "Impact: try points a game vs an average player in that shirt. Kicker: most recent kicks.", 20, 300, c["muted"])
+        out.append((nm, _frame(w, h, c, xv[k] + extra, d.source, title)))
+    return out
+
+
 from rugby_ranking.social.cards import SERIF as SERIF_  # noqa: E402
 
 
