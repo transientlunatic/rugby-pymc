@@ -26,11 +26,13 @@ POSITIONS = ["Loosehead prop", "Hooker", "Tighthead prop", "Lock", "Lock", "Blin
 
 # (primary, alternative) rugby colours, chosen to read on the Kentigern light and dark grounds
 COLOURS = {
-    "Leinster Rugby": ("#1e5bd6", "#5aa0ff"), "Munster Rugby": ("#c8202a", "#e8a100"), "Ulster Rugby": ("#d4412a", "#e8a100"),
-    "Connacht Rugby": ("#1f8a4c", "#1f8a4c"), "Edinburgh Rugby": ("#2b3f8f", "#e5732b"), "Glasgow Warriors": ("#1b2a6b", "#3f8fd2"),
-    "Cardiff Rugby": ("#1e5bd6", "#6fb6ff"), "Ospreys": ("#6b6b6b", "#898781"), "Scarlets": ("#c8202a", "#e8a100"),
-    "Dragons RFC": ("#d4a000", "#d4a000"), "Benetton Rugby": ("#1f8a4c", "#1f8a4c"), "Zebre Parma": ("#2b3f8f", "#2b3f8f"),
-    "Bulls": ("#1e5bd6", "#5aa0ff"), "Stormers": ("#2b3f8f", "#5aa0ff"), "Sharks": ("#5a5a5a", "#898781"), "Lions": ("#c8202a", "#e8a100"),
+    # Each club's recognisable kit colour. Ulster is red (never orange, which is politically loaded there);
+    # Edinburgh is orange. The second colour is used when the two sides would otherwise look alike.
+    "Leinster Rugby": ("#1f4fb8", "#5aa0ff"), "Munster Rugby": ("#c8202a", "#e8a100"), "Ulster Rugby": ("#d12a35", "#8f1d2c"),
+    "Connacht Rugby": ("#1f8a4c", "#5ccf85"), "Edinburgh Rugby": ("#e5732b", "#f2a05a"), "Glasgow Warriors": ("#1b2a6b", "#3f8fd2"),
+    "Cardiff Rugby": ("#2a8fd6", "#6fb6ff"), "Ospreys": ("#6b6b6b", "#a1a69c"), "Scarlets": ("#d11f3a", "#e8a100"),
+    "Dragons RFC": ("#d4a000", "#1f8a4c"), "Benetton Rugby": ("#2f9e44", "#8fd14f"), "Zebre Parma": ("#2a2a2a", "#a1a69c"),
+    "Bulls": ("#1e5bd6", "#5aa0ff"), "Stormers": ("#2b3f8f", "#5aa0ff"), "Sharks": ("#5a5a5a", "#a1a69c"), "Lions": ("#c8202a", "#e8a100"),
 }
 DEFAULT_COLOURS = ("#2d6a7f", "#c59565")
 
@@ -48,11 +50,16 @@ def _rgb(h):
 
 
 def team_colours(home: str, away: str) -> tuple[str, str]:
-    h = COLOURS.get(home, DEFAULT_COLOURS)[0]
-    a = COLOURS.get(away, DEFAULT_COLOURS)[0]
-    if sqrt(sum((x - y) ** 2 for x, y in zip(_rgb(h), _rgb(a)))) < 120:
-        a = COLOURS.get(away, DEFAULT_COLOURS)[1]
-    return h, a
+    """Kit colours for the two sides; if they look alike, take the most distinct pairing of primaries and alternatives."""
+    hp, ha = COLOURS.get(home, DEFAULT_COLOURS)
+    ap, aa = COLOURS.get(away, DEFAULT_COLOURS)
+
+    def dist(x, y):
+        return sqrt(sum((p - q) ** 2 for p, q in zip(_rgb(x), _rgb(y))))
+
+    if dist(hp, ap) >= 120:
+        return hp, ap
+    return max(((h, a) for h in (hp, ha) for a in (ap, aa)), key=lambda pair: dist(*pair) - (0 if pair[0] == hp else 25))
 
 
 class SocialData:
