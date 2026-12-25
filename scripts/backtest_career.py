@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from rugby_ranking.model.career import MAX_STAGE, CareerModel, career_table  # noqa: E402
 from rugby_ranking.model.data import MatchDataset  # noqa: E402
-from rugby_ranking.model.exact import POINTS, build_event_data  # noqa: E402
+from rugby_ranking.model.exact import POINTS, EventData, build_event_data  # noqa: E402
 
 CUTS = ["2022-02-01", "2023-02-01", "2024-02-01", "2025-02-01", "2026-02-01"]
 VARIANTS = {
@@ -84,8 +84,9 @@ def predict(model: CareerModel, test: np.ndarray):
     return lam[:, test] * np.exp(typical[test]), lam[:, test] * np.exp(offset[test]), new[test]
 
 
-def run_cut(model: CareerModel, cut: pd.Timestamp, test: np.ndarray):
-    rows, data = model.data.rows.iloc[np.flatnonzero(test)], model.data
+def run_cut(model: CareerModel, data: EventData, cut: pd.Timestamp, test: np.ndarray):
+    """``data`` is the full data: the model's own copy has the held-out scores blanked."""
+    rows = data.rows.iloc[np.flatnonzero(test)]
     typical, actual, new = predict(model, test)
     index = np.full(model.n, -1)
     index[test] = np.arange(test.sum())
@@ -137,7 +138,7 @@ def backtest(args) -> None:
             model.fit(start, max_sweeps=args.max_sweeps, verbose=True)
             hyper_file.write_text(json.dumps(model.hyper, indent=1))
         log(f"{args.variant} {cut.date()}: fitted in {time.time() - t:.0f}s, evidence {model.mode.evidence:.1f}")
-        a, b = run_cut(model, cut, test)
+        a, b = run_cut(model, data, cut, test)
         teams.append(a)
         players.append(b)
         if model.curve:

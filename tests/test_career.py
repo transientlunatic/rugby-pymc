@@ -101,3 +101,22 @@ def test_player_block_inverse_matches_a_dense_inverse():
     assert np.allclose(inverse.toarray(), np.linalg.inv(dense))
     assert logdet == pytest.approx(np.linalg.slogdet(dense)[1])
     assert np.allclose((root @ root.T).toarray(), np.linalg.inv(dense))
+
+
+def test_backtest_scores_against_the_held_out_events_not_the_blanked_ones():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "backtest_career", Path(__file__).resolve().parent.parent / "scripts" / "backtest_career.py")
+    backtest = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(backtest)
+
+    data, careers = simulate(np.zeros(4), n_players=60)
+    data.rows["team_score"] = 20
+    test = (data.rows["date"] >= "2017-01-01").to_numpy()
+    model = career.CareerModel(data, careers, train=~test, drift=False)
+    model.mode = model.find_mode()
+    teams, players = backtest.run_cut(model, data, pd.Timestamp("2017-01-01"), test)
+    assert teams["y0"].sum() == data.counts[0, test].sum() > 0
+    assert players["tries"].sum() > 0
