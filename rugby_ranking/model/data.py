@@ -95,10 +95,24 @@ def attribute_scores(lineup_names: list[str], scores: list[dict]) -> list[dict[s
     Returns one ``{"tries": n, "conversions": n, "penalties": n, "drop_goals": n}`` per lineup name.
     """
     counts = [{"tries": 0, "conversions": 0, "penalties": 0, "drop_goals": 0} for _ in lineup_names]
+    for score in scores:
+        kind = _SCORE_TYPES.get(str(score.get("type", "")).lower())
+        if not kind or not str(score.get("player", "") or "").strip():
+            continue
+        hits = scorer_candidates(lineup_names, score["player"])
+        if len(hits) == 1:
+            counts[hits[0]][kind] += 1
+    return counts
+
+
+def scorer_candidates(lineup_names: list[str], scorer: str) -> list[int]:
+    """Indices of the lineup players a scorer's name could refer to, at the most specific level
+    that matches anyone (see :func:`attribute_scores`). Empty if it matches nobody."""
     keys = [_name_key(n) for n in lineup_names]
     parts = [k.split() for k in keys]
+    scorer = _name_key(str(scorer))
 
-    def matches(i: int, scorer: str) -> int:
+    def matches(i: int) -> int:
         """How well lineup player i matches the scorer: 3 full name, 2 initial+surname, 1 surname, 0 no."""
         if scorer == keys[i]:
             return 3
@@ -112,19 +126,12 @@ def attribute_scores(lineup_names: list[str], scores: list[dict]) -> list[dict[s
                 return 2
         return 0
 
-    for score in scores:
-        kind = _SCORE_TYPES.get(str(score.get("type", "")).lower())
-        scorer = _name_key(str(score.get("player", "") or ""))
-        if not kind or not scorer:
-            continue
-        for level in (3, 2, 1):
-            hits = [i for i in range(len(keys)) if matches(i, scorer) == level]
-            if len(hits) == 1:
-                counts[hits[0]][kind] += 1
-                break
-            if len(hits) > 1:
-                break                         # ambiguous at this level: leave unattributed
-    return counts
+    levels = [matches(i) if keys[i] else 0 for i in range(len(keys))]
+    for level in (3, 2, 1):
+        hits = [i for i, x in enumerate(levels) if x == level]
+        if hits:
+            return hits
+    return []
 
 
 def normalize_team_name(name: str) -> str:
