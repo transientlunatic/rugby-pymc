@@ -26,12 +26,15 @@ import os
 import random
 
 from export_player_careers import (GROUPS, INTERNATIONAL, MIN_MINUTES, NOT_A_NATION, POINTS, blank,
-                                   events_reconcile, load_matches, resolver, season, stints, unattributed_conversions)
+                                   events_reconcile, load_matches, resolver, season, stints, subs_known,
+                                   unattributed_conversions)
 
 CALENDAR_YEAR = {"super-rugby"}  # played February to August, so not split at July
 TREND_COMPS = ["celtic", "premiership", "top14", "pro-d2", "super-rugby", "euro-champions", "international"]
 FIRST_TREND_SEASON = 1995
 MIN_CARD_LINEUPS = 10
+# Many sources leave cards out, so only use a competition-season where this share of lineups records one.
+MIN_CARDED_SHARE = 0.6
 # A competition-season "logs misses" if at least this share of its recorded goal kicks are misses.
 MIN_MISS_SHARE = 0.05
 # Gamma prior on each on-pitch ratio, worth this many points, and the clumping of points into scores.
@@ -77,14 +80,15 @@ def build_trends(matches: list) -> list[dict]:
                         t[key] += 1
         if m["home"].get("lineup") and m["away"].get("lineup"):
             t["nl"] += 1
+            t["carded"] += any(p.get("yellows") or p.get("reds")
+                               for side in ("home", "away") for p in m[side]["lineup"].values())
             for side in ("home", "away"):
                 for p in m[side]["lineup"].values():
                     t["yel"] += len(p.get("yellows") or [])
                     t["red"] += len(p.get("reds") or [])
     out = []
     for (c, s), t in sorted(cells.items()):
-        # A season with lineups but not a single card almost certainly did not record cards.
-        cards = t["nl"] >= MIN_CARD_LINEUPS and t["yel"] > 0
+        cards = t["nl"] >= MIN_CARD_LINEUPS and t["carded"] >= MIN_CARDED_SHARE * t["nl"]
         out.append({
             "c": c, "s": s, "n": int(t["n"]), "ne": int(t["ne"]), "nl": int(t["nl"]), "natt": int(t["natt"]),
             "hw": t["hw"], "pts": t["pts"], "pts2": t["pts2"],
@@ -133,7 +137,7 @@ def build_players(matches: list) -> tuple[list, list, int]:
     """Player rows, jersey-number rows and the number of matches used."""
     used = [(c, m) for c, m in matches
             if events_reconcile(m) and m["home"].get("lineup") and m["away"].get("lineup")
-            and not blank(m["home"]["team"]) and not blank(m["away"]["team"])]
+            and subs_known(m) and not blank(m["home"]["team"]) and not blank(m["away"]["team"])]
     logs_misses = miss_logging(matches)
     cum = scoring_profile(matches)
 
@@ -260,9 +264,14 @@ def survival(lengths: list[tuple[int, bool]], draws: int = 2000, horizon: int = 
 def build_careers(matches: list) -> dict:
     minutes = collections.defaultdict(collections.Counter)  # name -> season -> minutes
     jerseys = collections.defaultdict(collections.Counter)
+    first_seen = {}  # name -> earliest season listed, including replacements whose minutes are unknown
     for _, m in matches:
+        timed = subs_known(m)
         for side in ("home", "away"):
             for jersey, p in (m[side].get("lineup") or {}).items():
+                s = season(m["date"])
+                if not timed or stints(p):
+                    first_seen[p["name"]] = min(s, first_seen.get(p["name"], s))
                 played = sum(b - a for a, b in stints(p))
                 if played > 0:
                     minutes[p["name"]][season(m["date"])] += played
@@ -274,7 +283,7 @@ def build_careers(matches: list) -> dict:
         group = POSITION_GROUPS.get(GROUPS.get(jerseys[name].most_common(1)[0][0]))
         full = sorted(s for s, v in by_season.items() if v >= MIN_SEASON_MINUTES)
         # A debut is only observed if the player does not appear before the window opens.
-        if not group or not full or min(by_season) < FIRST_DEBUT:
+        if not group or not full or first_seen[name] < FIRST_DEBUT:
             continue
         first, last = full[0], full[-1]
         # The latest season is still being played: anyone seen in it or the one before may carry on.

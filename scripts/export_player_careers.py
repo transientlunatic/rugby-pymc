@@ -67,6 +67,12 @@ def stints(player: dict) -> list[tuple[int, int]]:
     return out
 
 
+def subs_known(match: dict) -> bool:
+    """Whether the lineups record substitutions.  Without them every starter appears to play 80 minutes."""
+    return any(a > 0 or b < 80 for side in ("home", "away")
+               for p in (match[side].get("lineup") or {}).values() for a, b in stints(p))
+
+
 def events_reconcile(match: dict) -> bool:
     for side in ("home", "away"):
         scores = match[side].get("scores")
