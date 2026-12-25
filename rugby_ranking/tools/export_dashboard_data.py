@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pickle
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -226,6 +227,7 @@ def export_upcoming_predictions(
     recent_days: int = 14,
     archiver: "PredictionArchiver | None" = None,
     checkpoint_label: str = "dashboard_export",
+    forecaster=None,
 ) -> None:
     """Export predictions for upcoming matches and recently played matches.
 
@@ -242,6 +244,8 @@ def export_upcoming_predictions(
             (possibly retrained-on-that-match) model purely for display, and
             archiving them would leak the result into what's supposed to be
             a pre-match forecast.
+        forecaster: A fitted ``EventForecaster`` to predict matches with instead of
+            ``MatchPredictor`` (used for exact-solver checkpoints).
     """
     print("  - Upcoming match predictions...")
 
@@ -274,13 +278,21 @@ def export_upcoming_predictions(
         return
 
     def _predict_match(match, archive=False):
-        pred = match_predictor.predict_teams_only(
-            home_team=match.home_team,
-            away_team=match.away_team,
-            season=match.season,
-            n_samples=500,
-            competition=getattr(match, "competition", None),
-        )
+        if forecaster is not None:
+            fixture = pd.DataFrame([dict(match_id=None, date=match.date, season=match.season,
+                                         competition=match.competition, home_team=match.home_team,
+                                         away_team=match.away_team)])
+            pred = forecaster.predict_matches(fixture)[0]
+            if pred is None:
+                raise ValueError("no earlier lineup for one of the teams")
+        else:
+            pred = match_predictor.predict_teams_only(
+                home_team=match.home_team,
+                away_team=match.away_team,
+                season=match.season,
+                n_samples=500,
+                competition=getattr(match, "competition", None),
+            )
         if archive and archiver is not None:
             from rugby_ranking.model.prediction_archive import MatchMetadata
 
@@ -902,6 +914,24 @@ def export_knockout_bracket(
         print(f"    [WARNING] Error exporting knockout bracket: {e}")
 
 
+def _exact_forecaster(data_dir: Path, checkpoint_name: str | None):
+    """An ``EventForecaster`` fitted to now if the checkpoint came from the exact solver."""
+    if not checkpoint_name:
+        return None
+    checkpoint = Path("~/.cache/rugby_ranking").expanduser() / checkpoint_name
+    with open(checkpoint / "metadata.pkl", "rb") as f:
+        if pickle.load(f).get("fit_method") != "exact":
+            return None
+    from rugby_ranking.forecast.event import EventForecaster
+    from rugby_ranking.forecast.store import MatchStore
+
+    forecaster = EventForecaster(lineups="previous")
+    if (checkpoint / "hyper.json").exists():
+        forecaster.hyper = json.loads((checkpoint / "hyper.json").read_text())
+    forecaster.fit(MatchStore.from_data_dir(data_dir).history(datetime.now(timezone.utc)))
+    return forecaster
+
+
 def export_dashboard_data(
     data_dir: Path,
     output_dir: Path,
@@ -1243,6 +1273,7 @@ def export_dashboard_data(
     export_upcoming_predictions(
         model, trace, dataset, output_dir,
         archiver=archiver, checkpoint_label=active_checkpoint_label,
+        forecaster=_exact_forecaster(data_dir, checkpoint_name),
     )
 
     try:

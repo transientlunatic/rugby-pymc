@@ -74,7 +74,7 @@ class PlayerImpact:
             for lineup, scores in ((m.home_lineup, m.home_scores), (m.away_lineup, m.away_scores)):
                 if not lineup or not scores:
                     continue
-                num_of = {p["name"]: int(n) for n, p in lineup.items() if p.get("name") and str(n).isdigit() and int(n) <= 15}
+                num_of = {p["name"]: int(n) for n, p in lineup.items() if p.get("name") and str(n).isdigit() and 1 <= int(n) <= 15}
                 for who, n in num_of.items():
                     starts[n] += 1
                     worn[n][who] = worn[n].get(who, 0) + 1

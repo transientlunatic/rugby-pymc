@@ -120,6 +120,19 @@ def team_covariance(times: np.ndarray, f: float, ell: float) -> np.ndarray:
     return (1 - f) * np.exp(-lag / ell) + f + jitter
 
 
+def extrapolate(times: np.ndarray, values: np.ndarray, at: float, f: float, ell: float) -> float:
+    """Prior conditional mean of a team effect at time ``at`` given its fitted values at ``times``."""
+    if len(times) == 0:
+        return 0.0
+    cross = (1 - f) * np.exp(-np.abs(times - at) / ell) + f
+    return float(cross @ np.linalg.solve(team_covariance(times, f, ell), values))
+
+
+def decimal_year(dates) -> np.ndarray:
+    when = pd.to_datetime(pd.Series(dates), utc=True)
+    return (when.dt.year + (when.dt.day_of_year - 1) / 365.25).to_numpy()
+
+
 def season_times(rows: pd.DataFrame, nodes: list[tuple[str, str]]) -> np.ndarray:
     """Decimal year of each (team, season): the median date of its matches."""
     when = pd.to_datetime(rows["date"], utc=True)
@@ -144,6 +157,8 @@ _START = np.concatenate([_START, [0.0, np.log(4.0), 0.5, np.log(4.0)]])
 
 # Team loadings held at effectively zero (see the module docstring).
 FIXED = {"c_penalties": 1e-3, "c_drop_goals": 1e-3}
+# prior sd of a competition's departure from the pooled home advantage (log rate)
+HOME_COMP_SD = 0.15
 
 
 def _constrain(theta: np.ndarray, names: tuple[str, ...] = HYPER_NAMES) -> dict[str, float]:
@@ -200,7 +215,7 @@ class PlayerBlock:
 @dataclass
 class Mode:
     players: np.ndarray            # (2 * n_players): try effects then kicking effects, unit prior
-    others: np.ndarray             # attack, defence, alpha, theta, eta
+    others: np.ndarray             # attack, defence, alpha, theta, pooled eta, competition eta
     evidence: float                # Laplace log marginal likelihood (complete-data curvature)
     log_likelihood: float
     player_inverse: sp.csr_matrix  # inverse of the player block of the Hessian
@@ -234,8 +249,11 @@ class ExactModel:
 
         self.n, self.n_players = len(rows), len(self.players)
         self.n_nodes, self.n_positions = len(nodes), len(self.positions)
+        # home block: pooled advantage (4), then each competition's departure from it
+        self.competitions = {c: i for i, c in enumerate(sorted(rows["competition"].unique()))}
+        self._comp = rows["competition"].map(self.competitions).to_numpy()
         self._home_at = 2 * self.n_nodes + 4 + 4 * self.n_positions
-        self._G_base = self._G = self._home_at + 4
+        self._G_base = self._G = self._home_at + 4 + 4 * len(self.competitions)
         # player effects: tries first, then kicks. A subclass may index try effects more finely.
         self._p_try, self.n_try = self._p, self.n_players
         self.hyper_names, self._hyper_prior, self._start = HYPER_NAMES, _HYPER_PRIOR, _START
@@ -274,12 +292,14 @@ class ExactModel:
         nT, nQ = self.n_nodes, self.n_positions
         Pa, logdet_a = self._team_precision(h["f_attack"], h["ell_attack"])
         Pd, logdet_d = self._team_precision(h["f_defense"], h["ell_defense"])
-        precision = sp.block_diag([Pa, Pd, sp.identity(4), sp.identity(4 * nQ) * 4.0,
-                                   sp.identity(4) * 100.0]).tocsr()
+        nC, H = len(self.competitions), self._home_at
+        precision = sp.block_diag([Pa, Pd, sp.identity(4), sp.identity(4 * nQ) * 4.0, sp.identity(4) * 100.0,
+                                   sp.identity(4 * nC) / HOME_COMP_SD**2]).tocsr()
         mean = np.zeros(self._G_base)
         mean[2 * nT:2 * nT + 4] = -2.0                      # alpha ~ N(-2, 1)
-        mean[self._home_at:] = 0.1                          # eta_home ~ N(0.1, 0.1)
-        return precision, mean, logdet_a + logdet_d + 4 * nQ * np.log(4.0) + 4 * np.log(100.0)
+        mean[H:H + 4] = 0.1                                 # pooled eta_home ~ N(0.1, 0.1)
+        logdet = logdet_a + logdet_d + 4 * nQ * np.log(4.0) + 4 * np.log(100.0) - 8 * nC * np.log(HOME_COMP_SD)
+        return precision, mean, logdet
 
     def _design(self, h: dict[str, float]):
         n, nT, nQ, nP = self.n, self.n_nodes, self.n_positions, self.n_players
@@ -304,6 +324,7 @@ class ExactModel:
             add(s, 2 * nT + s, 1.0)
             add(s, 2 * nT + 4 + s * nQ + self._q, 1.0)
             add(s, self._home_at + s, self._home)
+            add(s, self._home_at + 4 + s * len(self.competitions) + self._comp, self._home)
         XG = sp.csr_matrix((np.concatenate(V), (np.concatenate(R), np.concatenate(C))), shape=(4 * n, self._G_base))
         return XP, XG
 
@@ -427,6 +448,67 @@ class ExactModel:
 
     # -- outputs
 
+    def predict_rates(self, matches: pd.DataFrame, lineups: pd.DataFrame) -> np.ndarray:
+        """Expected scores of each type, ``(n_matches, 4)``, at the posterior mode.
+
+        ``matches`` has one row per team and match (``team, opponent, season, date, is_home``);
+        ``lineups`` has ``match`` (row position in ``matches``), ``player_name`` and ``position``.
+        Unlike ``MatchPredictor``, an unseen team-season is extrapolated with the team prior, and a
+        player with no fitted data gets the average multiplier for the position. Minutes are the
+        training average for the position, since they are not known before a match.
+        """
+        if self.mode is None:
+            raise ValueError("Call fit() first.")
+        m, h, nT, nQ, nP = self.mode, self.hyper, self.n_nodes, self.n_positions, self.n_players
+        tries, kicks, others = (x[0] for x in self._exported_effects(m.players[None], m.others[None]))
+        alpha = others[2 * nT:2 * nT + 4]
+        theta = others[2 * nT + 4:self._home_at].reshape(4, nQ)
+        home = self._home_advantage(others)
+        comp = (matches["competition"].map(self.competitions).fillna(-1).to_numpy(dtype=int)
+                if "competition" in matches else np.full(len(matches), -1))
+        teams: dict[str, list[int]] = {}
+        for (team, _), i in self.team_seasons.items():
+            teams.setdefault(team, []).append(i)
+
+        def effect(team, season, at, offset, kind):
+            node = self.team_seasons.get((team, season))
+            if node is not None:
+                return others[offset + node]
+            ix = np.array(teams.get(team, []), dtype=int)
+            return extrapolate(self.times[ix], others[offset + ix], at, h[f"f_{kind}"], h[f"ell_{kind}"])
+
+        when = decimal_year(matches["date"])
+        attack = np.array([effect(r.team, r.season, t, 0, "attack") for r, t in zip(matches.itertuples(), when)])
+        defence = np.array([effect(r.opponent, r.season, t, nT, "defense")
+                            for r, t in zip(matches.itertuples(), when)])
+
+        minutes = np.exp(self._offset) * 80
+        mean_minutes = (np.bincount(self._q, minutes, nQ) / np.bincount(self._q, minlength=nQ))
+        j = lineups["match"].to_numpy()
+        q = lineups["position"].map(self.positions).to_numpy()
+        p = lineups["player_name"].map(self.players).fillna(-1).to_numpy(dtype=int)
+        at_home = matches["is_home"].to_numpy(dtype=float)
+        a = [h["a_try"], h["a_penalties"], h["a_conversions"], h["a_drop_goals"]]
+        out = np.zeros((len(matches), 4))
+        for s, score_type in enumerate(SCORE_TYPES):
+            x = tries if s == 0 else kicks
+            weight = np.exp(self._offset + theta[s][self._q])
+            average = (np.bincount(self._q, weight * np.exp(a[s] * x[self._p]), nQ)
+                       / np.bincount(self._q, weight, nQ))
+            multiplier = np.where(p >= 0, np.exp(a[s] * x[np.maximum(p, 0)]), average[q])
+            eta = alpha[s] + home[s][comp] * at_home + h[f"c_{score_type}"] * attack
+            if s == 0:
+                eta = eta - h["c_defense"] * defence
+            out[:, s] = np.exp(eta) * np.bincount(j, mean_minutes[q] / 80 * np.exp(theta[s][q]) * multiplier,
+                                                  len(matches))
+        return out
+
+    def _home_advantage(self, others: np.ndarray) -> np.ndarray:
+        """``(4, n_competitions + 1)``: each competition's home advantage, the pooled one last."""
+        pooled = others[self._home_at:self._home_at + 4]
+        departure = others[self._home_at + 4:self._G_base].reshape(4, len(self.competitions))
+        return pooled[:, None] + np.column_stack([departure, np.zeros(4)])
+
     def _exported_effects(self, players: np.ndarray, others: np.ndarray):
         """One try and one kicking effect per player, from draws of the fitted latents."""
         return players[:, :self.n_try], players[:, self.n_try:], others
@@ -462,10 +544,13 @@ class ExactModel:
             "sigma_defense": ones,
             "lambda_defense": ones * h["c_defense"],
             "alpha": others[None, :, 2 * nT:2 * nT + 4],
-            "theta_position": others[None, :, 2 * nT + 4:2 * nT + 4 + 4 * nQ].reshape(1, n_samples, 4, nQ),
-            "eta_home": others[None, :, 2 * nT + 4 + 4 * nQ:2 * nT + 8 + 4 * nQ],
+            "theta_position": others[None, :, 2 * nT + 4:self._home_at].reshape(1, n_samples, 4, nQ),
+            "eta_home": np.stack([self._home_advantage(x)[:, :-1] for x in others])[None],
+            "eta_mu": others[None, :, self._home_at:self._home_at + 4],
         }
-        model = RugbyModel(config or ModelConfig(include_defense=True, separate_kicking_effect=True))
+        model = RugbyModel(config or ModelConfig(include_defense=True, separate_kicking_effect=True,
+                                                 competition_home_advantage=True))
+        model._comp_ids = dict(self.competitions)
         model._player_ids = dict(self.players)
         model._team_season_ids = dict(self.team_seasons)
         model._position_ids = dict(self.positions)
