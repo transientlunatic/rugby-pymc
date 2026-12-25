@@ -60,8 +60,8 @@ def backtest(matches, split):
 
 
 def observed(matches):
-    """Trailing side's results by (deficit, minute), and scoring in close games."""
-    counts = np.zeros((21, 80, 3), int)  # n, wins, draws
+    """A side's results by (margin -21..21, minute), and scoring in close games."""
+    counts = np.zeros((43, 80, 3))  # n, wins, draws
     scored = np.zeros((80, 2))
     team_minutes = np.zeros(80)  # with the score within 3 points
     for m in matches:
@@ -74,9 +74,11 @@ def observed(matches):
         for t, side, _, v in m.plays:
             by_minute[t] = by_minute.get(t, 0) + (v if side == 0 else -v)
         for t in range(1, 81):
-            if 1 <= abs(margin) <= 21:
-                result = final * (1 if margin < 0 else -1)
-                counts[abs(margin) - 1, t - 1] += (1, result > 0, result == 0)
+            if margin == 0:  # count a level match once, split between the sides
+                counts[21, t - 1] += (1, 0.5 * (final != 0), final == 0)
+            elif abs(margin) <= 21:
+                for sign in (1, -1):  # the home side's view, then the away side's
+                    counts[21 + sign * margin, t - 1] += (1, sign * final > 0, final == 0)
             if abs(margin) <= 3:
                 team_minutes[t - 1] += 2
                 for j, kind in enumerate(inplay.KINDS):

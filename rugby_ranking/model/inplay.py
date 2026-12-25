@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-N_MINUTES = 80  # minute 80 also holds everything after the hooter
+N_MINUTES = 80  # minute 80 also holds all play after the 80-minute mark
 MAX_MARGIN = 90
 KINDS = ("try", "kick")
 # Lower edges of the margin bins, from the scoring team's point of view.
@@ -208,7 +208,7 @@ def _prior(rate):
         Q[j, i] -= w
 
     # Baseline: a random walk in the minute, broken at the special minutes
-    # (kick-off, either side of half time, and the hooter).
+    # (kick-off, either side of half time, and the last minute).
     mean[:N_MINUTES] = np.log(rate)
     Q[np.arange(N_MINUTES), np.arange(N_MINUTES)] += 2.0**-2
     for i in range(N_MINUTES - 1):

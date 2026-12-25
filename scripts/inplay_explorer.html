@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can they come back?</title>
-<meta name="claude:search" content="Interactive rugby comeback probability explorer. Choose a points deficit and minute to see the chance of winning or drawing, with heatmap, curves, final-margin histogram and try-scoring rate by minute, from a Bayesian in-play model.">
+<title>Will they win from here?</title>
+<meta name="claude:search" content="Interactive rugby in-play win probability and comeback explorer. Choose a lead or deficit and a minute to see the chance of winning or drawing, with heatmap, curves, final-margin histogram and try-scoring rate by minute, from a Bayesian in-play model.">
 <style>
-:root{--surface:#ffffff;--page:#f9f9f9;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--s1:#257de0;--s2:#f47230;--lo:#eef5fe;--hi:#0e3d7e}
-@media (prefers-color-scheme:dark){:root{--surface:#191919;--page:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--s1:#338ced;--s2:#e76624;--lo:#1d232b;--hi:#9dc8f7}}
-:root[data-theme=light]{--surface:#ffffff;--page:#f9f9f9;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--s1:#257de0;--s2:#f47230;--lo:#eef5fe;--hi:#0e3d7e}
-:root[data-theme=dark]{--surface:#191919;--page:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--s1:#338ced;--s2:#e76624;--lo:#1d232b;--hi:#9dc8f7}
+:root{--surface:#ffffff;--page:#f9f9f9;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--s1:#257de0;--s2:#f47230;--neg:#dc3c3d;--mid:#efefef}
+@media (prefers-color-scheme:dark){:root{--surface:#191919;--page:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--s1:#338ced;--s2:#e76624;--neg:#eb6263;--mid:#383838}}
+:root[data-theme=light]{--surface:#ffffff;--page:#f9f9f9;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--s1:#257de0;--s2:#f47230;--neg:#dc3c3d;--mid:#efefef}
+:root[data-theme=dark]{--surface:#191919;--page:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--s1:#338ced;--s2:#e76624;--neg:#eb6263;--mid:#383838}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
 main{max-width:900px;margin:auto;padding:20px 14px 60px}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 2px}
@@ -31,21 +31,21 @@ details table{border-collapse:collapse;font-size:12px}td,th{padding:2px 8px;text
 </head>
 <body>
 <main>
-<h1>Can they come back?</h1>
+<h1>Will they win from here?</h1>
 <p id="sub"></p>
 <div class="card" id="controls">
-<label>Points behind <output id="oD"></output><input id="d" type="range" min="1" max="21" value="10"></label>
+<label>Your side is <output id="oD"></output><input id="d" type="range" min="-21" max="21" value="-10"></label>
 <label>At the start of minute <output id="oT"></output><input id="t" type="range" min="1" max="80" value="70"></label>
-<label>Before kick-off the trailing side was <output id="oZ"></output><input id="z" type="range" min="-25" max="25" value="0"></label>
-<label>Trailing side plays<select id="h"><option value="0.5">on neutral ground</option><option value="1">at home</option><option value="0">away</option></select></label>
+<label>Before kick-off your side was <output id="oZ"></output><input id="z" type="range" min="-25" max="25" value="0"></label>
+<label>Your side plays<select id="h"><option value="0.5">on neutral ground</option><option value="1">at home</option><option value="0">away</option></select></label>
 <label>Scoring as in season<select id="s"></select></label>
 </div>
 <div class="card" id="answer"></div>
-<div class="card"><h2>Every deficit and minute</h2><p>Chance that the trailing side wins. Click or drag to choose a state. The lines join states with the same chance.</p><div id="heat"></div></div>
-<div class="card"><h2>How the chance drains away</h2><p><span class="key" style="background:var(--s1)"></span>win <span class="key" style="background:var(--s2)"></span>draw. Lines are the model with 90% credible bands. Dots are what happened since July 2019 at this deficit (all strengths and venues, shown where there are 20 or more matches). Trailing sides tend to be the weaker ones, so for evenly matched teams the line should sit a little above the dots.</p><div id="curve"></div></div>
-<div class="card"><h2>Where the match ends up</h2><p>Final margin from the chosen state. The shaded side of zero is a comeback. Spikes are the gaps left by tries and kicks.</p><div id="dist"></div></div>
-<div class="card"><h2>Chance of a team scoring in each minute</h2><p><span class="key" style="background:var(--s1)"></span>try <span class="key" style="background:var(--s2)"></span>penalty or drop goal. Lines: the model for a level score with the settings above. Dots: team-minutes since July 2019 with the score within 3 points. Minute 40 includes first-half stoppage time and minute 80 everything after the hooter.</p><div id="score"></div></div>
-<div class="card"><details><summary>Table: chance of winning (and drawing) for the trailing side</summary><div id="table"></div></details>
+<div class="card"><h2>Every score and minute</h2><p>Chance that your side wins: blue is likely, red is unlikely. Click or drag to choose a state. The lines join states with the same chance.</p><div id="heat"></div></div>
+<div class="card"><h2>How the chance changes with the clock</h2><p><span class="key" style="background:var(--s1)"></span>win <span class="key" style="background:var(--s2)"></span>draw. Lines are the model with 90% credible bands. Dots are what happened since July 2019 at this margin (all strengths and venues, shown where there are 20 or more matches). Leading sides tend to be the stronger ones, so for evenly matched teams the line should sit a little above the dots when behind and a little below them when ahead.</p><div id="curve"></div></div>
+<div class="card"><h2>Where the match ends up</h2><p>Final margin from the chosen state. The shaded side of zero is a win for your side. Spikes are the gaps left by tries and kicks.</p><div id="dist"></div></div>
+<div class="card"><h2>Chance of a team scoring in each minute</h2><p><span class="key" style="background:var(--s1)"></span>try <span class="key" style="background:var(--s2)"></span>penalty or drop goal. Lines: the model for a level score with the settings above. Dots: team-minutes since July 2019 with the score within 3 points. Minute 40 includes first-half stoppage time and minute 80 all play after the 80-minute mark.</p><div id="score"></div></div>
+<div class="card"><details><summary>Table: chance of your side winning (and drawing)</summary><div id="table"></div></details>
 <p id="notes"></p></div>
 </main>
 <div id="tip"></div>
@@ -73,7 +73,7 @@ function scoreProbs(k, t, home, z, season) {
 function settings() {
   return {d:+$("d").value, t:+$("t").value, z:+$("z").value/10, h:+$("h").value, s:+$("s").value};
 }
-// backward recursion: win[k][t-1][d-1] for a side d behind at the start of minute t
+// backward recursion: win[k][t-1][m+21] for a side m points ahead at the start of minute t
 function solve({z, h, s}) {
   const win = [], draw = [];
   for (let k = 0; k < N; k++) {
@@ -93,8 +93,8 @@ function solve({z, h, s}) {
         V2[m] = v; W2[m] = w;
       }
       V = V2; W = W2;
-      win_k[t-1] = Float64Array.from({length: 21}, (_, d) => V[MAX-d-1]);
-      draw_k[t-1] = Float64Array.from({length: 21}, (_, d) => W[MAX-d-1]);
+      win_k[t-1] = V.slice(MAX-21, MAX+22);
+      draw_k[t-1] = W.slice(MAX-21, MAX+22);
     }
     win.push(win_k); draw.push(draw_k);
   }
@@ -104,7 +104,7 @@ function solve({z, h, s}) {
 function finalMargin({d, t, z, h, s}) {
   const total = new Float64Array(SIZE); let used = 0;
   for (let k = 0; k < N; k += 4, used++) {
-    let P = new Float64Array(SIZE); P[MAX-d] = 1;
+    let P = new Float64Array(SIZE); P[MAX+d] = 1;
     for (let u = t; u <= L.minutes; u++) {
       const a = scoreProbs(k, u, h, z, s), o = scoreProbs(k, u, 1-h, -z, s), Q = new Float64Array(SIZE);
       for (let m = 0; m < SIZE; m++) if (P[m] > 1e-12)
@@ -117,7 +117,7 @@ function finalMargin({d, t, z, h, s}) {
   return Array.from(total, p => p/used);
 }
 const summary = xs => { const v = Array.from(xs).sort(d3.ascending); return [d3.mean(v), d3.quantileSorted(v, .05), d3.quantileSorted(v, .95)]; };
-const pct = p => p >= .095 ? (100*p).toFixed(0)+"%" : p >= .0095 ? (100*p).toFixed(1)+"%" : p >= .001 ? (100*p).toFixed(1)+"%" : "under 0.1%";
+const pct = p => p > .999 ? "over 99.9%" : p > .99 ? (100*p).toFixed(1)+"%" : p >= .095 ? (100*p).toFixed(0)+"%" : p >= .0095 ? (100*p).toFixed(1)+"%" : p >= .001 ? (100*p).toFixed(1)+"%" : "under 0.1%";
 const tip = (e, text) => { const el = $("tip"); if (!text) return el.style.display = "none";
   el.style.display = "block"; el.textContent = text;
   el.style.left = Math.min(e.clientX+12, innerWidth-el.offsetWidth-6)+"px"; el.style.top = (e.clientY+12)+"px"; };
@@ -134,41 +134,40 @@ function axes(svg, x, y, H, xl, yl, yf) {
   svg.append("text").attr("x", 0).attr("y", -2).text(yl);
 }
 let R;  // solved tables for the current strength, venue and season
+const where = m => m > 0 ? `${m} point${m>1?"s":""} ahead` : m < 0 ? `${-m} point${m<-1?"s":""} behind` : "level";
 
 function heat() {
-  const H = 420, svg = frame("#heat", H), {d, t} = settings();
-  const x = d3.scaleLinear([.5, 80.5], [M.l, W-M.r]), y = d3.scaleLinear([.5, 21.5], [M.t, H-M.b]);
-  const grid = d3.range(21).map(i => d3.range(80).map(j => d3.mean(R.win, k => k[j][i])));
-  const color = d3.scaleSequential(d3.interpolateRgb(
-    getComputedStyle(document.body).getPropertyValue("--lo").trim(),
-    getComputedStyle(document.body).getPropertyValue("--hi").trim())).domain([0, .75]);  // square-root ramp
-  const shade = p => color(Math.sqrt(p)*.75/Math.sqrt(.5));
-  grid.forEach((row, i) => row.forEach((p, j) => svg.append("rect").attr("x", x(j+.5)).attr("y", y(i+.5))
-    .attr("width", x(1)-x(0)+.3).attr("height", y(1)-y(0)+.3).attr("fill", shade(p))));
-  const levels = [.01, .05, .1, .2, .3];
-  const contours = d3.contours().size([80, 21]).thresholds(levels)(grid.flat());
-  const path = d3.geoPath(d3.geoTransform({point(a, b) { this.stream.point(x(a+.5), y(b+.5)); }}));
+  const H = 500, svg = frame("#heat", H), {d, t} = settings();
+  const x = d3.scaleLinear([.5, 80.5], [M.l, W-M.r]), y = d3.scaleLinear([-21.5, 21.5], [H-M.b, M.t]);
+  const grid = d3.range(43).map(i => d3.range(80).map(j => d3.mean(R.win, k => k[j][i])));
+  const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+  const color = d3.scaleLinear([0, .5, 1], [css("--neg"), css("--mid"), css("--s1")]).interpolate(d3.interpolateRgb);
+  grid.forEach((row, i) => row.forEach((p, j) => svg.append("rect").attr("x", x(j+.5)).attr("y", y(i-20.5))
+    .attr("width", x(1)-x(0)+.3).attr("height", y(0)-y(1)+.3).attr("fill", color(p))));
+  const levels = [.05, .2, .5, .8, .95];
+  const contours = d3.contours().size([80, 43]).thresholds(levels)(grid.flat());
+  const path = d3.geoPath(d3.geoTransform({point(a, b) { this.stream.point(x(a+.5), y(b-21.5)); }}));
   svg.append("clipPath").attr("id","c").append("rect").attr("x", M.l+2).attr("y", M.t+2)
     .attr("width", W-M.l-M.r-4).attr("height", H-M.t-M.b-4);
   svg.append("g").attr("clip-path","url(#c)").selectAll("path").data(contours).join("path")
     .attr("d", path).attr("fill","none").attr("stroke","var(--surface)").attr("stroke-width",1.2);
-  levels.forEach((v, n) => { const i = [17, 14, 11, 7, 3][n], j = grid[i].findIndex(p => p < v); if (j > 0)
-    svg.append("text").attr("x", x(j+1)).attr("y", y(i+1)+4).attr("text-anchor","middle").text(100*v+"%")
+  levels.forEach(v => { const j = 34, i = grid.findIndex(row => row[j] >= v); if (i > 0)
+    svg.append("text").attr("x", x(j+1)).attr("y", y(i-21.5)+4).attr("text-anchor","middle").text(100*v+"%")
       .style("fill","var(--ink)").style("stroke","var(--surface)").style("stroke-width",3).style("paint-order","stroke"); });
-  svg.append("rect").attr("x", x(t-.5)).attr("y", y(d-.5)).attr("width", x(1)-x(0)).attr("height", y(1)-y(0))
-    .attr("fill","none").attr("stroke","var(--s2)").attr("stroke-width",3);
-  axes(svg, x, y, H, "minute", "points behind");
-  const at = e => { const [a, b] = d3.pointer(e); return [Math.max(1, Math.min(80, Math.round(x.invert(a)))), Math.max(1, Math.min(21, Math.round(y.invert(b))))]; };
+  svg.append("rect").attr("x", x(t-.5)).attr("y", y(d+.5)).attr("width", x(1)-x(0)).attr("height", y(0)-y(1))
+    .attr("fill","none").attr("stroke","var(--ink)").attr("stroke-width",2.5);
+  axes(svg, x, y, H, "minute", "points ahead (+) or behind (\u2212)");
+  const at = e => { const [a, b] = d3.pointer(e); return [Math.max(1, Math.min(80, Math.round(x.invert(a)))), Math.max(-21, Math.min(21, Math.round(y.invert(b))))]; };
   svg.append("rect").attr("x", M.l).attr("y", M.t).attr("width", W-M.l-M.r).attr("height", H-M.t-M.b)
     .attr("fill","transparent").style("cursor","crosshair").style("touch-action","none")
-    .on("pointermove", e => { const [u, v] = at(e); tip(e, `${v} behind, minute ${u}\nwin ${pct(grid[v-1][u-1])}`); })
+    .on("pointermove", e => { const [u, v] = at(e); tip(e, `${where(v)}, minute ${u}\nwin ${pct(grid[v+21][u-1])}`); })
     .on("pointerleave", e => tip(e))
     .on("click", e => { const [u, v] = at(e); $("t").value = u; $("d").value = v; draw(); });
 }
 function curve() {
   const H = 320, svg = frame("#curve", H), {d, t} = settings();
-  const series = ["win","draw"].map(k => d3.range(80).map(j => summary(R[k].map(a => a[j][d-1]))));
-  const dots = ["win","draw"].map((_, c) => D.observed[d-1].map((o, j) => ({t:j+1, n:o[0], k:o[c+1], p:o[c+1]/o[0]})).filter(o => o.n >= 20));
+  const series = ["win","draw"].map(k => d3.range(80).map(j => summary(R[k].map(a => a[j][d+21]))));
+  const dots = ["win","draw"].map((_, c) => D.observed[d+21].map((o, j) => ({t:j+1, n:o[0], k:o[c+1], p:o[c+1]/o[0]})).filter(o => o.n >= 20));
   const x = d3.scaleLinear([1, 80], [M.l, W-M.r]);
   const y = d3.scaleLinear([0, Math.max(d3.max(series.flat(), a => a[2]), d3.max(dots.flat(), a => a.p) || 0, .02)*1.08], [H-M.b, M.t+8]);
   axes(svg, x, y, H, "minute", "chance", "%");
@@ -180,17 +179,17 @@ function curve() {
   const rule = svg.append("line").attr("y1", M.t).attr("y2", H-M.b).attr("stroke","var(--ink2)").attr("x1", x(t)).attr("x2", x(t));
   svg.append("rect").attr("x", M.l).attr("width", W-M.l-M.r).attr("height", H).attr("fill","transparent")
     .on("pointermove", e => { const u = Math.max(1, Math.min(80, Math.round(x.invert(d3.pointer(e)[0])))); rule.attr("x1", x(u)).attr("x2", x(u));
-      const o = D.observed[d-1][u-1], line = (n, a) => `${n} ${pct(a[0])} (${pct(a[1])} to ${pct(a[2])})`;
-      tip(e, `minute ${u}\n${line("win", series[0][u-1])}\n${line("draw", series[1][u-1])}\nobserved: ${o[1]} wins, ${o[2]} draws in ${o[0]}`); })
+      const o = D.observed[d+21][u-1], line = (n, a) => `${n} ${pct(a[0])} (${pct(a[1])} to ${pct(a[2])})`;
+      tip(e, `minute ${u}\n${line("win", series[0][u-1])}\n${line("draw", series[1][u-1])}\nobserved: ${d ? o[1]+" wins, " : ""}${o[2]} draws in ${o[0]}`); })
     .on("pointerleave", e => { tip(e); rule.attr("x1", x(t)).attr("x2", x(t)); })
     .on("click", e => { $("t").value = Math.round(x.invert(d3.pointer(e)[0])); draw(); });
 }
 function dist() {
   const H = 260, svg = frame("#dist", H), p = finalMargin(settings());
-  const data = d3.range(-35, 31).map(m => ({m, p: p[m+MAX]}));
-  const x = d3.scaleLinear([-35.5, 30.5], [M.l, W-M.r]), y = d3.scaleLinear([0, d3.max(data, a => a.p)*1.05], [H-M.b, M.t+8]);
-  svg.append("rect").attr("x", x(.5)).attr("y", M.t).attr("width", x(30.5)-x(.5)).attr("height", H-M.t-M.b).attr("fill","var(--s1)").attr("opacity",.08);
-  axes(svg, x, y, H, "final margin for the side now trailing (points)", "chance", "%");
+  const data = d3.range(-40, 41).map(m => ({m, p: p[m+MAX]}));
+  const x = d3.scaleLinear([-40.5, 40.5], [M.l, W-M.r]), y = d3.scaleLinear([0, d3.max(data, a => a.p)*1.05], [H-M.b, M.t+8]);
+  svg.append("rect").attr("x", x(.5)).attr("y", M.t).attr("width", x(40.5)-x(.5)).attr("height", H-M.t-M.b).attr("fill","var(--s1)").attr("opacity",.08);
+  axes(svg, x, y, H, "final margin for your side (points)", "chance", "%");
   svg.selectAll(null).data(data).join("rect").attr("x", a => x(a.m-.5)+1).attr("width", x(1)-x(0)-2)
     .attr("y", a => y(a.p)).attr("height", a => y(0)-y(a.p)).attr("rx",2).attr("fill", a => a.m > 0 ? "var(--s1)" : a.m === 0 ? "var(--s2)" : "var(--ink2)")
     .on("pointermove", (e, a) => tip(e, `final margin ${a.m > 0 ? "+" : ""}${a.m}: ${pct(a.p)}`)).on("pointerleave", e => tip(e));
@@ -214,19 +213,20 @@ function score() {
 }
 function answer() {
   const {d, t, z} = settings();
-  const w = summary(R.win.map(a => a[t-1][d-1])), dr = summary(R.draw.map(a => a[t-1][d-1])), o = D.observed[d-1][t-1];
+  const w = summary(R.win.map(a => a[t-1][d+21])), dr = summary(R.draw.map(a => a[t-1][d+21])), o = D.observed[d+21][t-1];
+  const lose = Math.max(0, 1 - w[0] - dr[0]);
   const el = $("answer");
-  el.innerHTML = `${d} point${d>1?"s":""} down at the start of minute ${t}: <b>${pct(w[0])}</b> to win and ${pct(dr[0])} to draw.`
+  el.innerHTML = `${where(d)[0].toUpperCase()+where(d).slice(1)} at the start of minute ${t}: <b>${pct(w[0])}</b> to win, ${pct(dr[0])} to draw and ${pct(lose)} to lose.`
     + `<p>90% credible interval for winning: ${pct(w[1])} to ${pct(w[2])}. `
-    + (o[0] ? `Since July 2019 sides in exactly this position won ${o[1]} and drew ${o[2]} of ${o[0]}.` : "No match since July 2019 has been in this position.") + `</p>`;
+    + (!o[0] ? "No match since July 2019 has been in this position." : d ? `Since July 2019 sides in exactly this position won ${o[1]} and drew ${o[2]} of ${o[0]}.` : `Since July 2019, ${o[2]} of ${o[0]} matches level at this point were drawn.`) + `</p>`;
   const cols = [41, 51, 61, 66, 71, 76, 80];
-  $("table").innerHTML = "<table><tr><th>behind \\ minute</th>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>"
-    + [1,3,5,7,8,10,12,14,17,21].map(k => `<tr><th>${k}</th>` + cols.map(c =>
-      `<td>${pct(d3.mean(R.win, a => a[c-1][k-1]))} (${pct(d3.mean(R.draw, a => a[c-1][k-1]))})</td>`).join("") + "</tr>").join("") + "</table>";
+  $("table").innerHTML = "<table><tr><th>margin \\ minute</th>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>"
+    + [21,14,10,7,5,3,1,0,-1,-3,-5,-7,-10,-14,-21].map(k => `<tr><th>${k > 0 ? "+" : ""}${k}</th>` + cols.map(c =>
+      `<td>${pct(d3.mean(R.win, a => a[c-1][k+21]))} (${pct(d3.mean(R.draw, a => a[c-1][k+21]))})</td>`).join("") + "</tr>").join("") + "</table>";
 }
 function labels() {
   const {d, t, z} = settings(), pts = Math.round(Math.abs(z*10));
-  $("oD").textContent = d; $("oT").textContent = t;
+  $("oD").textContent = where(d); $("oT").textContent = t;
   $("oZ").textContent = pts === 0 ? "evenly matched" : `${pts} points ${z > 0 ? "better" : "worse"}`;
 }
 function draw() { W = Math.max(360, Math.min(860, $("heat").clientWidth)); labels(); answer(); heat(); curve(); dist(); score(); }
@@ -235,7 +235,7 @@ function resolve() { R = solve(settings()); draw(); }
 d3.range(L.seasons-1, -1, -1).forEach(i => { const y = L.firstSeason+i;
   $("s").add(new Option(i === 0 ? `${y}-${(y+1)%100} and earlier`.replace("-9 ", "-09 ") : `${y}-${String((y+1)%100).padStart(2,"0")}`, i)); });
 $("sub").textContent = `A Bayesian scoring model fitted to ${D.nMatches.toLocaleString()} matches with complete scoring records, up to ${D.lastDate}.`;
-$("notes").textContent = "Each side can score a try (5 or 7) or a kick (3) in each minute. The rates depend on the minute, the current margin, home advantage, pre-match strength and the season. Strength comes from a simple running points rating, and its uncertainty is not included. Cards, injuries and weather are ignored.";
+$("notes").textContent = "Each side can score a try (5 or 7) or a kick (3) in each minute. The rates depend on the minute, the current margin, home advantage, pre-match strength and the season. Strength comes from a simple running points rating, and its uncertainty is not included. Cards, injuries and weather are ignored. Draws from a level score late in a match are probably too high, because the season effect also lowers kick rates in close finishes.";
 ["d","t"].forEach(i => $(i).addEventListener("input", draw));
 ["z","h","s"].forEach(i => $(i).addEventListener("change", resolve));
 $("z").addEventListener("input", labels);
