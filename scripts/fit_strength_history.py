@@ -136,7 +136,8 @@ def main() -> None:
     ap.add_argument("--checkpoint-every", type=int,
                     help="save a checkpoint every N iterations (needs --save-as); a rerun resumes from the latest")
     ap.add_argument("--vi-samples", type=int, default=500, help="posterior samples drawn from the VI fit")
-    ap.add_argument("--method", choices=("advi", "exact"), default="advi")
+    ap.add_argument("--method", choices=("exact", "advi"), default="exact",
+                    help="exact solver with the drift prior (default), or the old variational fit")
     ap.add_argument("--hyper-file", type=Path, help="(exact) JSON of hyperparameters to reuse or write")
     args = ap.parse_args()
 
