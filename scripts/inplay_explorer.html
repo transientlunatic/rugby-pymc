@@ -235,7 +235,7 @@ function resolve() { R = solve(settings()); draw(); }
 d3.range(L.seasons-1, -1, -1).forEach(i => { const y = L.firstSeason+i;
   $("s").add(new Option(i === 0 ? `${y}-${(y+1)%100} and earlier`.replace("-9 ", "-09 ") : `${y}-${String((y+1)%100).padStart(2,"0")}`, i)); });
 $("sub").textContent = `A Bayesian scoring model fitted to ${D.nMatches.toLocaleString()} matches with complete scoring records, up to ${D.lastDate}.`;
-$("notes").textContent = "Each side can score a try (5 or 7) or a kick (3) in each minute. The rates depend on the minute, the current margin, home advantage, pre-match strength and the season. Strength comes from a simple running points rating, and its uncertainty is not included. Cards, injuries and weather are ignored. Draws from a level score late in a match are probably too high, because the season effect also lowers kick rates in close finishes.";
+$("notes").textContent = "Each side can score a try (5 or 7) or a kick (3) in each minute. The rates depend on the minute, the current margin, home advantage, pre-match strength and the season. Strength comes from a simple running points rating, and its uncertainty is not included. Cards, injuries and weather are ignored. Draws from a level score late in a match are probably too high in recent seasons, and the reason is only partly understood.";
 ["d","t"].forEach(i => $(i).addEventListener("input", draw));
 ["z","h","s"].forEach(i => $(i).addEventListener("change", resolve));
 $("z").addEventListener("input", labels);
