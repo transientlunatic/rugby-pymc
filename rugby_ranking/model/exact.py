@@ -146,19 +146,55 @@ _START = np.concatenate([_START, [0.0, np.log(4.0), 0.5, np.log(4.0)]])
 FIXED = {"c_penalties": 1e-3, "c_drop_goals": 1e-3}
 
 
-def _constrain(theta: np.ndarray) -> dict[str, float]:
+def _constrain(theta: np.ndarray, names: tuple[str, ...] = HYPER_NAMES) -> dict[str, float]:
     out = {}
-    for name, value in zip(HYPER_NAMES, theta):
+    for name, value in zip(names, theta):
         out[name] = float(1 / (1 + np.exp(-value)) if name.startswith("f_") else np.exp(value))
     return out
 
 
-def _unconstrain(hyper: dict[str, float]) -> np.ndarray:
+def _unconstrain(hyper: dict[str, float], names: tuple[str, ...] = HYPER_NAMES) -> np.ndarray:
     return np.array([np.log(hyper[n] / (1 - hyper[n])) if n.startswith("f_") else np.log(hyper[n])
-                     for n in HYPER_NAMES])
+                     for n in names])
 
 
 # ── Fit ───────────────────────────────────────────────────────────────────────────────────────
+
+
+class PlayerBlock:
+    """Inverse of the player block of the Hessian: the player prior precision plus the diagonal
+    data term. The prior only links entries belonging to one player, so the block is block-diagonal
+    and is inverted in batches of equal size."""
+
+    def __init__(self, precision: sp.csr_matrix):
+        self.size = precision.shape[0]
+        _, label = sp.csgraph.connected_components(precision, directed=False)
+        order = np.argsort(label, kind="stable")
+        sizes = np.bincount(label)
+        first = np.r_[0, np.cumsum(sizes)[:-1]]
+        self.members = [order[first[sizes == k][:, None] + np.arange(k)] for k in np.unique(sizes)]
+        self.prior = [np.asarray(precision[np.repeat(ix, ix.shape[1], axis=1).ravel(),
+                                           np.tile(ix, (1, ix.shape[1])).ravel()]
+                                 ).reshape(len(ix), ix.shape[1], ix.shape[1]) for ix in self.members]
+
+    def _assemble(self, blocks) -> sp.csr_matrix:
+        R = np.concatenate([np.repeat(ix, ix.shape[1], axis=1).ravel() for ix in self.members])
+        C = np.concatenate([np.tile(ix, (1, ix.shape[1])).ravel() for ix in self.members])
+        return sp.csr_matrix((np.concatenate([b.ravel() for b in blocks]), (R, C)), shape=(self.size, self.size))
+
+    def invert(self, data_diag: np.ndarray) -> tuple[sp.csr_matrix, float, sp.csr_matrix]:
+        """``(inverse, log-determinant, L)`` of prior + diag(data_diag), with ``L L' = inverse``."""
+        inverse, root, logdet = [], [], 0.0
+        for ix, prior in zip(self.members, self.prior):
+            k = ix.shape[1]
+            H = prior.copy()
+            H[:, np.arange(k), np.arange(k)] += data_diag[ix]
+            chol = np.linalg.cholesky(H)
+            logdet += 2 * np.log(np.diagonal(chol, axis1=1, axis2=2)).sum()
+            li = np.linalg.inv(chol)                      # H^-1 = L^-T L^-1
+            root.append(li.transpose(0, 2, 1))
+            inverse.append(root[-1] @ li)
+        return self._assemble(inverse), float(logdet), self._assemble(root)
 
 
 @dataclass
@@ -167,7 +203,8 @@ class Mode:
     others: np.ndarray             # attack, defence, alpha, theta, eta
     evidence: float                # Laplace log marginal likelihood (complete-data curvature)
     log_likelihood: float
-    precision_diag: np.ndarray     # Hessian diagonal of the player block
+    player_inverse: sp.csr_matrix  # inverse of the player block of the Hessian
+    player_root: sp.csr_matrix     # L with L L' = player_inverse
     cross: sp.csr_matrix           # Hessian block players x others
     schur: tuple                   # Cholesky factor of the Schur complement
 
@@ -197,14 +234,18 @@ class ExactModel:
 
         self.n, self.n_players = len(rows), len(self.players)
         self.n_nodes, self.n_positions = len(nodes), len(self.positions)
-        self._G = 2 * self.n_nodes + 4 + 4 * self.n_positions + 4
+        self._home_at = 2 * self.n_nodes + 4 + 4 * self.n_positions
+        self._G_base = self._G = self._home_at + 4
+        # player effects: tries first, then kicks. A subclass may index try effects more finely.
+        self._p_try, self.n_try = self._p, self.n_players
+        self.hyper_names, self._hyper_prior, self._start = HYPER_NAMES, _HYPER_PRIOR, _START
 
         g = data.groups
         self._group_type = np.array([k for k, _ in g], dtype=int)
         self._member_row = np.concatenate([ix for _, ix in g]) if g else np.zeros(0, dtype=int)
         self._member_group = np.repeat(np.arange(len(g)), [len(ix) for _, ix in g])
 
-        self.hyper: dict[str, float] = {**_constrain(_START), **self.fixed}
+        self.hyper: dict[str, float] = {**self._constrain(_START), **self.fixed}
         self.mode: Mode | None = None
 
     # -- pieces of the model
@@ -221,6 +262,25 @@ class ExactModel:
                                   shape=(self.n_nodes, self.n_nodes))
         return precision, logdet
 
+    def _constrain(self, theta: np.ndarray) -> dict[str, float]:
+        return _constrain(theta, self.hyper_names)
+
+    def _player_precision(self, h: dict[str, float]) -> tuple[sp.csr_matrix, float]:
+        """Prior precision of the player effects and its log-determinant."""
+        return sp.identity(self.n_try + self.n_players, format="csr"), 0.0
+
+    def _global_prior(self, h: dict[str, float]) -> tuple[sp.csr_matrix, np.ndarray, float]:
+        """``(precision, mean, log-determinant)`` of the prior on everything but the players."""
+        nT, nQ = self.n_nodes, self.n_positions
+        Pa, logdet_a = self._team_precision(h["f_attack"], h["ell_attack"])
+        Pd, logdet_d = self._team_precision(h["f_defense"], h["ell_defense"])
+        precision = sp.block_diag([Pa, Pd, sp.identity(4), sp.identity(4 * nQ) * 4.0,
+                                   sp.identity(4) * 100.0]).tocsr()
+        mean = np.zeros(self._G_base)
+        mean[2 * nT:2 * nT + 4] = -2.0                      # alpha ~ N(-2, 1)
+        mean[self._home_at:] = 0.1                          # eta_home ~ N(0.1, 0.1)
+        return precision, mean, logdet_a + logdet_d + 4 * nQ * np.log(4.0) + 4 * np.log(100.0)
+
     def _design(self, h: dict[str, float]):
         n, nT, nQ, nP = self.n, self.n_nodes, self.n_positions, self.n_players
         r = np.arange(n)
@@ -228,8 +288,8 @@ class ExactModel:
         c = [h[f"c_{s}"] for s in SCORE_TYPES]
         XP = sp.csr_matrix((np.repeat(a, n),
                             (np.concatenate([s * n + r for s in range(4)]),
-                             np.concatenate([self._p + (0 if s == 0 else nP) for s in range(4)]))),
-                           shape=(4 * n, 2 * nP))
+                             np.concatenate([self._p_try if s == 0 else self._p + self.n_try for s in range(4)]))),
+                           shape=(4 * n, self.n_try + nP))
         R, C, V = [], [], []
 
         def add(s, column, value):
@@ -243,29 +303,27 @@ class ExactModel:
                 add(s, nT + self._o, -h["c_defense"])
             add(s, 2 * nT + s, 1.0)
             add(s, 2 * nT + 4 + s * nQ + self._q, 1.0)
-            add(s, self._G - 4 + s, self._home)
-        XG = sp.csr_matrix((np.concatenate(V), (np.concatenate(R), np.concatenate(C))), shape=(4 * n, self._G))
+            add(s, self._home_at + s, self._home)
+        XG = sp.csr_matrix((np.concatenate(V), (np.concatenate(R), np.concatenate(C))), shape=(4 * n, self._G_base))
         return XP, XG
 
     def find_mode(self, hyper: dict[str, float] | None = None, start: Mode | None = None,
                   em_steps: int = 8, tol: float = 1e-4) -> Mode:
         """Posterior mode for fixed hyperparameters (EM over shared scores, Newton inside)."""
         h = hyper or self.hyper
-        n, nT, nQ, nP, G = self.n, self.n_nodes, self.n_positions, self.n_players, self._G
+        n, nT, G = self.n, self.n_nodes, self._G
+        nP = self.n_try + self.n_players
         XP, XG = self._design(h)
-        Pa, logdet_a = self._team_precision(h["f_attack"], h["ell_attack"])
-        Pd, logdet_d = self._team_precision(h["f_defense"], h["ell_defense"])
-        PG = sp.block_diag([Pa, Pd, sp.identity(4), sp.identity(4 * nQ) * 4.0, sp.identity(4) * 100.0]).tocsr()
-        mean = np.zeros(G)
-        mean[2 * nT:2 * nT + 4] = -2.0                      # alpha ~ N(-2, 1)
-        mean[-4:] = 0.1                                     # eta_home ~ N(0.1, 0.1)
+        PG, mean, logdet_global = self._global_prior(h)
+        PP, logdet_player = self._player_precision(h)
+        player_block = PlayerBlock(PP)
         offset = np.tile(self._offset, 4)
         observed = self.data.counts.ravel()
         member = self._group_type[self._member_group] * n + self._member_row
         group, n_groups = self._member_group, len(self._group_type)
 
         if start is None:
-            xP, xG = np.zeros(2 * nP), mean.copy()
+            xP, xG = np.zeros(nP), mean.copy()
             total = self.data.counts.sum(axis=1) + np.bincount(self._group_type, minlength=4) + 1
             xG[2 * nT:2 * nT + 4] = np.log(total / np.exp(self._offset).sum())
         else:
@@ -282,21 +340,21 @@ class ExactModel:
             def objective(xP, xG):
                 eta = offset + XP @ xP + XG @ xG
                 return (np.sum(np.exp(np.clip(eta, -50, 30)) - y * eta)
-                        + 0.5 * xP @ xP + 0.5 * (xG - mean) @ (PG @ (xG - mean)))
+                        + 0.5 * xP @ (PP @ xP) + 0.5 * (xG - mean) @ (PG @ (xG - mean)))
 
             value, before = objective(xP, xG), xG.copy()
             for _ in range(60):
                 mu = rate(xP, xG)
-                gP = XP.T @ (mu - y) + xP
+                gP = XP.T @ (mu - y) + PP @ xP
                 gG = XG.T @ (mu - y) + PG @ (xG - mean)
                 W = sp.diags(mu)
-                diag = XP.multiply(XP).T @ mu + 1.0
+                inverse, logdet_block, root = player_block.invert(XP.multiply(XP).T @ mu)
                 cross = (XP.T @ W @ XG).tocsr()
-                BtDi = cross.T @ sp.diags(1.0 / diag)
+                BtDi = cross.T @ inverse
                 schur = sl.cho_factor((XG.T @ W @ XG + PG).toarray() - (BtDi @ cross).toarray(),
                                       overwrite_a=True)
                 dG = -sl.cho_solve(schur, gG - BtDi @ gP)
-                dP = -(gP + cross @ dG) / diag
+                dP = -(inverse @ (gP + cross @ dG))
                 decrement, t = -(gP @ dP + gG @ dG), 1.0
                 while (new := objective(xP + t * dP, xG + t * dG)) > value + 1e-9 and t > 1e-4:
                     t /= 2
@@ -309,22 +367,23 @@ class ExactModel:
         lam = rate(xP, xG)
         shared = np.bincount(group, lam[member], n_groups)
         loglik = float(np.sum(observed * np.log(lam) - gammaln(observed + 1)) - lam.sum() + np.log(shared).sum())
-        logdet_hessian = np.log(diag).sum() + 2 * np.log(np.diag(schur[0])).sum()
-        logdet_prior = logdet_a + logdet_d + 4 * nQ * np.log(4.0) + 4 * np.log(100.0)
-        quad = xP @ xP + (xG - mean) @ (PG @ (xG - mean))
+        logdet_hessian = logdet_block + 2 * np.log(np.diag(schur[0])).sum()
+        logdet_prior = logdet_global + logdet_player
+        quad = xP @ (PP @ xP) + (xG - mean) @ (PG @ (xG - mean))
         evidence = float(loglik - 0.5 * quad + 0.5 * logdet_prior - 0.5 * logdet_hessian)
-        return Mode(xP, xG, evidence, loglik, diag, cross, schur)
+        return Mode(xP, xG, evidence, loglik, inverse, root, cross, schur)
 
     def fit(self, hyper: dict[str, float] | None = None, optimise: bool = True, max_sweeps: int = 12,
             verbose: bool = False) -> "ExactModel":
         """Choose the hyperparameters (coordinate search on the Laplace evidence) and find the mode."""
-        theta = _unconstrain({**hyper, **self.fixed}) if hyper else _unconstrain(self.hyper)
-        free = [i for i, name in enumerate(HYPER_NAMES) if name not in self.fixed]
-        mode = self.find_mode(_constrain(theta))
+        theta = _unconstrain({**self.hyper, **(hyper or {}), **self.fixed}, self.hyper_names)
+        free = [i for i, name in enumerate(self.hyper_names) if name not in self.fixed]
+        _constrain_ = self._constrain
+        mode = self.find_mode(_constrain_(theta))
         if optimise:
             def posterior(th, start):
-                m = self.find_mode(_constrain(th), start=start, em_steps=2)
-                penalty = 0.5 * np.sum(((th - _HYPER_PRIOR[:, 0]) / _HYPER_PRIOR[:, 1]) ** 2)
+                m = self.find_mode(_constrain_(th), start=start, em_steps=2)
+                penalty = 0.5 * np.sum(((th - self._hyper_prior[:, 0]) / self._hyper_prior[:, 1]) ** 2)
                 return m.evidence - penalty, m
 
             best, mode = posterior(theta, mode)
@@ -359,14 +418,18 @@ class ExactModel:
                         step[i] /= 2.5
                 if verbose:
                     print(f"sweep {sweep}: log posterior {best:.1f} "
-                          + " ".join(f"{k}={v:.3g}" for k, v in _constrain(theta).items()), flush=True)
+                          + " ".join(f"{k}={v:.3g}" for k, v in _constrain_(theta).items()), flush=True)
                 if step[free].max() < 0.06:
                     break
-            mode = self.find_mode(_constrain(theta), start=mode)
-        self.hyper, self.mode = _constrain(theta), mode
+            mode = self.find_mode(_constrain_(theta), start=mode)
+        self.hyper, self.mode = _constrain_(theta), mode
         return self
 
     # -- outputs
+
+    def _exported_effects(self, players: np.ndarray, others: np.ndarray):
+        """One try and one kicking effect per player, from draws of the fitted latents."""
+        return players[:, :self.n_try], players[:, self.n_try:], others
 
     def sample(self, n_samples: int = 500, seed: int = 42, config: ModelConfig | None = None):
         """``(RugbyModel, InferenceData)`` with draws from the Laplace posterior."""
@@ -379,14 +442,15 @@ class ExactModel:
         # if S = U'U (or LL') then U^-1 z (L'^-1 z) has covariance S^-1
         dG = sl.solve_triangular(chol, z, lower=lower, trans="T" if lower else "N")
         others = (m.others[:, None] + dG).T
-        players = (m.players[:, None] - (m.cross @ dG) / m.precision_diag[:, None]
-                   + rng.standard_normal((2 * nP, n_samples)) / np.sqrt(m.precision_diag)[:, None]).T
+        players = (m.players[:, None] - m.player_inverse @ (m.cross @ dG)
+                   + m.player_root @ rng.standard_normal((self.n_try + nP, n_samples))).T
+        try_effects, kick_effects, others = self._exported_effects(players, others)
 
         h, ones = self.hyper, np.ones((1, n_samples))
         kick = np.array([0.0, h["a_penalties"], h["a_conversions"], h["a_drop_goals"]])
         posterior = {
-            "beta_player_try_raw": players[None, :, :nP],
-            "beta_player_kick_raw": players[None, :, nP:],
+            "beta_player_try_raw": try_effects[None],
+            "beta_player_kick_raw": kick_effects[None],
             "sigma_player_try": ones * h["a_try"],
             "sigma_player_kick": ones,
             "lambda_player_try": np.ones((1, n_samples, 4)),
@@ -398,8 +462,8 @@ class ExactModel:
             "sigma_defense": ones,
             "lambda_defense": ones * h["c_defense"],
             "alpha": others[None, :, 2 * nT:2 * nT + 4],
-            "theta_position": others[None, :, 2 * nT + 4:G - 4].reshape(1, n_samples, 4, nQ),
-            "eta_home": others[None, :, G - 4:],
+            "theta_position": others[None, :, 2 * nT + 4:2 * nT + 4 + 4 * nQ].reshape(1, n_samples, 4, nQ),
+            "eta_home": others[None, :, 2 * nT + 4 + 4 * nQ:2 * nT + 8 + 4 * nQ],
         }
         model = RugbyModel(config or ModelConfig(include_defense=True, separate_kicking_effect=True))
         model._player_ids = dict(self.players)
