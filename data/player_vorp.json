@@ -1,0 +1,2002 @@
+[
+  {
+    "player": "Lucas Meret",
+    "primary_position": 10,
+    "n_matches": 51,
+    "vorp_mean": 17.311614799330616,
+    "vorp_lower": 13.919608216883793,
+    "vorp_upper": 21.113633124326473,
+    "vorp_tries_mean": -0.05699121851529751,
+    "vorp_kicking_mean": 17.368606017845913
+  },
+  {
+    "player": "Christophe Loustalot",
+    "primary_position": 9,
+    "n_matches": 40,
+    "vorp_mean": 15.794995182384733,
+    "vorp_lower": 11.2793335962726,
+    "vorp_upper": 20.926878933492887,
+    "vorp_tries_mean": -0.129999532314534,
+    "vorp_kicking_mean": 15.924994714699269
+  },
+  {
+    "player": "Joe Simmonds",
+    "primary_position": 10,
+    "n_matches": 46,
+    "vorp_mean": 14.84097559097725,
+    "vorp_lower": 12.181425221371372,
+    "vorp_upper": 17.96095420707658,
+    "vorp_tries_mean": 0.025541651520348325,
+    "vorp_kicking_mean": 14.8154339394569
+  },
+  {
+    "player": "Edgar Retiere",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 14.301776497550366,
+    "vorp_lower": 10.654616804905082,
+    "vorp_upper": 18.708424566649796,
+    "vorp_tries_mean": 0.09537721727773706,
+    "vorp_kicking_mean": 14.20639928027263
+  },
+  {
+    "player": "Paul Berges",
+    "primary_position": 10,
+    "n_matches": 16,
+    "vorp_mean": 13.778510235696844,
+    "vorp_lower": 9.664154781526559,
+    "vorp_upper": 19.251784548559623,
+    "vorp_tries_mean": 0.05388315831819889,
+    "vorp_kicking_mean": 13.724627077378646
+  },
+  {
+    "player": "Jerome Bosviel",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 13.635413977655833,
+    "vorp_lower": 10.663013878914962,
+    "vorp_upper": 16.842868017134816,
+    "vorp_tries_mean": -0.04502522757765337,
+    "vorp_kicking_mean": 13.680439205233489
+  },
+  {
+    "player": "Zack Holmes",
+    "primary_position": 10,
+    "n_matches": 25,
+    "vorp_mean": 13.451310347921343,
+    "vorp_lower": 9.524873065648446,
+    "vorp_upper": 18.117951811817047,
+    "vorp_tries_mean": -0.009909639696069646,
+    "vorp_kicking_mean": 13.461219987617413
+  },
+  {
+    "player": "Romuald Seguy",
+    "primary_position": 10,
+    "n_matches": 48,
+    "vorp_mean": 13.37486542041505,
+    "vorp_lower": 10.429921507262796,
+    "vorp_upper": 16.606960368708528,
+    "vorp_tries_mean": -0.1342795660748015,
+    "vorp_kicking_mean": 13.509144986489853
+  },
+  {
+    "player": "Sam Davies",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 13.30265093704273,
+    "vorp_lower": 10.155754148515568,
+    "vorp_upper": 16.973286198168452,
+    "vorp_tries_mean": -0.0203959559018436,
+    "vorp_kicking_mean": 13.323046892944575
+  },
+  {
+    "player": "Melvyn Jaminet",
+    "primary_position": 15,
+    "n_matches": 47,
+    "vorp_mean": 12.741794971096384,
+    "vorp_lower": 9.998016314845648,
+    "vorp_upper": 15.781676794192737,
+    "vorp_tries_mean": 0.7416771036208912,
+    "vorp_kicking_mean": 12.000117867475495
+  },
+  {
+    "player": "Camille Lopez",
+    "primary_position": 10,
+    "n_matches": 26,
+    "vorp_mean": 12.500400400232811,
+    "vorp_lower": 8.560156429132592,
+    "vorp_upper": 17.4225721258025,
+    "vorp_tries_mean": 0.13854537495544533,
+    "vorp_kicking_mean": 12.361855025277366
+  },
+  {
+    "player": "Jules Plisson",
+    "primary_position": 10,
+    "n_matches": 24,
+    "vorp_mean": 12.454156084524804,
+    "vorp_lower": 8.924353851150709,
+    "vorp_upper": 16.63362158317394,
+    "vorp_tries_mean": -0.0677058820118644,
+    "vorp_kicking_mean": 12.521861966536667
+  },
+  {
+    "player": "Enzo Selponi",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 12.341741683517618,
+    "vorp_lower": 8.111314114718724,
+    "vorp_upper": 18.02855607548451,
+    "vorp_tries_mean": 0.02101240455747206,
+    "vorp_kicking_mean": 12.320729278960147
+  },
+  {
+    "player": "Marc Palmier",
+    "primary_position": 10,
+    "n_matches": 34,
+    "vorp_mean": 12.333077572739146,
+    "vorp_lower": 9.061912480976785,
+    "vorp_upper": 16.077733471627422,
+    "vorp_tries_mean": -0.10469266170337783,
+    "vorp_kicking_mean": 12.437770234442523
+  },
+  {
+    "player": "L\u00e9o Berdeu",
+    "primary_position": 10,
+    "n_matches": 55,
+    "vorp_mean": 12.07813343704925,
+    "vorp_lower": 9.498725651636633,
+    "vorp_upper": 14.973107497069526,
+    "vorp_tries_mean": -0.0041172803553274065,
+    "vorp_kicking_mean": 12.082250717404577
+  },
+  {
+    "player": "Thomas Salles",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 11.989928968277582,
+    "vorp_lower": 8.488963128964228,
+    "vorp_upper": 16.037600196802348,
+    "vorp_tries_mean": -0.034870308379341214,
+    "vorp_kicking_mean": 12.024799276656925
+  },
+  {
+    "player": "Joris Segonds",
+    "primary_position": 10,
+    "n_matches": 66,
+    "vorp_mean": 11.69096559206675,
+    "vorp_lower": 9.374661147283645,
+    "vorp_upper": 14.063554709765723,
+    "vorp_tries_mean": -0.15210204630868407,
+    "vorp_kicking_mean": 11.843067638375436
+  },
+  {
+    "player": "Nolann le Garrec",
+    "primary_position": 9,
+    "n_matches": 50,
+    "vorp_mean": 11.259250537190377,
+    "vorp_lower": 8.752037956990046,
+    "vorp_upper": 14.042839156170869,
+    "vorp_tries_mean": 1.2674632359955313,
+    "vorp_kicking_mean": 9.991787301194847
+  },
+  {
+    "player": "Hugo Cerisier",
+    "primary_position": 10,
+    "n_matches": 49,
+    "vorp_mean": 11.243383232850217,
+    "vorp_lower": 8.455427690381349,
+    "vorp_upper": 14.677766431916842,
+    "vorp_tries_mean": -0.10495079725579345,
+    "vorp_kicking_mean": 11.34833403010601
+  },
+  {
+    "player": "Johnny McPhillips",
+    "primary_position": 10,
+    "n_matches": 17,
+    "vorp_mean": 11.2058329161597,
+    "vorp_lower": 7.8162029812963265,
+    "vorp_upper": 15.15455073666885,
+    "vorp_tries_mean": -0.04161487839080211,
+    "vorp_kicking_mean": 11.247447794550503
+  },
+  {
+    "player": "Thomas Dolhagaray",
+    "primary_position": 10,
+    "n_matches": 37,
+    "vorp_mean": 11.205467051766817,
+    "vorp_lower": 8.601033976041084,
+    "vorp_upper": 14.187776456136088,
+    "vorp_tries_mean": 0.07645033119982801,
+    "vorp_kicking_mean": 11.129016720566986
+  },
+  {
+    "player": "Leo Berdeu",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 11.008076551363759,
+    "vorp_lower": 5.95952580390412,
+    "vorp_upper": 18.24413635799625,
+    "vorp_tries_mean": 0.009473063862926958,
+    "vorp_kicking_mean": 10.998603487500832
+  },
+  {
+    "player": "Enzo Herve",
+    "primary_position": 10,
+    "n_matches": 46,
+    "vorp_mean": 10.869470704237502,
+    "vorp_lower": 8.15425543373105,
+    "vorp_upper": 13.92405318806018,
+    "vorp_tries_mean": -0.06320380011445717,
+    "vorp_kicking_mean": 10.932674504351958
+  },
+  {
+    "player": "Shaun Reynolds",
+    "primary_position": 10,
+    "n_matches": 35,
+    "vorp_mean": 10.787404185063295,
+    "vorp_lower": 8.329681078519275,
+    "vorp_upper": 13.739073152423343,
+    "vorp_tries_mean": -0.008218034741423803,
+    "vorp_kicking_mean": 10.795622219804718
+  },
+  {
+    "player": "Theo Vidal",
+    "primary_position": 10,
+    "n_matches": 11,
+    "vorp_mean": 10.76676447296188,
+    "vorp_lower": 5.967124298932131,
+    "vorp_upper": 17.74077602172855,
+    "vorp_tries_mean": -0.02495434008981946,
+    "vorp_kicking_mean": 10.791718813051702
+  },
+  {
+    "player": "Tanguy Menoret",
+    "primary_position": 10,
+    "n_matches": 9,
+    "vorp_mean": 10.758801459244241,
+    "vorp_lower": 6.178194363181439,
+    "vorp_upper": 16.60949065311621,
+    "vorp_tries_mean": 0.04350964961374863,
+    "vorp_kicking_mean": 10.715291809630493
+  },
+  {
+    "player": "Samuel Marques",
+    "primary_position": 9,
+    "n_matches": 43,
+    "vorp_mean": 10.744412929310696,
+    "vorp_lower": 8.219481336776557,
+    "vorp_upper": 13.685971311327526,
+    "vorp_tries_mean": 0.12120312512589018,
+    "vorp_kicking_mean": 10.623209804184807
+  },
+  {
+    "player": "Thibault Santoro",
+    "primary_position": 10,
+    "n_matches": 7,
+    "vorp_mean": 10.69456768993386,
+    "vorp_lower": 6.166514369586299,
+    "vorp_upper": 17.31160907293033,
+    "vorp_tries_mean": -0.023540092996439648,
+    "vorp_kicking_mean": 10.7181077829303
+  },
+  {
+    "player": "Jeremy Fernandez",
+    "primary_position": 9,
+    "n_matches": 63,
+    "vorp_mean": 10.692518765276622,
+    "vorp_lower": 8.056052469721765,
+    "vorp_upper": 14.009282724266443,
+    "vorp_tries_mean": 0.09826825732409811,
+    "vorp_kicking_mean": 10.594250507952525
+  },
+  {
+    "player": "Willie du Plessis",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 10.647940833236051,
+    "vorp_lower": 8.260282297390917,
+    "vorp_upper": 13.612906088982577,
+    "vorp_tries_mean": -0.11345808587782462,
+    "vorp_kicking_mean": 10.761398919113875
+  },
+  {
+    "player": "Alin Conache",
+    "primary_position": 9,
+    "n_matches": 9,
+    "vorp_mean": 10.581992388826732,
+    "vorp_lower": 6.170021809280757,
+    "vorp_upper": 16.62309824016166,
+    "vorp_tries_mean": -0.01699008048201618,
+    "vorp_kicking_mean": 10.59898246930875
+  },
+  {
+    "player": "Domingo Miotti",
+    "primary_position": 10,
+    "n_matches": 38,
+    "vorp_mean": 10.486919245184845,
+    "vorp_lower": 8.38806441571967,
+    "vorp_upper": 12.972950914559922,
+    "vorp_tries_mean": 0.01512141270900171,
+    "vorp_kicking_mean": 10.471797832475842
+  },
+  {
+    "player": "Axel Desperes",
+    "primary_position": 10,
+    "n_matches": 67,
+    "vorp_mean": 10.335259399581911,
+    "vorp_lower": 8.35801716276159,
+    "vorp_upper": 12.746972957650064,
+    "vorp_tries_mean": -0.0073451109022863535,
+    "vorp_kicking_mean": 10.3426045104842
+  },
+  {
+    "player": "Hugo Reus",
+    "primary_position": 10,
+    "n_matches": 47,
+    "vorp_mean": 10.324157008168843,
+    "vorp_lower": 7.557488125998156,
+    "vorp_upper": 13.499218221966105,
+    "vorp_tries_mean": 0.03531490090029623,
+    "vorp_kicking_mean": 10.288842107268545
+  },
+  {
+    "player": "Ben Botica",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 10.286159826572112,
+    "vorp_lower": 7.931221378702299,
+    "vorp_upper": 13.044803862479846,
+    "vorp_tries_mean": 0.18964956531899374,
+    "vorp_kicking_mean": 10.096510261253119
+  },
+  {
+    "player": "Jamie Shillcock",
+    "primary_position": 10,
+    "n_matches": 44,
+    "vorp_mean": 10.154513133923762,
+    "vorp_lower": 7.939782095110766,
+    "vorp_upper": 12.977177085354308,
+    "vorp_tries_mean": -0.09354834174108453,
+    "vorp_kicking_mean": 10.248061475664848
+  },
+  {
+    "player": "Yohan le Bourhis",
+    "primary_position": 10,
+    "n_matches": 24,
+    "vorp_mean": 10.054078586723234,
+    "vorp_lower": 7.105089951136516,
+    "vorp_upper": 13.747072998155309,
+    "vorp_tries_mean": -0.04976646306670171,
+    "vorp_kicking_mean": 10.103845049789935
+  },
+  {
+    "player": "Romain Riguet",
+    "primary_position": 10,
+    "n_matches": 11,
+    "vorp_mean": 10.015571089023785,
+    "vorp_lower": 5.450065327916421,
+    "vorp_upper": 16.13594839169878,
+    "vorp_tries_mean": -0.04731911243408998,
+    "vorp_kicking_mean": 10.062890201457876
+  },
+  {
+    "player": "Zack Henry",
+    "primary_position": 10,
+    "n_matches": 34,
+    "vorp_mean": 9.987296901858437,
+    "vorp_lower": 7.416054943574314,
+    "vorp_upper": 12.998528716169327,
+    "vorp_tries_mean": -0.10413859828990925,
+    "vorp_kicking_mean": 10.091435500148346
+  },
+  {
+    "player": "Joaquin de la Vega Mendia",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 9.950898442923208,
+    "vorp_lower": 7.044655304560459,
+    "vorp_upper": 13.504339503038139,
+    "vorp_tries_mean": 0.11042611622442623,
+    "vorp_kicking_mean": 9.840472326698782
+  },
+  {
+    "player": "Justin Bouraux",
+    "primary_position": 10,
+    "n_matches": 44,
+    "vorp_mean": 9.848973322658502,
+    "vorp_lower": 7.6312461136899845,
+    "vorp_upper": 12.27040690740697,
+    "vorp_tries_mean": 0.1912505796858705,
+    "vorp_kicking_mean": 9.65772274297263
+  },
+  {
+    "player": "Louis Carbonel",
+    "primary_position": 10,
+    "n_matches": 55,
+    "vorp_mean": 9.764306486551733,
+    "vorp_lower": 7.9213521304954195,
+    "vorp_upper": 11.788733626926364,
+    "vorp_tries_mean": -0.02655751024535329,
+    "vorp_kicking_mean": 9.790863996797086
+  },
+  {
+    "player": "Ugo Seunes",
+    "primary_position": 10,
+    "n_matches": 51,
+    "vorp_mean": 9.721826915514287,
+    "vorp_lower": 7.511848475544941,
+    "vorp_upper": 12.285328627584057,
+    "vorp_tries_mean": 0.032248006294346994,
+    "vorp_kicking_mean": 9.689578909219941
+  },
+  {
+    "player": "Thomas Fortunel",
+    "primary_position": 10,
+    "n_matches": 36,
+    "vorp_mean": 9.676000317960296,
+    "vorp_lower": 7.068548806911016,
+    "vorp_upper": 12.853116860984384,
+    "vorp_tries_mean": -0.013772286687742831,
+    "vorp_kicking_mean": 9.68977260464804
+  },
+  {
+    "player": "Manu Vunipola",
+    "primary_position": 10,
+    "n_matches": 15,
+    "vorp_mean": 9.578674178122826,
+    "vorp_lower": 6.313616111276259,
+    "vorp_upper": 13.302907881765918,
+    "vorp_tries_mean": -0.05656767384939679,
+    "vorp_kicking_mean": 9.635241851972223
+  },
+  {
+    "player": "Valentin Delpy",
+    "primary_position": 10,
+    "n_matches": 34,
+    "vorp_mean": 9.478021317155806,
+    "vorp_lower": 7.375026934528035,
+    "vorp_upper": 11.898740678657239,
+    "vorp_tries_mean": -0.054283872337695785,
+    "vorp_kicking_mean": 9.532305189493501
+  },
+  {
+    "player": "Craig Willis",
+    "primary_position": 10,
+    "n_matches": 26,
+    "vorp_mean": 9.339789443381447,
+    "vorp_lower": 7.118530190981126,
+    "vorp_upper": 12.07919810467686,
+    "vorp_tries_mean": -0.09386935942377535,
+    "vorp_kicking_mean": 9.43365880280522
+  },
+  {
+    "player": "Ben Urdapilleta",
+    "primary_position": 10,
+    "n_matches": 43,
+    "vorp_mean": 9.192015586801638,
+    "vorp_lower": 7.101952832136305,
+    "vorp_upper": 11.584844286454798,
+    "vorp_tries_mean": -0.1029861902076829,
+    "vorp_kicking_mean": 9.29500177700932
+  },
+  {
+    "player": "Chris Smith",
+    "primary_position": 10,
+    "n_matches": 48,
+    "vorp_mean": 8.927382836979476,
+    "vorp_lower": 7.0771050473334425,
+    "vorp_upper": 11.041149909419412,
+    "vorp_tries_mean": -0.08520565751294455,
+    "vorp_kicking_mean": 9.01258849449242
+  },
+  {
+    "player": "Maxime Lafage",
+    "primary_position": 10,
+    "n_matches": 49,
+    "vorp_mean": 8.904235813959968,
+    "vorp_lower": 7.1392883304426356,
+    "vorp_upper": 10.877863153522238,
+    "vorp_tries_mean": -0.10918715178815401,
+    "vorp_kicking_mean": 9.013422965748122
+  },
+  {
+    "player": "Corentin Glenat",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 8.759895278603302,
+    "vorp_lower": 5.709580244891255,
+    "vorp_upper": 12.462542450261218,
+    "vorp_tries_mean": -0.04231771510248271,
+    "vorp_kicking_mean": 8.802212993705785
+  },
+  {
+    "player": "Jules Soulan",
+    "primary_position": 10,
+    "n_matches": 30,
+    "vorp_mean": 8.652874650476557,
+    "vorp_lower": 6.030257857487798,
+    "vorp_upper": 11.986927643339785,
+    "vorp_tries_mean": 0.05377741243025243,
+    "vorp_kicking_mean": 8.599097238046303
+  },
+  {
+    "player": "Kyohei Yamasawa",
+    "primary_position": 10,
+    "n_matches": 22,
+    "vorp_mean": 8.644073853845118,
+    "vorp_lower": 6.5987355391177385,
+    "vorp_upper": 11.056063366816455,
+    "vorp_tries_mean": 0.15746712696425044,
+    "vorp_kicking_mean": 8.486606726880868
+  },
+  {
+    "player": "Curwin Bosch",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 8.546950674076736,
+    "vorp_lower": 6.641351213666459,
+    "vorp_upper": 10.798721410738512,
+    "vorp_tries_mean": 0.029883260544222367,
+    "vorp_kicking_mean": 8.517067413532514
+  },
+  {
+    "player": "Tedo Abzhandadze",
+    "primary_position": 10,
+    "n_matches": 43,
+    "vorp_mean": 8.506684593510947,
+    "vorp_lower": 6.316231901778235,
+    "vorp_upper": 11.127524691291235,
+    "vorp_tries_mean": 0.0055211681860058,
+    "vorp_kicking_mean": 8.50116342532494
+  },
+  {
+    "player": "Louis le Brun",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 8.181176025458043,
+    "vorp_lower": 6.058303448503803,
+    "vorp_upper": 10.72517183724253,
+    "vorp_tries_mean": 0.03294184719148197,
+    "vorp_kicking_mean": 8.148234178266561
+  },
+  {
+    "player": "Antoine Gibert",
+    "primary_position": 10,
+    "n_matches": 68,
+    "vorp_mean": 8.166627087319991,
+    "vorp_lower": 6.282314855792873,
+    "vorp_upper": 10.33131937030944,
+    "vorp_tries_mean": 0.04203360331324292,
+    "vorp_kicking_mean": 8.12459348400675
+  },
+  {
+    "player": "Luka Matkava",
+    "primary_position": 10,
+    "n_matches": 33,
+    "vorp_mean": 8.163617379002233,
+    "vorp_lower": 6.164518103798314,
+    "vorp_upper": 10.550258006905528,
+    "vorp_tries_mean": 0.04121764156551413,
+    "vorp_kicking_mean": 8.122399737436718
+  },
+  {
+    "player": "Anselme Cellier",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 8.031203929750399,
+    "vorp_lower": 2.21703705698786,
+    "vorp_upper": 18.332076058516716,
+    "vorp_tries_mean": 0.010510454393370316,
+    "vorp_kicking_mean": 8.020693475357028
+  },
+  {
+    "player": "Pierre Popelin",
+    "primary_position": 10,
+    "n_matches": 30,
+    "vorp_mean": 7.955867521704556,
+    "vorp_lower": 5.6129480813791375,
+    "vorp_upper": 10.94853239027729,
+    "vorp_tries_mean": -0.017591670898990677,
+    "vorp_kicking_mean": 7.9734591926035465
+  },
+  {
+    "player": "Bernard Foley",
+    "primary_position": 10,
+    "n_matches": 38,
+    "vorp_mean": 7.930879858668986,
+    "vorp_lower": 6.241828002354403,
+    "vorp_upper": 9.760278144344921,
+    "vorp_tries_mean": 0.03820732555270651,
+    "vorp_kicking_mean": 7.89267253311628
+  },
+  {
+    "player": "Jurie Matthee",
+    "primary_position": 10,
+    "n_matches": 31,
+    "vorp_mean": 7.8210353958663745,
+    "vorp_lower": 5.7696805644030995,
+    "vorp_upper": 10.476720402917621,
+    "vorp_tries_mean": -0.00735963113491549,
+    "vorp_kicking_mean": 7.828395027001291
+  },
+  {
+    "player": "Theo Giral",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 7.814198313513887,
+    "vorp_lower": 5.452184897481196,
+    "vorp_upper": 10.532007580321597,
+    "vorp_tries_mean": 0.05130177733110061,
+    "vorp_kicking_mean": 7.762896536182787
+  },
+  {
+    "player": "Jacob Umaga",
+    "primary_position": 10,
+    "n_matches": 48,
+    "vorp_mean": 7.776337897932117,
+    "vorp_lower": 6.113665170800418,
+    "vorp_upper": 9.729599558796915,
+    "vorp_tries_mean": 0.3081976309036439,
+    "vorp_kicking_mean": 7.468140267028473
+  },
+  {
+    "player": "Harry Plummer",
+    "primary_position": 10,
+    "n_matches": 65,
+    "vorp_mean": 7.751863033301909,
+    "vorp_lower": 6.301865470946029,
+    "vorp_upper": 9.502997272806693,
+    "vorp_tries_mean": 0.08643281032485971,
+    "vorp_kicking_mean": 7.665430222977048
+  },
+  {
+    "player": "Stuart Hogg",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 7.748952771115539,
+    "vorp_lower": 5.567095934047089,
+    "vorp_upper": 10.258409959339755,
+    "vorp_tries_mean": 0.12243811390988264,
+    "vorp_kicking_mean": 7.6265146572056555
+  },
+  {
+    "player": "Thomas Vincent",
+    "primary_position": 10,
+    "n_matches": 35,
+    "vorp_mean": 7.59688449453857,
+    "vorp_lower": 5.2678802004732,
+    "vorp_upper": 10.620279610742399,
+    "vorp_tries_mean": -0.05351630466370537,
+    "vorp_kicking_mean": 7.650400799202275
+  },
+  {
+    "player": "Kade Wolhuter",
+    "primary_position": 10,
+    "n_matches": 9,
+    "vorp_mean": 7.507596175216649,
+    "vorp_lower": 4.403289542117179,
+    "vorp_upper": 11.245291913842152,
+    "vorp_tries_mean": 0.030202498142422294,
+    "vorp_kicking_mean": 7.477393677074226
+  },
+  {
+    "player": "Sacha Feinberg-Mngomezulu",
+    "primary_position": 10,
+    "n_matches": 55,
+    "vorp_mean": 7.503429825928179,
+    "vorp_lower": 6.097865234742533,
+    "vorp_upper": 9.198131503588277,
+    "vorp_tries_mean": 0.7495361128023527,
+    "vorp_kicking_mean": 6.753893713125826
+  },
+  {
+    "player": "Harry Bazalgette",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 7.388024723794835,
+    "vorp_lower": 5.7511232053884,
+    "vorp_upper": 9.405677943955101,
+    "vorp_tries_mean": -0.13634352609634612,
+    "vorp_kicking_mean": 7.524368249891182
+  },
+  {
+    "player": "JAMES GRAYSON",
+    "primary_position": 10,
+    "n_matches": 35,
+    "vorp_mean": 7.331875260354545,
+    "vorp_lower": 5.090684792049244,
+    "vorp_upper": 10.078301141455693,
+    "vorp_tries_mean": -0.0028374751059547162,
+    "vorp_kicking_mean": 7.3347127354605
+  },
+  {
+    "player": "Otere Black",
+    "primary_position": 10,
+    "n_matches": 38,
+    "vorp_mean": 7.293931245993203,
+    "vorp_lower": 5.36923489743921,
+    "vorp_upper": 9.468745231133104,
+    "vorp_tries_mean": -0.08719436416078094,
+    "vorp_kicking_mean": 7.381125610153984
+  },
+  {
+    "player": "Flavio Asquini",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 7.160761240377256,
+    "vorp_lower": 3.9521926269814585,
+    "vorp_upper": 11.481561111917719,
+    "vorp_tries_mean": 0.005322983135201096,
+    "vorp_kicking_mean": 7.155438257242056
+  },
+  {
+    "player": "Franck Pourteau",
+    "primary_position": 21,
+    "n_matches": 28,
+    "vorp_mean": 7.155927108491597,
+    "vorp_lower": 5.142278238197167,
+    "vorp_upper": 9.570355807578489,
+    "vorp_tries_mean": -0.20003631169154015,
+    "vorp_kicking_mean": 7.355963420183138
+  },
+  {
+    "player": "Ichigo Nakakusu",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 7.07664107064067,
+    "vorp_lower": 5.505158819819202,
+    "vorp_upper": 8.969515268178453,
+    "vorp_tries_mean": 0.25191940183000544,
+    "vorp_kicking_mean": 6.824721668810664
+  },
+  {
+    "player": "Handre Pollard",
+    "primary_position": 10,
+    "n_matches": 45,
+    "vorp_mean": 7.061931267565995,
+    "vorp_lower": 5.536202515336403,
+    "vorp_upper": 8.673001747593553,
+    "vorp_tries_mean": -0.013639071327042156,
+    "vorp_kicking_mean": 7.075570338893038
+  },
+  {
+    "player": "Sam Morley",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 6.976072414836008,
+    "vorp_lower": 3.6858080379504647,
+    "vorp_upper": 11.39824100479267,
+    "vorp_tries_mean": -0.005607722039068225,
+    "vorp_kicking_mean": 6.9816801368750765
+  },
+  {
+    "player": "Mathis Viard",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 6.959724245470458,
+    "vorp_lower": 3.3657459588136653,
+    "vorp_upper": 11.683027408100443,
+    "vorp_tries_mean": -0.026574404537063407,
+    "vorp_kicking_mean": 6.98629865000752
+  },
+  {
+    "player": "Antoine Hastoy",
+    "primary_position": 10,
+    "n_matches": 67,
+    "vorp_mean": 6.889862316211741,
+    "vorp_lower": 5.415124995335243,
+    "vorp_upper": 8.580346569230159,
+    "vorp_tries_mean": 0.008066056072365057,
+    "vorp_kicking_mean": 6.881796260139375
+  },
+  {
+    "player": "Bryn Gatland",
+    "primary_position": 10,
+    "n_matches": 35,
+    "vorp_mean": 6.652939666347043,
+    "vorp_lower": 5.179965267910417,
+    "vorp_upper": 8.428001407954412,
+    "vorp_tries_mean": 0.06320561205030349,
+    "vorp_kicking_mean": 6.5897340542967395
+  },
+  {
+    "player": "Ioan Lloyd",
+    "primary_position": 10,
+    "n_matches": 48,
+    "vorp_mean": 6.6134082052267855,
+    "vorp_lower": 4.844673380408574,
+    "vorp_upper": 8.682639360218525,
+    "vorp_tries_mean": -0.12692192110049388,
+    "vorp_kicking_mean": 6.7403301263272795
+  },
+  {
+    "player": "Johan Goosen",
+    "primary_position": 10,
+    "n_matches": 12,
+    "vorp_mean": 6.607785783033305,
+    "vorp_lower": 4.237715752410012,
+    "vorp_upper": 9.66068372687331,
+    "vorp_tries_mean": -0.022204292488603835,
+    "vorp_kicking_mean": 6.62999007552191
+  },
+  {
+    "player": "Finn Keylock",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 6.594331759792627,
+    "vorp_lower": 4.20697901521046,
+    "vorp_upper": 9.79580801699609,
+    "vorp_tries_mean": 0.0009423869243137637,
+    "vorp_kicking_mean": 6.593389372868313
+  },
+  {
+    "player": "Hikaru Tamura",
+    "primary_position": 10,
+    "n_matches": 30,
+    "vorp_mean": 6.458802357017565,
+    "vorp_lower": 4.7419592968761535,
+    "vorp_upper": 8.782626519303626,
+    "vorp_tries_mean": 0.05611669566879069,
+    "vorp_kicking_mean": 6.402685661348775
+  },
+  {
+    "player": "Anthony Belleau",
+    "primary_position": 10,
+    "n_matches": 44,
+    "vorp_mean": 6.419055832289427,
+    "vorp_lower": 4.8600367502785495,
+    "vorp_upper": 8.27103871042613,
+    "vorp_tries_mean": 0.09231133657183314,
+    "vorp_kicking_mean": 6.326744495717592
+  },
+  {
+    "player": "Jake Strachan",
+    "primary_position": 10,
+    "n_matches": 45,
+    "vorp_mean": 6.360711745138073,
+    "vorp_lower": 4.6231281687750085,
+    "vorp_upper": 8.458640710605996,
+    "vorp_tries_mean": -0.03450054170028781,
+    "vorp_kicking_mean": 6.395212286838361
+  },
+  {
+    "player": "Louis Foursans-Bourdette",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 6.347764234060595,
+    "vorp_lower": 4.120178230733128,
+    "vorp_upper": 9.118299422483425,
+    "vorp_tries_mean": -0.06956209910707445,
+    "vorp_kicking_mean": 6.417326333167668
+  },
+  {
+    "player": "Harry Byrne",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 6.324232736618901,
+    "vorp_lower": 4.66244349815766,
+    "vorp_upper": 8.324022412686471,
+    "vorp_tries_mean": -0.04289456611339348,
+    "vorp_kicking_mean": 6.367127302732295
+  },
+  {
+    "player": "Lloyd Evans",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 6.241408665444803,
+    "vorp_lower": 3.564603755953606,
+    "vorp_upper": 9.578268346375761,
+    "vorp_tries_mean": 0.016263020786563633,
+    "vorp_kicking_mean": 6.22514564465824
+  },
+  {
+    "player": "Charlie O'Shea",
+    "primary_position": 10,
+    "n_matches": 7,
+    "vorp_mean": 6.2096083167019955,
+    "vorp_lower": 2.680366298381711,
+    "vorp_upper": 11.107984131792156,
+    "vorp_tries_mean": 0.11635503705118612,
+    "vorp_kicking_mean": 6.093253279650809
+  },
+  {
+    "player": "Tommaso Allan",
+    "primary_position": 15,
+    "n_matches": 56,
+    "vorp_mean": 6.201585230312255,
+    "vorp_lower": 4.735715588881809,
+    "vorp_upper": 7.898364333080796,
+    "vorp_tries_mean": 0.04145419497231016,
+    "vorp_kicking_mean": 6.160131035339945
+  },
+  {
+    "player": "Owen Farrell",
+    "primary_position": 10,
+    "n_matches": 45,
+    "vorp_mean": 6.163406388223148,
+    "vorp_lower": 4.585146507397514,
+    "vorp_upper": 8.063458195183228,
+    "vorp_tries_mean": -0.1318032498183501,
+    "vorp_kicking_mean": 6.295209638041497
+  },
+  {
+    "player": "Takuya Yamasawa",
+    "primary_position": 10,
+    "n_matches": 31,
+    "vorp_mean": 6.157278326030239,
+    "vorp_lower": 4.433764966966771,
+    "vorp_upper": 8.101026776678088,
+    "vorp_tries_mean": 0.06109882587190725,
+    "vorp_kicking_mean": 6.096179500158332
+  },
+  {
+    "player": "Giacomo da Re",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 6.097201619954534,
+    "vorp_lower": 4.353103150884045,
+    "vorp_upper": 8.211127109368526,
+    "vorp_tries_mean": -0.04676274007014806,
+    "vorp_kicking_mean": 6.143964360024682
+  },
+  {
+    "player": "Mat\u00e9o Garcia",
+    "primary_position": 10,
+    "n_matches": 28,
+    "vorp_mean": 6.06599606345989,
+    "vorp_lower": 3.9401457227518346,
+    "vorp_upper": 8.610266185227555,
+    "vorp_tries_mean": -0.049680738858963305,
+    "vorp_kicking_mean": 6.115676802318855
+  },
+  {
+    "player": "Rikiya Matsuda",
+    "primary_position": 10,
+    "n_matches": 29,
+    "vorp_mean": 6.033252576939022,
+    "vorp_lower": 4.524034024628485,
+    "vorp_upper": 7.826731881238301,
+    "vorp_tries_mean": -0.017354275449808894,
+    "vorp_kicking_mean": 6.050606852388832
+  },
+  {
+    "player": "Antoine Aucagne",
+    "primary_position": 15,
+    "n_matches": 36,
+    "vorp_mean": 5.918176102198182,
+    "vorp_lower": 4.302349601079845,
+    "vorp_upper": 7.684550673832753,
+    "vorp_tries_mean": 0.002717216700788144,
+    "vorp_kicking_mean": 5.915458885497394
+  },
+  {
+    "player": "Lloyd Hayes",
+    "primary_position": 13,
+    "n_matches": 5,
+    "vorp_mean": 5.819018593786504,
+    "vorp_lower": 2.5339548861374532,
+    "vorp_upper": 10.837108531659393,
+    "vorp_tries_mean": 0.039306314495133436,
+    "vorp_kicking_mean": 5.77971227929137
+  },
+  {
+    "player": "Billy Searle",
+    "primary_position": 10,
+    "n_matches": 51,
+    "vorp_mean": 5.813605993348139,
+    "vorp_lower": 4.56571203629848,
+    "vorp_upper": 7.207130590745762,
+    "vorp_tries_mean": 0.07964545793320338,
+    "vorp_kicking_mean": 5.733960535414935
+  },
+  {
+    "player": "Ihaia West",
+    "primary_position": 10,
+    "n_matches": 46,
+    "vorp_mean": 5.801046517000842,
+    "vorp_lower": 4.0159150133028225,
+    "vorp_upper": 7.865327569469049,
+    "vorp_tries_mean": 0.004648623723080864,
+    "vorp_kicking_mean": 5.796397893277761
+  },
+  {
+    "player": "James Grayson",
+    "primary_position": 10,
+    "n_matches": 9,
+    "vorp_mean": 5.784675951471727,
+    "vorp_lower": 3.43637602267356,
+    "vorp_upper": 8.920920758137752,
+    "vorp_tries_mean": -0.022247916452719684,
+    "vorp_kicking_mean": 5.806923867924446
+  },
+  {
+    "player": "Yu Tamura",
+    "primary_position": 10,
+    "n_matches": 38,
+    "vorp_mean": 5.744018846446192,
+    "vorp_lower": 4.4182850242511975,
+    "vorp_upper": 7.224454112764045,
+    "vorp_tries_mean": -0.05930145772253148,
+    "vorp_kicking_mean": 5.803320304168723
+  },
+  {
+    "player": "Jordan Hendrikse",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 5.698974085213722,
+    "vorp_lower": 4.2050128749001505,
+    "vorp_upper": 7.32871955217796,
+    "vorp_tries_mean": -0.11016978592821627,
+    "vorp_kicking_mean": 5.809143871141939
+  },
+  {
+    "player": "Marcus Smith",
+    "primary_position": 10,
+    "n_matches": 73,
+    "vorp_mean": 5.574689359305475,
+    "vorp_lower": 4.447553925606788,
+    "vorp_upper": 6.794232849808629,
+    "vorp_tries_mean": 0.33057072298656603,
+    "vorp_kicking_mean": 5.24411863631891
+  },
+  {
+    "player": "Jean Cotarmanac'h",
+    "primary_position": 10,
+    "n_matches": 19,
+    "vorp_mean": 5.477206218801135,
+    "vorp_lower": 3.38770586909086,
+    "vorp_upper": 7.999473378265054,
+    "vorp_tries_mean": -0.047636906492845923,
+    "vorp_kicking_mean": 5.524843125293981
+  },
+  {
+    "player": "Romain Trouilloud",
+    "primary_position": 12,
+    "n_matches": 29,
+    "vorp_mean": 5.45909618771749,
+    "vorp_lower": 3.9546695643745093,
+    "vorp_upper": 7.435574776437132,
+    "vorp_tries_mean": 0.0513424040833547,
+    "vorp_kicking_mean": 5.407753783634135
+  },
+  {
+    "player": "Dachi Papunashvili",
+    "primary_position": 15,
+    "n_matches": 32,
+    "vorp_mean": 5.450610925946532,
+    "vorp_lower": 3.715925329928187,
+    "vorp_upper": 7.667696272033045,
+    "vorp_tries_mean": 0.0852103670687769,
+    "vorp_kicking_mean": 5.365400558877756
+  },
+  {
+    "player": "Sam Gilbert",
+    "primary_position": 15,
+    "n_matches": 59,
+    "vorp_mean": 5.40819226749709,
+    "vorp_lower": 4.047573155519565,
+    "vorp_upper": 7.0852706520614115,
+    "vorp_tries_mean": 0.11688785268412119,
+    "vorp_kicking_mean": 5.291304414812969
+  },
+  {
+    "player": "Joey Carbery",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 5.248401333325374,
+    "vorp_lower": 3.7734062086430207,
+    "vorp_upper": 6.887438404754643,
+    "vorp_tries_mean": -0.05032850536826155,
+    "vorp_kicking_mean": 5.298729838693635
+  },
+  {
+    "player": "Russell Bennett",
+    "primary_position": 10,
+    "n_matches": 26,
+    "vorp_mean": 5.219077227657072,
+    "vorp_lower": 3.7063049326687625,
+    "vorp_upper": 7.186799539595694,
+    "vorp_tries_mean": 0.0003584397547188235,
+    "vorp_kicking_mean": 5.218718787902353
+  },
+  {
+    "player": "Gwyn Parks",
+    "primary_position": 10,
+    "n_matches": 24,
+    "vorp_mean": 5.217455137353055,
+    "vorp_lower": 3.7646031025637137,
+    "vorp_upper": 6.819841093732639,
+    "vorp_tries_mean": -0.0919268425660556,
+    "vorp_kicking_mean": 5.309381979919111
+  },
+  {
+    "player": "Will Maisey",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 5.194910234456222,
+    "vorp_lower": 3.988524564468355,
+    "vorp_upper": 6.5125079179889145,
+    "vorp_tries_mean": 0.06980058669516198,
+    "vorp_kicking_mean": 5.125109647761059
+  },
+  {
+    "player": "George Ford",
+    "primary_position": 10,
+    "n_matches": 64,
+    "vorp_mean": 5.154714147171872,
+    "vorp_lower": 4.080496038348873,
+    "vorp_upper": 6.261978406382255,
+    "vorp_tries_mean": -0.1398343364871263,
+    "vorp_kicking_mean": 5.294548483658999
+  },
+  {
+    "player": "Tommy Mathews",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 5.128330069179705,
+    "vorp_lower": 3.7860953872057093,
+    "vorp_upper": 6.725502477237055,
+    "vorp_tries_mean": -0.08204875374612958,
+    "vorp_kicking_mean": 5.210378822925834
+  },
+  {
+    "player": "Gianni Lombard",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 5.056170170948762,
+    "vorp_lower": 3.1604667121280112,
+    "vorp_upper": 7.5342543197241705,
+    "vorp_tries_mean": 0.07057055781832586,
+    "vorp_kicking_mean": 4.985599613130436
+  },
+  {
+    "player": "Kakeru Okumura",
+    "primary_position": 10,
+    "n_matches": 28,
+    "vorp_mean": 5.003182344027601,
+    "vorp_lower": 3.4498630420004406,
+    "vorp_upper": 7.08818547861528,
+    "vorp_tries_mean": 0.1463538335586448,
+    "vorp_kicking_mean": 4.856828510468957
+  },
+  {
+    "player": "Diego Jurd",
+    "primary_position": 10,
+    "n_matches": 15,
+    "vorp_mean": 5.002847118583222,
+    "vorp_lower": 2.4698009108897248,
+    "vorp_upper": 8.40027177094804,
+    "vorp_tries_mean": -0.03659119651976144,
+    "vorp_kicking_mean": 5.039438315102983
+  },
+  {
+    "player": "Josh Thomas",
+    "primary_position": 10,
+    "n_matches": 19,
+    "vorp_mean": 4.927700692319514,
+    "vorp_lower": 3.31856222088694,
+    "vorp_upper": 6.782770690614259,
+    "vorp_tries_mean": 0.06395532617997597,
+    "vorp_kicking_mean": 4.863745366139537
+  },
+  {
+    "player": "Vusi Moyo",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 4.875548241457344,
+    "vorp_lower": 2.109582377091584,
+    "vorp_upper": 8.75071030569976,
+    "vorp_tries_mean": 0.04790668327972178,
+    "vorp_kicking_mean": 4.827641558177623
+  },
+  {
+    "player": "Ross Thompson",
+    "primary_position": 10,
+    "n_matches": 51,
+    "vorp_mean": 4.807062202916981,
+    "vorp_lower": 3.63044568665293,
+    "vorp_upper": 6.232969829075778,
+    "vorp_tries_mean": 0.0380495323258425,
+    "vorp_kicking_mean": 4.769012670591139
+  },
+  {
+    "player": "Giovanni Montemauri",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 4.783200251637018,
+    "vorp_lower": 3.130124768413213,
+    "vorp_upper": 6.848722241185685,
+    "vorp_tries_mean": -0.09712350749713551,
+    "vorp_kicking_mean": 4.8803237591341535
+  },
+  {
+    "player": "Sam Francis",
+    "primary_position": 10,
+    "n_matches": 9,
+    "vorp_mean": 4.780526225345921,
+    "vorp_lower": 2.0175605834722052,
+    "vorp_upper": 9.051656223240824,
+    "vorp_tries_mean": 0.03943265793288163,
+    "vorp_kicking_mean": 4.741093567413038
+  },
+  {
+    "player": "Joseph Laharrague",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 4.719617192505666,
+    "vorp_lower": 2.493757008650245,
+    "vorp_upper": 7.572408362553108,
+    "vorp_tries_mean": 0.12788501137666003,
+    "vorp_kicking_mean": 4.5917321811290055
+  },
+  {
+    "player": "Leo Coly",
+    "primary_position": 9,
+    "n_matches": 54,
+    "vorp_mean": 4.606077140149194,
+    "vorp_lower": 3.2923787622371234,
+    "vorp_upper": 6.254146481295456,
+    "vorp_tries_mean": 0.06645614801829325,
+    "vorp_kicking_mean": 4.539620992130901
+  },
+  {
+    "player": "Handr\u00e9 Pollard",
+    "primary_position": 10,
+    "n_matches": 17,
+    "vorp_mean": 4.568796025913776,
+    "vorp_lower": 2.606103683791666,
+    "vorp_upper": 7.001477109692718,
+    "vorp_tries_mean": 0.0047370429559060205,
+    "vorp_kicking_mean": 4.564058982957871
+  },
+  {
+    "player": "Nathan Chamberlain",
+    "primary_position": 10,
+    "n_matches": 25,
+    "vorp_mean": 4.565316111861415,
+    "vorp_lower": 3.289546360747616,
+    "vorp_upper": 6.242230603882557,
+    "vorp_tries_mean": -0.07008237321745538,
+    "vorp_kicking_mean": 4.635398485078871
+  },
+  {
+    "player": "Ben Coen",
+    "primary_position": 10,
+    "n_matches": 6,
+    "vorp_mean": 4.536069815769109,
+    "vorp_lower": 1.5305761399759121,
+    "vorp_upper": 8.965221875805105,
+    "vorp_tries_mean": -0.008573106166057548,
+    "vorp_kicking_mean": 4.544642921935167
+  },
+  {
+    "player": "Iban Laclau",
+    "primary_position": 21,
+    "n_matches": 27,
+    "vorp_mean": 4.47330838707915,
+    "vorp_lower": 2.9246920983014806,
+    "vorp_upper": 6.535448517444195,
+    "vorp_tries_mean": -0.11863488106662859,
+    "vorp_kicking_mean": 4.591943268145779
+  },
+  {
+    "player": "Brett Connon",
+    "primary_position": 10,
+    "n_matches": 44,
+    "vorp_mean": 4.424028112249469,
+    "vorp_lower": 3.1627189271120266,
+    "vorp_upper": 5.989163477853436,
+    "vorp_tries_mean": -0.15097272304009815,
+    "vorp_kicking_mean": 4.575000835289567
+  },
+  {
+    "player": "Thomas Ramos",
+    "primary_position": 15,
+    "n_matches": 70,
+    "vorp_mean": 4.4161998396942455,
+    "vorp_lower": 3.4699874345719537,
+    "vorp_upper": 5.471296033297725,
+    "vorp_tries_mean": -0.10143501102796369,
+    "vorp_kicking_mean": 4.517634850722209
+  },
+  {
+    "player": "John Cooney",
+    "primary_position": 9,
+    "n_matches": 36,
+    "vorp_mean": 4.414164438819181,
+    "vorp_lower": 2.9613657542137917,
+    "vorp_upper": 6.0301029575167435,
+    "vorp_tries_mean": 0.16100294021410644,
+    "vorp_kicking_mean": 4.253161498605076
+  },
+  {
+    "player": "Gonzalo Vinuesa",
+    "primary_position": 10,
+    "n_matches": 9,
+    "vorp_mean": 4.367922452035893,
+    "vorp_lower": 1.9558108817935704,
+    "vorp_upper": 7.590233041651311,
+    "vorp_tries_mean": 0.030545687821539085,
+    "vorp_kicking_mean": 4.337376764214354
+  },
+  {
+    "player": "Martin Roger Farias",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 4.352325158779209,
+    "vorp_lower": 2.1946630247467964,
+    "vorp_upper": 7.203598128867395,
+    "vorp_tries_mean": -0.049955003888465854,
+    "vorp_kicking_mean": 4.402280162667676
+  },
+  {
+    "player": "Seungsin Lee",
+    "primary_position": 10,
+    "n_matches": 37,
+    "vorp_mean": 4.3493383635631675,
+    "vorp_lower": 3.1171192072814464,
+    "vorp_upper": 5.838833678243543,
+    "vorp_tries_mean": 0.054058835458085715,
+    "vorp_kicking_mean": 4.295279528105082
+  },
+  {
+    "player": "George Barton",
+    "primary_position": 15,
+    "n_matches": 35,
+    "vorp_mean": 4.331655876567382,
+    "vorp_lower": 3.019185881007543,
+    "vorp_upper": 5.897764821834807,
+    "vorp_tries_mean": 0.04649149717075785,
+    "vorp_kicking_mean": 4.285164379396624
+  },
+  {
+    "player": "Will Reed",
+    "primary_position": 10,
+    "n_matches": 43,
+    "vorp_mean": 4.273288112996016,
+    "vorp_lower": 3.3236699515822727,
+    "vorp_upper": 5.395073809270413,
+    "vorp_tries_mean": 0.21944475564092444,
+    "vorp_kicking_mean": 4.053843357355091
+  },
+  {
+    "player": "Matthieu Jalibert",
+    "primary_position": 10,
+    "n_matches": 67,
+    "vorp_mean": 4.215796428252932,
+    "vorp_lower": 3.305783014731976,
+    "vorp_upper": 5.217441021036826,
+    "vorp_tries_mean": 0.47936902868367737,
+    "vorp_kicking_mean": 3.736427399569254
+  },
+  {
+    "player": "Dan Edwards",
+    "primary_position": 10,
+    "n_matches": 55,
+    "vorp_mean": 4.12571614583904,
+    "vorp_lower": 3.185527063311777,
+    "vorp_upper": 5.224092229347094,
+    "vorp_tries_mean": 0.33474400462349174,
+    "vorp_kicking_mean": 3.7909721412155486
+  },
+  {
+    "player": "Paddy Jackson",
+    "primary_position": 21,
+    "n_matches": 22,
+    "vorp_mean": 4.1012297031470295,
+    "vorp_lower": 2.6636653858780397,
+    "vorp_upper": 5.9176997251465275,
+    "vorp_tries_mean": -0.10811449471834925,
+    "vorp_kicking_mean": 4.20934419786538
+  },
+  {
+    "player": "Peter Nelson",
+    "primary_position": 10,
+    "n_matches": 15,
+    "vorp_mean": 4.091580293072981,
+    "vorp_lower": 1.9252431033813562,
+    "vorp_upper": 7.294935896839531,
+    "vorp_tries_mean": 0.03864841525240129,
+    "vorp_kicking_mean": 4.05293187782058
+  },
+  {
+    "player": "George Worboys",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 4.05660984716343,
+    "vorp_lower": 2.5976433826262464,
+    "vorp_upper": 5.768770884460005,
+    "vorp_tries_mean": -0.025715188600284322,
+    "vorp_kicking_mean": 4.082325035763715
+  },
+  {
+    "player": "Gonzalo L\u00f3pez-Bontempo",
+    "primary_position": 12,
+    "n_matches": 6,
+    "vorp_mean": 4.048632512467416,
+    "vorp_lower": 2.147583430740076,
+    "vorp_upper": 6.489159018692343,
+    "vorp_tries_mean": 0.1159890585071359,
+    "vorp_kicking_mean": 3.9326434539602797
+  },
+  {
+    "player": "Brett Herron",
+    "primary_position": 10,
+    "n_matches": 8,
+    "vorp_mean": 4.0423511625591,
+    "vorp_lower": 1.7240784667733429,
+    "vorp_upper": 7.285862809618608,
+    "vorp_tries_mean": 0.10453474253576181,
+    "vorp_kicking_mean": 3.9378164200233385
+  },
+  {
+    "player": "Luke Carty",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 4.033757401190458,
+    "vorp_lower": 1.7211347436433222,
+    "vorp_upper": 7.022942333846358,
+    "vorp_tries_mean": -0.011855654192435942,
+    "vorp_kicking_mean": 4.045613055382894
+  },
+  {
+    "player": "Jean-Pascal Barraque",
+    "primary_position": 10,
+    "n_matches": 10,
+    "vorp_mean": 4.029641284015252,
+    "vorp_lower": 1.2951183006179061,
+    "vorp_upper": 8.447119519910082,
+    "vorp_tries_mean": 0.038573855345790234,
+    "vorp_kicking_mean": 3.991067428669462
+  },
+  {
+    "player": "Josh Hodge",
+    "primary_position": 15,
+    "n_matches": 33,
+    "vorp_mean": 4.009290007495558,
+    "vorp_lower": 2.7414665146758925,
+    "vorp_upper": 5.582429482593572,
+    "vorp_tries_mean": 0.282029418043232,
+    "vorp_kicking_mean": 3.7272605894523263
+  },
+  {
+    "player": "Yaqeen Ahmed",
+    "primary_position": 10,
+    "n_matches": 7,
+    "vorp_mean": 3.9972752077001132,
+    "vorp_lower": 1.559078790464005,
+    "vorp_upper": 7.282259117686202,
+    "vorp_tries_mean": 0.142178298138179,
+    "vorp_kicking_mean": 3.855096909561934
+  },
+  {
+    "player": "Fin Smith",
+    "primary_position": 10,
+    "n_matches": 68,
+    "vorp_mean": 3.9761788378358798,
+    "vorp_lower": 3.1396817436442714,
+    "vorp_upper": 4.9965783256370555,
+    "vorp_tries_mean": -0.0030481106967053563,
+    "vorp_kicking_mean": 3.979226948532585
+  },
+  {
+    "player": "Carwyn Leggatt-Jones",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 3.958127181456798,
+    "vorp_lower": 1.9181924406859339,
+    "vorp_upper": 6.693955898256697,
+    "vorp_tries_mean": -0.030302197677421178,
+    "vorp_kicking_mean": 3.988429379134219
+  },
+  {
+    "player": "Tomas Albornoz",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 3.908671655313984,
+    "vorp_lower": 2.6923569694851355,
+    "vorp_upper": 5.359369345231593,
+    "vorp_tries_mean": 0.09696790169156012,
+    "vorp_kicking_mean": 3.811703753622424
+  },
+  {
+    "player": "Nicolas Roger",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 3.8742832122814876,
+    "vorp_lower": 0.892188958178755,
+    "vorp_upper": 8.575550190958461,
+    "vorp_tries_mean": 0.053861903557313226,
+    "vorp_kicking_mean": 3.8204213087241743
+  },
+  {
+    "player": "Ben Parkin",
+    "primary_position": 10,
+    "n_matches": 5,
+    "vorp_mean": 3.85776656352063,
+    "vorp_lower": 1.7345965246808865,
+    "vorp_upper": 6.850533129206701,
+    "vorp_tries_mean": -0.011663369395208376,
+    "vorp_kicking_mean": 3.8694299329158386
+  },
+  {
+    "player": "Adam Hastings",
+    "primary_position": 10,
+    "n_matches": 58,
+    "vorp_mean": 3.848964975607698,
+    "vorp_lower": 2.8341758943925712,
+    "vorp_upper": 5.015552029847144,
+    "vorp_tries_mean": -0.057777900027128855,
+    "vorp_kicking_mean": 3.9067428756348264
+  },
+  {
+    "player": "Louie Johnson",
+    "primary_position": 10,
+    "n_matches": 8,
+    "vorp_mean": 3.841710861218636,
+    "vorp_lower": 2.010207818052133,
+    "vorp_upper": 6.309856711292833,
+    "vorp_tries_mean": -0.0226040635828711,
+    "vorp_kicking_mean": 3.864314924801507
+  },
+  {
+    "player": "Maxime Lucu",
+    "primary_position": 9,
+    "n_matches": 76,
+    "vorp_mean": 3.8245818240491762,
+    "vorp_lower": 2.9153312260529103,
+    "vorp_upper": 4.8974998988210325,
+    "vorp_tries_mean": 0.09383390803340222,
+    "vorp_kicking_mean": 3.7307479160157744
+  },
+  {
+    "player": "Luke Davidson",
+    "primary_position": 10,
+    "n_matches": 10,
+    "vorp_mean": 3.8171986939947185,
+    "vorp_lower": 2.367878950149481,
+    "vorp_upper": 5.5465143164346555,
+    "vorp_tries_mean": 0.2018252701414971,
+    "vorp_kicking_mean": 3.6153734238532214
+  },
+  {
+    "player": "Dan Jones",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 3.7825608823936117,
+    "vorp_lower": 2.619053753373111,
+    "vorp_upper": 5.150732805639611,
+    "vorp_tries_mean": 0.030468768769249466,
+    "vorp_kicking_mean": 3.7520921136243626
+  },
+  {
+    "player": "Martin Meliande",
+    "primary_position": 21,
+    "n_matches": 58,
+    "vorp_mean": 3.7229942984057485,
+    "vorp_lower": 2.7095745954676946,
+    "vorp_upper": 4.971704851194071,
+    "vorp_tries_mean": -0.21513915452649524,
+    "vorp_kicking_mean": 3.938133452932244
+  },
+  {
+    "player": "KAZUKI ISHIDA",
+    "primary_position": 15,
+    "n_matches": 7,
+    "vorp_mean": 3.7031561918717864,
+    "vorp_lower": 1.0689362816042125,
+    "vorp_upper": 7.938564491738989,
+    "vorp_tries_mean": -0.04160395202776023,
+    "vorp_kicking_mean": 3.7447601438995464
+  },
+  {
+    "player": "William Havili",
+    "primary_position": 10,
+    "n_matches": 42,
+    "vorp_mean": 3.6966625748144004,
+    "vorp_lower": 2.263481622848365,
+    "vorp_upper": 5.516022149253981,
+    "vorp_tries_mean": 0.038980123148851416,
+    "vorp_kicking_mean": 3.6576824516655497
+  },
+  {
+    "player": "Nathan Doak",
+    "primary_position": 9,
+    "n_matches": 53,
+    "vorp_mean": 3.6878071700494606,
+    "vorp_lower": 2.6899451584269083,
+    "vorp_upper": 4.96345900855223,
+    "vorp_tries_mean": -0.21321806064451687,
+    "vorp_kicking_mean": 3.901025230693978
+  },
+  {
+    "player": "Jack Crowley",
+    "primary_position": 10,
+    "n_matches": 55,
+    "vorp_mean": 3.673924411196412,
+    "vorp_lower": 2.7296575508363405,
+    "vorp_upper": 4.697040163859351,
+    "vorp_tries_mean": 0.12338418834032011,
+    "vorp_kicking_mean": 3.5505402228560916
+  },
+  {
+    "player": "Callum Sheedy",
+    "primary_position": 10,
+    "n_matches": 49,
+    "vorp_mean": 3.660350017497766,
+    "vorp_lower": 2.663657358438173,
+    "vorp_upper": 4.780973256684996,
+    "vorp_tries_mean": -0.134233218890088,
+    "vorp_kicking_mean": 3.7945832363878544
+  },
+  {
+    "player": "D'Angelo Leuila",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 3.5870954372059214,
+    "vorp_lower": 1.6773573175253083,
+    "vorp_upper": 6.420758278066962,
+    "vorp_tries_mean": 0.2798525149089674,
+    "vorp_kicking_mean": 3.3072429222969535
+  },
+  {
+    "player": "Mikiya Takamoto",
+    "primary_position": 10,
+    "n_matches": 41,
+    "vorp_mean": 3.5586168230535273,
+    "vorp_lower": 2.476402455256882,
+    "vorp_upper": 4.841455602068222,
+    "vorp_tries_mean": 0.05773606444971978,
+    "vorp_kicking_mean": 3.5008807586038073
+  },
+  {
+    "player": "Sam Prendergast",
+    "primary_position": 10,
+    "n_matches": 60,
+    "vorp_mean": 3.539448215515539,
+    "vorp_lower": 2.7328869293741547,
+    "vorp_upper": 4.47089489924557,
+    "vorp_tries_mean": 0.15327988537955367,
+    "vorp_kicking_mean": 3.386168330135985
+  },
+  {
+    "player": "Callum Grieve",
+    "primary_position": 15,
+    "n_matches": 31,
+    "vorp_mean": 3.535750939303634,
+    "vorp_lower": 2.480637058387168,
+    "vorp_upper": 4.784185111332789,
+    "vorp_tries_mean": -0.26316455131548677,
+    "vorp_kicking_mean": 3.798915490619121
+  },
+  {
+    "player": "Luka Keletaona",
+    "primary_position": 22,
+    "n_matches": 11,
+    "vorp_mean": 3.5101858155041485,
+    "vorp_lower": 1.709599266170793,
+    "vorp_upper": 5.886498670170019,
+    "vorp_tries_mean": -0.018542541771866452,
+    "vorp_kicking_mean": 3.528728357276015
+  },
+  {
+    "player": "Finn Russell",
+    "primary_position": 10,
+    "n_matches": 76,
+    "vorp_mean": 3.502421057465227,
+    "vorp_lower": 2.8189166257835208,
+    "vorp_upper": 4.275546340876454,
+    "vorp_tries_mean": -0.03189687050345996,
+    "vorp_kicking_mean": 3.5343179279686865
+  },
+  {
+    "player": "Fraser Honey",
+    "primary_position": 10,
+    "n_matches": 18,
+    "vorp_mean": 3.456081595419374,
+    "vorp_lower": 1.629530820304584,
+    "vorp_upper": 5.935882584517156,
+    "vorp_tries_mean": -0.05735122291093036,
+    "vorp_kicking_mean": 3.5134328183303047
+  },
+  {
+    "player": "AJ MacGinty",
+    "primary_position": 10,
+    "n_matches": 32,
+    "vorp_mean": 3.4411105206746577,
+    "vorp_lower": 2.4295155405712796,
+    "vorp_upper": 4.665595404750101,
+    "vorp_tries_mean": -0.056929128402414236,
+    "vorp_kicking_mean": 3.498039649077073
+  },
+  {
+    "player": "Damian McKenzie",
+    "primary_position": 10,
+    "n_matches": 52,
+    "vorp_mean": 3.4150312734725303,
+    "vorp_lower": 2.419752474694146,
+    "vorp_upper": 4.638426650637397,
+    "vorp_tries_mean": 0.07324759194532642,
+    "vorp_kicking_mean": 3.341783681527204
+  },
+  {
+    "player": "Sam Costelow",
+    "primary_position": 10,
+    "n_matches": 46,
+    "vorp_mean": 3.3714817821149135,
+    "vorp_lower": 2.378764172937387,
+    "vorp_upper": 4.602445316354212,
+    "vorp_tries_mean": -0.08345007548801706,
+    "vorp_kicking_mean": 3.454931857602931
+  },
+  {
+    "player": "Jules Lebail",
+    "primary_position": 21,
+    "n_matches": 15,
+    "vorp_mean": 3.3140465453564056,
+    "vorp_lower": 1.2025867802181205,
+    "vorp_upper": 6.502656410790736,
+    "vorp_tries_mean": 0.022211515178574275,
+    "vorp_kicking_mean": 3.291835030177832
+  },
+  {
+    "player": "Dan Biggar",
+    "primary_position": 10,
+    "n_matches": 12,
+    "vorp_mean": 3.3091812542221613,
+    "vorp_lower": 1.0488734134974098,
+    "vorp_upper": 6.685998210822873,
+    "vorp_tries_mean": -0.018156294833759128,
+    "vorp_kicking_mean": 3.3273375490559207
+  },
+  {
+    "player": "Gabriel Rupanu",
+    "primary_position": 21,
+    "n_matches": 8,
+    "vorp_mean": 3.276827711087357,
+    "vorp_lower": 0.23583259669243917,
+    "vorp_upper": 9.125921841467632,
+    "vorp_tries_mean": 0.014274952801593953,
+    "vorp_kicking_mean": 3.262552758285763
+  },
+  {
+    "player": "George Horne",
+    "primary_position": 9,
+    "n_matches": 71,
+    "vorp_mean": 3.269686833044452,
+    "vorp_lower": 2.4443388229973673,
+    "vorp_upper": 4.206499141304924,
+    "vorp_tries_mean": 0.9396369885906114,
+    "vorp_kicking_mean": 2.330049844453841
+  },
+  {
+    "player": "Riku Kitahara",
+    "primary_position": 10,
+    "n_matches": 16,
+    "vorp_mean": 3.2338220828981474,
+    "vorp_lower": 1.8217551272847028,
+    "vorp_upper": 5.013841196253986,
+    "vorp_tries_mean": 0.037410486091663926,
+    "vorp_kicking_mean": 3.1964115968064832
+  },
+  {
+    "player": "Angus O'Brien",
+    "primary_position": 15,
+    "n_matches": 42,
+    "vorp_mean": 3.2299371194591595,
+    "vorp_lower": 2.2595646822964475,
+    "vorp_upper": 4.291129531732205,
+    "vorp_tries_mean": -0.23775220187783647,
+    "vorp_kicking_mean": 3.4676893213369957
+  },
+  {
+    "player": "Kaleb Trask",
+    "primary_position": 10,
+    "n_matches": 28,
+    "vorp_mean": 3.2219053443795738,
+    "vorp_lower": 1.7844366266242337,
+    "vorp_upper": 5.02956857113522,
+    "vorp_tries_mean": 0.29199680142259465,
+    "vorp_kicking_mean": 2.9299085429569796
+  },
+  {
+    "player": "Billy Burns",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 3.2218721809076643,
+    "vorp_lower": 1.5432252601021734,
+    "vorp_upper": 5.425343134697281,
+    "vorp_tries_mean": -0.03724918376513851,
+    "vorp_kicking_mean": 3.259121364672803
+  },
+  {
+    "player": "Tristan Tedder",
+    "primary_position": 15,
+    "n_matches": 38,
+    "vorp_mean": 3.183848863801292,
+    "vorp_lower": 2.0693110999439823,
+    "vorp_upper": 4.407454050694206,
+    "vorp_tries_mean": -0.008405636068175959,
+    "vorp_kicking_mean": 3.1922544998694677
+  },
+  {
+    "player": "Hayata Nakao",
+    "primary_position": 10,
+    "n_matches": 19,
+    "vorp_mean": 3.166526940282474,
+    "vorp_lower": 1.532267903794514,
+    "vorp_upper": 5.3800964613496145,
+    "vorp_tries_mean": -0.05544282090520406,
+    "vorp_kicking_mean": 3.2219697611876783
+  },
+  {
+    "player": "Hugo Verdu",
+    "primary_position": 21,
+    "n_matches": 27,
+    "vorp_mean": 3.1621405136816976,
+    "vorp_lower": 1.470739855850325,
+    "vorp_upper": 5.5857966562357415,
+    "vorp_tries_mean": -0.0889283055380986,
+    "vorp_kicking_mean": 3.2510688192197965
+  },
+  {
+    "player": "Noah Lolesio",
+    "primary_position": 10,
+    "n_matches": 34,
+    "vorp_mean": 3.1483713013682846,
+    "vorp_lower": 2.0172275128865444,
+    "vorp_upper": 4.582085769439788,
+    "vorp_tries_mean": -0.0916563165540281,
+    "vorp_kicking_mean": 3.240027617922313
+  },
+  {
+    "player": "Tom Raffy",
+    "primary_position": 21,
+    "n_matches": 19,
+    "vorp_mean": 3.139079621286893,
+    "vorp_lower": 1.539103465918915,
+    "vorp_upper": 5.295564595844639,
+    "vorp_tries_mean": -0.0601846506775479,
+    "vorp_kicking_mean": 3.1992642719644415
+  },
+  {
+    "player": "Aaron Cruden",
+    "primary_position": 10,
+    "n_matches": 14,
+    "vorp_mean": 3.102750346930986,
+    "vorp_lower": 0.9446618751480362,
+    "vorp_upper": 6.239183203178842,
+    "vorp_tries_mean": 0.10878171289595696,
+    "vorp_kicking_mean": 2.993968634035029
+  },
+  {
+    "player": "Gwangtee Oh",
+    "primary_position": 10,
+    "n_matches": 13,
+    "vorp_mean": 3.101139168609745,
+    "vorp_lower": 1.501673433449443,
+    "vorp_upper": 5.120753799201773,
+    "vorp_tries_mean": 0.10725144467612384,
+    "vorp_kicking_mean": 2.993887723933621
+  },
+  {
+    "player": "Jean Smith",
+    "primary_position": 22,
+    "n_matches": 21,
+    "vorp_mean": 3.0711272404749117,
+    "vorp_lower": 1.6550990682673647,
+    "vorp_upper": 4.73028646892067,
+    "vorp_tries_mean": -0.05387003380199298,
+    "vorp_kicking_mean": 3.1249972742769043
+  },
+  {
+    "player": "Marius Domon",
+    "primary_position": 15,
+    "n_matches": 46,
+    "vorp_mean": 3.032046230429247,
+    "vorp_lower": 1.9875432255474264,
+    "vorp_upper": 4.379392072959687,
+    "vorp_tries_mean": -0.045395331633663306,
+    "vorp_kicking_mean": 3.0774415620629108
+  },
+  {
+    "player": "Thibault Debaes",
+    "primary_position": 21,
+    "n_matches": 39,
+    "vorp_mean": 3.008044326755859,
+    "vorp_lower": 2.011253752754927,
+    "vorp_upper": 4.193135767319674,
+    "vorp_tries_mean": 0.3737211164352095,
+    "vorp_kicking_mean": 2.63432321032065
+  },
+  {
+    "player": "Arwel Robson",
+    "primary_position": 10,
+    "n_matches": 29,
+    "vorp_mean": 2.9816234544840223,
+    "vorp_lower": 2.0831783363652288,
+    "vorp_upper": 4.075970214086091,
+    "vorp_tries_mean": -0.09474351617583318,
+    "vorp_kicking_mean": 3.0763669706598553
+  },
+  {
+    "player": "Ciaran Frawley",
+    "primary_position": 10,
+    "n_matches": 40,
+    "vorp_mean": 2.9739949100255645,
+    "vorp_lower": 1.8431105525844216,
+    "vorp_upper": 4.403223448728737,
+    "vorp_tries_mean": 0.21252600886916942,
+    "vorp_kicking_mean": 2.761468901156395
+  },
+  {
+    "player": "Jimmy Gopperth",
+    "primary_position": 12,
+    "n_matches": 19,
+    "vorp_mean": 2.971974559722002,
+    "vorp_lower": 1.6676975323967567,
+    "vorp_upper": 4.752197225942324,
+    "vorp_tries_mean": 0.09208074934556143,
+    "vorp_kicking_mean": 2.87989381037644
+  },
+  {
+    "player": "Tane Edmed",
+    "primary_position": 10,
+    "n_matches": 42,
+    "vorp_mean": 2.969478179389601,
+    "vorp_lower": 1.7492642637790843,
+    "vorp_upper": 4.57778014811869,
+    "vorp_tries_mean": 0.023512100674872256,
+    "vorp_kicking_mean": 2.945966078714729
+  },
+  {
+    "player": "Gabin Michet",
+    "primary_position": 21,
+    "n_matches": 18,
+    "vorp_mean": 2.952182416182613,
+    "vorp_lower": 1.4070463524984245,
+    "vorp_upper": 5.036688126625601,
+    "vorp_tries_mean": -0.0527387708269096,
+    "vorp_kicking_mean": 3.004921187009523
+  },
+  {
+    "player": "Luka Tsirekidze",
+    "primary_position": 10,
+    "n_matches": 11,
+    "vorp_mean": 2.92341127685457,
+    "vorp_lower": 1.0076597222088826,
+    "vorp_upper": 5.7617057430024925,
+    "vorp_tries_mean": 0.03918560153634118,
+    "vorp_kicking_mean": 2.884225675318229
+  },
+  {
+    "player": "Kieran Wilkinson",
+    "primary_position": 10,
+    "n_matches": 39,
+    "vorp_mean": 2.813485250400156,
+    "vorp_lower": 1.8068692794668129,
+    "vorp_upper": 3.944347126387894,
+    "vorp_tries_mean": 0.0021881158312215413,
+    "vorp_kicking_mean": 2.8112971345689344
+  },
+  {
+    "player": "Isaiah Armstrong-Ravula",
+    "primary_position": 10,
+    "n_matches": 43,
+    "vorp_mean": 2.8008931101539476,
+    "vorp_lower": 1.4571743139325084,
+    "vorp_upper": 4.526813662749572,
+    "vorp_tries_mean": -0.0946485637642886,
+    "vorp_kicking_mean": 2.895541673918236
+  },
+  {
+    "player": "Keagan Johannes",
+    "primary_position": 21,
+    "n_matches": 34,
+    "vorp_mean": 2.7900863005829453,
+    "vorp_lower": 1.7351684283302535,
+    "vorp_upper": 4.0202917015525,
+    "vorp_tries_mean": 0.09338255853763719,
+    "vorp_kicking_mean": 2.696703742045308
+  }
+]

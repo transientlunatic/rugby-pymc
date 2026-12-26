@@ -1,0 +1,62 @@
+[
+  {
+    "team": "Toulouse",
+    "playoff_probability": 0.992
+  },
+  {
+    "team": "Pau",
+    "playoff_probability": 0.987
+  },
+  {
+    "team": "Montpellier",
+    "playoff_probability": 0.986
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "playoff_probability": 0.893
+  },
+  {
+    "team": "Toulon",
+    "playoff_probability": 0.833
+  },
+  {
+    "team": "Lyon",
+    "playoff_probability": 0.793
+  },
+  {
+    "team": "La Rochelle",
+    "playoff_probability": 0.698
+  },
+  {
+    "team": "Clermont",
+    "playoff_probability": 0.692
+  },
+  {
+    "team": "Bayonne",
+    "playoff_probability": 0.355
+  },
+  {
+    "team": "Racing 92",
+    "playoff_probability": 0.271
+  },
+  {
+    "team": "Stade Francais",
+    "playoff_probability": 0.27
+  },
+  {
+    "team": "Perpignan",
+    "playoff_probability": 0.108
+  },
+  {
+    "team": "Vannes",
+    "playoff_probability": 0.064
+  },
+  {
+    "team": "Castres",
+    "playoff_probability": 0.058
+  },
+  {
+    "team": "TBC",
+    "playoff_probability": 0.0
+  }
+]
