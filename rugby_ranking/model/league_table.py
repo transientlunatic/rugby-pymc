@@ -29,6 +29,8 @@ class BonusPointRules(Enum):
     SIX_NATIONS = "six-nations"  # Six Nations Championship (bonus points from 2017)
     EURO_CHAMPIONS = "euro-champions"  # European Rugby Champions Cup
     EURO_CHALLENGE = "euro-challenge"  # European Rugby Challenge Cup
+    PRO_D2 = "pro-d2"  # French second division, same points system as the Top 14
+    CHAMPIONSHIP = "championship"  # English second division (Champ Rugby)
 
 
 def _season_start_year(season: str | None) -> int | None:
@@ -91,7 +93,18 @@ class BonusPointConfig:
                 draw_points=2,
                 loss_points=0,
             )
-        elif competition == BonusPointRules.TOP14:
+        elif competition == BonusPointRules.CHAMPIONSHIP:
+            # From 2026-27 the try bonus is for 3+ tries more than the opponent,
+            # and matches won rank ahead of points difference.
+            year = _season_start_year(season)
+            new = year is None or year >= 2026
+            return cls(
+                try_bonus_threshold=3 if new else 4,
+                try_bonus_relative=new,
+                losing_bonus_margin=7,
+                wins_before_diff=new,
+            )
+        elif competition in (BonusPointRules.TOP14, BonusPointRules.PRO_D2):
             # Top14 has different rules
             return cls(
                 try_bonus_threshold=3,  # 3 tries more than opponent

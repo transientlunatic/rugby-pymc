@@ -188,7 +188,9 @@ def filter_matches(
     # Filter by competition (substring match, case-insensitive)
     if competition is not None:
         comp_lower = competition.lower()
-        matches = [m for m in matches if comp_lower in m.competition.lower()]
+        # an exact name wins: "championship" must not also pick up "rugby-championship"
+        exact = [m for m in matches if m.competition.lower() == comp_lower]
+        matches = exact or [m for m in matches if comp_lower in m.competition.lower()]
 
     # Filter by played status
     if played_only:
