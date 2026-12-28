@@ -93,8 +93,9 @@ class EventForecaster:
                 margin_std=float(margin.std())))
         return out
 
-    def simulate(self, fixtures: pd.DataFrame) -> list[tuple[np.ndarray, np.ndarray] | None]:
-        """Simulated ``(home, away)`` scores for each fixture."""
+    def simulate(self, fixtures: pd.DataFrame, n_sim: int = N_SIM, tries: bool = False) -> list:
+        """Simulated ``(home, away)`` scores for each fixture, or with ``tries``
+        ``(home, away, home tries, away tries)``; draw ``i`` of each belongs to one match."""
         events, kicking = self._data
         rows, tm = kicking.rows, kicking.team_matches
         if self.lineups == "named":
@@ -126,15 +127,16 @@ class EventForecaster:
         kick = self.kicks.predict(games, lineups)
 
         rng = np.random.default_rng(self.seed)
-        size = (len(sides), N_SIM)
-        tries = rng.poisson(rates[:, 0][:, None], size)
-        awarded = rng.binomial(tries, self.kicks.penalty_try_share)       # penalty tries: 7, no kick
-        made = rng.binomial(tries - awarded, kick["conversion_prob"].to_numpy()[:, None])
+        size = (len(sides), n_sim)
+        scored = rng.poisson(rates[:, 0][:, None], size)
+        awarded = rng.binomial(scored, self.kicks.penalty_try_share)      # penalty tries: 7, no kick
+        made = rng.binomial(scored - awarded, kick["conversion_prob"].to_numpy()[:, None])
         penalties = rng.poisson(kick["penalty_rate"].to_numpy()[:, None], size)
         drops = rng.poisson(self.kicks.drop_goal_rate, size)
-        score = 5 * tries + 2 * (awarded + made) + 3 * (penalties + drops)
+        score = 5 * scored + 2 * (awarded + made) + 3 * (penalties + drops)
         for n in range(0, len(sides), 2):
-            out[sides[n][0]] = score[n], score[n + 1]
+            out[sides[n][0]] = ((score[n], score[n + 1], scored[n], scored[n + 1]) if tries
+                                else (score[n], score[n + 1]))
         return out
 
 

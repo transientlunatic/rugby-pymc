@@ -7,11 +7,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import pandas as pd
+import pytest
 import numpy as np
 
 from rugby_ranking.model.season_predictor import SeasonPredictor
 from rugby_ranking.model.predictions import MatchPredictor, MatchPrediction, ScorePrediction
-from rugby_ranking.model.league_table import BonusPointRules
+from rugby_ranking.model.league_table import BonusPointRules, LeagueTable
 
 
 class MockMatchPredictor:
@@ -243,3 +244,41 @@ def main():
 if __name__ == "__main__":
     success = main()
     exit(0 if success else 1)
+
+
+def _one_fixture(competition, draws):
+    """Season table after one fixture whose every draw is ``draws`` (scores then tries)."""
+    import numpy as np
+
+    class Fixed:
+        def simulate(self, fixtures, n_sim, tries):
+            return [tuple(np.full(n_sim, x) for x in draws)]
+
+    predictor = SeasonPredictor(competition=competition, playoff_spots=1, forecaster=Fixed())
+    played = pd.DataFrame([
+        dict(team=t, opponent=o, score=10, opponent_score=10, tries=1, opponent_tries=1, is_home=h)
+        for t, o, h in (("A", "B", True), ("B", "A", False))
+    ])
+    return predictor.predict_season(
+        played, pd.DataFrame([dict(home_team="A", away_team="B")]), "2026-2027", n_simulations=50
+    ).predicted_standings.set_index("team")
+
+
+@pytest.mark.parametrize("competition, draws", [
+    ("pro-d2", (31, 26, 5, 2)),        # try bonus (3 more) and losing bonus (by 5)
+    ("pro-d2", (31, 25, 4, 2)),        # neither
+    ("championship", (26, 19, 4, 1)),  # try bonus, losing bonus (by 7)
+    ("premiership", (29, 24, 4, 4)),
+])
+def test_simulated_points_match_the_league_table(competition, draws):
+    home, away, home_tries, away_tries = draws
+    matches = pd.DataFrame([
+        dict(team=t, opponent=o, score=s, opponent_score=a, tries=x, opponent_tries=y)
+        for t, o, s, a, x, y in (("A", "B", home, away, home_tries, away_tries),
+                                 ("B", "A", away, home, away_tries, home_tries))
+    ])
+    table = LeagueTable(bonus_rules=competition, season="2026-2027").compute_standings(
+        matches, opponent_tries_col="opponent_tries").set_index("team")
+    simulated = _one_fixture(competition, draws)
+    for team in "AB":
+        assert simulated.loc[team, "expected_points"] == table.loc[team, "total_points"] + 2

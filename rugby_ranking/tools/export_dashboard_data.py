@@ -541,6 +541,10 @@ def export_league_table(
         print(f"    [WARNING] Skipping league table export for {competition} {season}: {e}")
 
 
+# teams that reach the play-offs (8 where not listed)
+PLAYOFF_SPOTS = {"premiership": 4, "top14": 6, "pro-d2": 6, "championship": 6}
+
+
 def export_season_prediction(
     model: RugbyModel,
     trace,
@@ -548,8 +552,9 @@ def export_season_prediction(
     season: str,
     competition: str,
     output_dir: Path,
-    n_simulations: int = 1000,
-    playoff_spots: int = 8,
+    n_simulations: int = 10000,
+    playoff_spots: int | None = None,
+    forecaster=None,
 ) -> None:
     """Export season prediction (position probabilities, playoff probabilities, etc)."""
     print(f"  - Season prediction: {competition} {season}...")
@@ -561,10 +566,18 @@ def export_season_prediction(
         if played_matches.empty or not all(col in played_matches.columns for col in required_cols):
             print(f"    [WARNING] Skipping season prediction export for {competition} {season}: missing or empty match data.")
             return
-        
-        match_predictor = MatchPredictor(model, trace, kicking_rates=estimate_kicking_rates(dataset.matches))
+        if remaining_fixtures.empty:
+            # without fixtures the "prediction" would just be the current table, with certainty
+            print(f"    [WARNING] Skipping season prediction export for {competition} {season}: no remaining fixtures.")
+            return
+
+        if playoff_spots is None:
+            playoff_spots = PLAYOFF_SPOTS.get(competition, 8)
+        match_predictor = None if forecaster is not None else MatchPredictor(
+            model, trace, kicking_rates=estimate_kicking_rates(dataset.matches))
         season_predictor = SeasonPredictor(
-            match_predictor=match_predictor, competition=competition, playoff_spots=playoff_spots
+            match_predictor=match_predictor, competition=competition, playoff_spots=playoff_spots,
+            forecaster=forecaster,
         )
         season_pred = season_predictor.predict_season(
             played_matches=played_matches,
@@ -1193,6 +1206,9 @@ def export_dashboard_data(
         and m.date.replace(tzinfo=m.date.tzinfo or timezone.utc) > now_utc
     }
 
+    # season and match predictions from an exact checkpoint share one fitted forecaster
+    forecaster = _exact_forecaster(data_dir, checkpoint_name)
+
     competitions = df_recent["competition"].unique()
     for season in recent_seasons:
         for competition in competitions:
@@ -1209,7 +1225,8 @@ def export_dashboard_data(
                     if competition.lower() in LEAGUE_COMPETITIONS:
                         if season in current_seasons:
                             export_season_prediction(
-                                model, trace, dataset, season, competition, output_dir
+                                model, trace, dataset, season, competition, output_dir,
+                                forecaster=forecaster,
                             )
                         else:
                             print(
@@ -1273,7 +1290,7 @@ def export_dashboard_data(
     export_upcoming_predictions(
         model, trace, dataset, output_dir,
         archiver=archiver, checkpoint_label=active_checkpoint_label,
-        forecaster=_exact_forecaster(data_dir, checkpoint_name),
+        forecaster=forecaster,
     )
 
     try:
