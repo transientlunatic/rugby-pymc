@@ -25,8 +25,8 @@ import math
 import os
 import random
 
-from export_player_careers import (GROUPS, INTERNATIONAL, INVITATIONAL, MIN_MINUTES, POINTS, blank, is_national_side,
-                                   events_reconcile, load_matches, resolver, season, stints, subs_known,
+from export_player_careers import (GROUPS, INTERNATIONAL, INVITATIONAL, MIN_MINUTES, blank, is_national_side,
+                                   events_reconcile, load_matches, points, resolver, season, stints, subs_known,
                                    unattributed_conversions)
 
 CALENDAR_YEAR = {"super-rugby"}  # played February to August, so not split at July
@@ -130,7 +130,7 @@ def scoring_profile(matches: list) -> list[float]:
                 for e in m[side]["scores"]:
                     minute = e.get("minute") or 0
                     if 1 <= minute <= 80:
-                        per_minute[minute] += POINTS.get(kind(e), 0)
+                        per_minute[minute] += points(e)
     total = sum(per_minute) or 1.0
     return [0.0] + list(itertools.accumulate(p / total for p in per_minute[1:]))
 
@@ -197,9 +197,9 @@ def build_players(matches: list) -> tuple[list, list, int]:
                     share = sum(cum[min(b, 80)] - cum[min(a, 80)] for a, b in spells[j])
                     row["exf"] += points_for / games * share
                     row["exa"] += points_against / games * share
-                    row["ptf"] += sum(POINTS.get(kind(e), 0) for e in events
+                    row["ptf"] += sum(points(e) for e in events
                                       if on_pitch(e.get("minute") or 0, spells[j]))
-                    row["pta"] += sum(POINTS.get(kind(e), 0) for e in m[other]["scores"]
+                    row["pta"] += sum(points(e) for e in m[other]["scores"]
                                       if on_pitch(e.get("minute") or 0, spells[j]))
             if not clean:
                 continue
