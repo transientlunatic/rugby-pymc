@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -37,18 +38,76 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_strength_series as ess  # noqa: E402
+from export_player_careers import INTERNATIONAL, NOT_A_NATION  # noqa: E402
 
 ess._import_light()
 from rugby_ranking.forecast.rating import RatingConfig, RatingForecaster  # noqa: E402
 from rugby_ranking.forecast.store import MatchStore, utc  # noqa: E402
 
-SHOW_COMPS_EXCLUDE_PREFIX = ("euro-",)
 MIN_TEAM_MATCHES = 10
-DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "six-nations")
+DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "international")
 
 
 def r(x, n=2):
     return None if x is None else round(float(x), n)
+
+
+# MatchStore reads single-year files such as ``five-nations-1999.json`` as competition "five", season
+# "nations-1999".  These are the words that end up on the wrong side of that split.
+SPLIT_SEASON = re.compile(r"^(nations|internationals|cup|championship|qualifiers|league)-(\d{4})$")
+# Test competitions that the career exporter's pattern does not name.
+OTHER_INTERNATIONAL = re.compile(r"^(pacific-nations-cup|nations-cup|tbilisi-cup|rugby-europe-championship|"
+                                 r"americas-rugby-championship|rugby-world-cup-qualifiers)$")
+# Country codes some sources use in place of the name.
+NATION_NAMES = {"COK": "Cook Islands", "COL": "Colombia", "NOR": "Norway", "PER": "Peru", "SEN": "Senegal",
+                "TUN": "Tunisia"}
+NOT_A_TEST_SIDE = NOT_A_NATION | {"New Zealand Māori"}
+# National sides are only comparable if results connect them.  Those that have not met one of these in
+# TOP_TIER_YEARS are marked as weakly connected.
+TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
+            "New Zealand", "South Africa"}
+TOP_TIER_YEARS = 8
+# A team leaves a league's list once it has not played in it for this long.
+SPAN_GAP_DAYS = 500
+
+
+def is_international(comp: str) -> bool:
+    return bool(INTERNATIONAL.search(comp) or OTHER_INTERNATIONAL.search(comp))
+
+
+def display_comp(comp: str) -> str:
+    """All Test competitions are shown together."""
+    return "international" if is_international(comp) else comp
+
+
+def tidy(m: pd.DataFrame) -> pd.DataFrame:
+    """Repair split competition names, and give Test matches one season a year.
+
+    The rating regresses a team towards average whenever its season label changes, so Test matches need a
+    label that depends on the date alone, not on which competition or file the match came from.
+    """
+    m = m.copy()
+    split = m["season"].astype(str).str.extract(SPLIT_SEASON)
+    broken = split[0].notna()
+    m.loc[broken, "competition"] = m.loc[broken, "competition"] + "-" + split.loc[broken, 0]
+    test = m["competition"].map(is_international)
+    year = m["date"].dt.year - (m["date"].dt.month < 8).astype(int)
+    by_date = year.astype(str) + "-" + (year + 1).astype(str)
+    m.loc[test | broken, "season"] = by_date[test | broken]
+    for side in ("home_team", "away_team"):
+        m.loc[test, side] = m.loc[test, side].replace(NATION_NAMES)
+    return m
+
+
+def spans(dates: list[str]) -> list[list[str]]:
+    """``[first, last]`` date of each unbroken stretch in ``dates``."""
+    out: list[list[str]] = []
+    for d in sorted(dates):
+        if out and (pd.Timestamp(d) - pd.Timestamp(out[-1][1])).days <= SPAN_GAP_DAYS:
+            out[-1][1] = d
+        else:
+            out.append([d, d])
+    return out
 
 
 def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today: pd.Timestamp,
@@ -58,6 +117,8 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     m = m[~m["home_team"].isin(ess.EXCLUDE) & ~m["away_team"].isin(ess.EXCLUDE)].copy()
     m["home_team"] = m["home_team"].replace(ess.CANON)
     m["away_team"] = m["away_team"].replace(ess.CANON)
+    m = tidy(m)
+    store.matches = m
     since_t, detail_t = utc(since), utc(detail_since)
 
     played = m[m["home_score"].notna() & m["away_score"].notna()].sort_values("date", kind="stable")
@@ -78,7 +139,7 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
         if row.date >= detail_t:
             fc = f.predict(pd.DataFrame([row._asdict()]))[0]
             matches.append(dict(
-                id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=row.competition, season=row.season,
+                id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=display_comp(row.competition), season=row.season,
                 home=row.home_team, away=row.away_team,
                 mu=r(mh - ma + h), sd=r(fc.margin_sd), h=r(h), noise=r(np.sqrt(s2)),
                 mh=r(mh), sh=r(np.sqrt(vh)), ma=r(ma), sa=r(np.sqrt(va)),
@@ -94,8 +155,8 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
             d = row.date.strftime("%Y-%m-%d")
             team_rows[row.home_team].append([d, r(mh, 1), r(np.sqrt(vh), 1), r(mh2, 1), r(np.sqrt(vh2), 1), row.away_team, int(margin), 1])
             team_rows[row.away_team].append([d, r(ma, 1), r(np.sqrt(va), 1), r(ma2, 1), r(np.sqrt(va2), 1), row.home_team, int(-margin), 0])
-            team_comps[row.home_team].append(row.competition)
-            team_comps[row.away_team].append(row.competition)
+            team_comps[row.home_team].append((display_comp(row.competition), d))
+            team_comps[row.away_team].append((display_comp(row.competition), d))
         counts[row.competition][0 if margin > 0 else 1 if margin == 0 else 2] += 1
 
     # upcoming fixtures: forecast from the final state
@@ -109,7 +170,7 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
         fc = f.predict(pd.DataFrame([row._asdict()]))[0]
         base = counts[row.competition] / counts[row.competition].sum()
         matches.append(dict(
-            id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=row.competition, season=row.season,
+            id=row.match_id, date=row.date.strftime("%Y-%m-%d"), comp=display_comp(row.competition), season=row.season,
             home=row.home_team, away=row.away_team,
             mu=r(mh - ma + h), sd=r(fc.margin_sd), h=r(h), noise=r(np.sqrt(s2)),
             mh=r(mh), sh=r(np.sqrt(vh)), ma=r(ma), sa=r(np.sqrt(va)),
@@ -117,16 +178,25 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
             pb=[r(x, 4) for x in base], hs=None, as_=None,
         ))
 
+    recent = played[played["date"] >= today - pd.DateOffset(years=TOP_TIER_YEARS)]
+    connected = TOP_TIER | set(recent.loc[recent["away_team"].isin(TOP_TIER), "home_team"]) \
+        | set(recent.loc[recent["home_team"].isin(TOP_TIER), "away_team"])
+
     teams = {}
     for t, rows in team_rows.items():
-        league_comps = [c for c in team_comps[t] if not c.startswith(SHOW_COMPS_EXCLUDE_PREFIX)]
-        if len(rows) < MIN_TEAM_MATCHES or not league_comps:
-            continue
-        comp = pd.Series(league_comps).mode().iloc[0]
-        if comp in leagues:
-            teams[t] = dict(comp=comp, rows=rows)
+        dates: dict[str, list[str]] = defaultdict(list)
+        for comp, d in team_comps[t]:
+            if comp in leagues and not (comp == "international" and (t in NOT_A_TEST_SIDE or t.endswith(" XV"))):
+                dates[comp].append(d)
+        dates = {c: v for c, v in dates.items() if len(v) >= MIN_TEAM_MATCHES}
+        if dates:
+            teams[t] = dict(comp=max(dates, key=lambda c: len(dates[c])), leagues={c: spans(v) for c, v in dates.items()},
+                            rows=rows)
+            if "international" in dates and t not in connected:
+                teams[t]["weak"] = True
     # keep only fixtures between kept teams (domestic league games and cup ties among them)
-    matches = [x for x in matches if x["home"] in teams and x["away"] in teams]
+    matches = [x for x in matches if x["home"] in teams and x["away"] in teams
+               and (x["comp"] in leagues or x["comp"].startswith("euro-"))]
     for x in matches:
         del x["id"], x["season"]
 
@@ -143,7 +213,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--data-dir", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--since", default="2023-08-01", help="start of the per-team rating series")
+    ap.add_argument("--since", default="1995-08-01", help="start of the per-team rating series")
     ap.add_argument("--detail-since", default="2025-08-01", help="start of the per-match forecast table")
     ap.add_argument("--horizon-days", type=int, default=45, help="how far ahead to forecast unplayed fixtures")
     ap.add_argument("--leagues", nargs="+", default=list(DEFAULT_LEAGUES), help="competitions whose clubs/teams are shown")
