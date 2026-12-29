@@ -177,7 +177,11 @@ class KickingModel:
             effect -= ((a + b) * p - a + effect / sd**2) / ((a + b) * p * (1 - p) + 1 / sd**2)
             p = expit(intercept + effect)
             intercept -= np.sum((a + b) * p - a) / np.sum((a + b) * p * (1 - p))
-        self.accuracy, self.base_accuracy = expit(intercept + effect), float(expit(intercept))
+        p = expit(intercept + effect)
+        self.accuracy, self.base_accuracy = p, float(expit(intercept))
+        # Laplace posterior sd of each player's effect on the logit scale
+        self.accuracy_logit = intercept + effect
+        self.accuracy_logit_sd = 1 / np.sqrt((a + b) * p * (1 - p) + 1 / sd**2)
 
     # -- penalty goals
 
@@ -235,6 +239,9 @@ class KickingModel:
             if decrement < 1e-6:
                 break
         evidence = -value - gammaln(y + 1).sum() + 0.5 * logdet - 0.5 * np.log(np.abs(hessian.U.diagonal())).sum()
+        unit = np.zeros(len(x))
+        unit[1] = 1.0                                   # the home coefficient
+        self.home_sd = float(np.sqrt(hessian.solve(unit)[1]))
         return float(evidence), x
 
     # -- fit and predict
@@ -305,7 +312,7 @@ class KickingModel:
                 if verbose:
                     print(f"evidence {best:.1f} " + " ".join(f"{k}={self.settings[k]}" for k in PENALTY_GRID), flush=True)
 
-        self.evidence, x = self._fit_penalties(self.settings)
+        self.evidence, x = self._fit_penalties(self.settings)   # last call, so home_sd is this fit's
         nT, nC = len(self._teams), len(self._trend)
         self.intercept, self.home = x[0], x[1]
         self.trend_effect, self.team_effect = x[2:2 + nC], x[2 + nC:2 + nC + nT]

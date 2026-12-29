@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International rugby rankings</title>
+<meta name="claude:search" content="Ranking of men's national rugby union teams by the probability that one side is stronger than another, from a Bayesian rating model. A table with credible intervals, a clickable grid of every pair, and a curve showing the gap between two sides.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--blue:#2a78d6;--red:#e34948;--mid:#f0efec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--blue:#3987e5;--red:#e66767;--mid:#383835}}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--blue:#3987e5;--red:#e66767;--mid:#383835}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 4px}
+p{margin:4px 0 10px;color:var(--ink2);max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:12px;overflow-x:auto}
+.controls{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 8px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:3px 6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:4px 8px;vertical-align:bottom}
+td{padding:3px 8px;border-top:1px solid var(--grid);white-space:nowrap}
+td.n,th.n{text-align:right}
+svg text{fill:var(--ink2);font-size:11px}
+tbody tr{cursor:pointer}tbody tr.on{background:var(--mid)}
+#detail{min-height:250px}
+.key{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.ramp{width:160px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--red),var(--mid),var(--blue))}
+details{margin-top:28px}summary{cursor:pointer;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Who is stronger?</h1>
+<p id="meta"></p>
+<div class="controls">
+  <label>Sides <select id="count"><option value="12">top 12</option><option value="20" selected>top 20</option><option value="999">all</option></select></label>
+  <label>Order by <select id="order"><option value="mean">more likely stronger than not (posterior mean)</option><option value="exp">expected rank</option><option value="low">cautious: mean − 2 sd</option></select></label>
+</div>
+<div class="card"><table><thead><tr>
+  <th class="n">#</th><th>Side</th><th>Rating, points against the top-ten average<br>(mean and 90% credible interval)</th>
+  <th class="n">90% rank<br>interval</th><th class="n">P(best)</th><th class="n">P(stronger than<br>the side below)</th>
+</tr></thead><tbody id="rows"></tbody></table></div>
+
+<h2>Every pair</h2>
+<p>Each cell is the probability that the side on the left is stronger than the side along the top. Pale cells are close to a coin toss, so a pale block on the diagonal is a group the results cannot yet separate. Click a cell or hover over it to see why.</p>
+<div class="key"><span>0%: column stronger</span><span class="ramp"></span><span>100%: row stronger</span></div>
+<div class="card" id="grid"></div>
+
+<h2 id="dtitle">One pair</h2>
+<div class="card" id="detail"></div>
+
+<details><summary>How to read this</summary>
+<p>Each side has a rating on the scale of points of expected margin. The model holds a joint Gaussian belief about all of them, so the gap between two sides is also Gaussian, and the probability that the first is stronger is the area of that curve to the right of zero. Shared opponents make ratings move together, which narrows the gap between them.</p>
+<p>"Stronger" is not "would win". A single match adds its own scatter, which pulls the win probability towards 50%.</p>
+<p>Sorting by the mean never goes in circles: P(X stronger than Y) is above 50% exactly when X has the higher mean.</p>
+</details>
+</main>
+<script>
+const D = __DATA__;
+const T = D.teams, pct = p => p > .995 ? ">99%" : p < .005 ? "<1%" : Math.round(100*p) + "%";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+document.getElementById("meta").textContent =
+  `All ${T.length} national sides compared on ${D.meta.date}, from ${d3.format(",")(D.meta.n_tests)} Tests up to ${D.meta.last_test}. Sides need 10 Tests and one in the last two years.`;
+const key = {mean: i => -T[i].rating, exp: i => T[i].expected_rank, low: i => -(T[i].rating - 2*T[i].sd)};
+let order = [], pair = null;
+
+function colour(p){
+  const rgb = d3.interpolateRgb(css("--mid"), css(p >= .5 ? "--blue" : "--red"));
+  return rgb(Math.abs(p - .5) * 2);
+}
+function draw(){
+  const by = key[document.getElementById("order").value];
+  order = d3.range(T.length).sort((a,b) => by(a) - by(b)).slice(0, +document.getElementById("count").value);
+  if (!pair || !order.includes(pair[0]) || !order.includes(pair[1])) pair = [order[0], order[1]];
+  table(); grid(); detail(...pair);
+}
+function table(){
+  const x = d3.scaleLinear().domain([d3.min(order, i => T[i].rating - 1.645*T[i].sd), d3.max(order, i => T[i].rating + 1.645*T[i].sd)]).nice().range([4, 276]);
+  const tb = d3.select("#rows"); tb.selectAll("tr").remove();
+  const head = tb.append("tr").style("cursor","default");
+  head.append("td").attr("colspan",2);
+  head.append("td").append("svg").attr("width",280).attr("height",20).append("g").attr("transform","translate(0,19)")
+    .call(d3.axisTop(x).ticks(6).tickSize(3)).call(g => g.selectAll("line,path").attr("stroke","var(--axis)"));
+  head.append("td").attr("colspan",3);
+  order.forEach((i, k) => {
+    const t = T[i], next = order[k+1], tr = tb.append("tr");
+    tr.append("td").attr("class","n").text(k+1);
+    tr.append("td").text(t.team);
+    const s = tr.append("td").append("svg").attr("width",280).attr("height",18).attr("role","img")
+      .attr("aria-label", `${t.rating.toFixed(1)} plus or minus ${(1.645*t.sd).toFixed(1)}`);
+    s.append("line").attr("x1",x(0)).attr("x2",x(0)).attr("y1",0).attr("y2",18).attr("stroke","var(--axis)");
+    s.append("line").attr("x1",x(t.rating-1.645*t.sd)).attr("x2",x(t.rating+1.645*t.sd)).attr("y1",9).attr("y2",9).attr("stroke","var(--blue)").attr("stroke-width",4).attr("stroke-linecap","round").attr("opacity",.4);
+    s.append("circle").attr("cx",x(t.rating)).attr("cy",9).attr("r",4).attr("fill","var(--blue)");
+    s.append("title").text(`${t.team}: ${t.rating.toFixed(1)} (90%: ${(t.rating-1.645*t.sd).toFixed(1)} to ${(t.rating+1.645*t.sd).toFixed(1)}), ${t.matches} Tests, last ${t.last}`);
+    tr.append("td").attr("class","n").text(t.rank_lo === t.rank_hi ? t.rank_lo : `${t.rank_lo}–${t.rank_hi}`);
+    tr.append("td").attr("class","n").text(t.p_first < .001 ? "–" : pct(t.p_first));
+    tr.append("td").attr("class","n").text(next === undefined ? "" : pct(D.stronger[i][next]));
+    if (next !== undefined) tr.on("click", () => { detail(i, next); document.getElementById("dtitle").scrollIntoView({behavior:"smooth"}); });
+  });
+}
+function grid(){
+  const n = order.length, c = n <= 12 ? 44 : n <= 20 ? 32 : 18, left = 110, top = 100;
+  const box = d3.select("#grid"); box.selectAll("*").remove();
+  const s = box.append("svg").attr("width", left + n*c + 4).attr("height", top + n*c + 4);
+  order.forEach((i,k) => {
+    s.append("text").attr("x", left-6).attr("y", top + k*c + c/2).attr("dy",".35em").attr("text-anchor","end").text(T[i].team);
+    s.append("text").attr("transform", `translate(${left + k*c + c/2},${top-6}) rotate(-90)`).attr("dy",".35em").text(T[i].team);
+  });
+  order.forEach((i,r) => order.forEach((j,k) => {
+    if (i === j) return;
+    const p = D.stronger[i][j];
+    s.append("rect").attr("x", left + k*c + 1).attr("y", top + r*c + 1).attr("width", c-2).attr("height", c-2).attr("rx",2)
+      .attr("fill", colour(p)).style("cursor","pointer")
+      .on("mouseenter click", () => detail(i,j))
+      .append("title").text(`${T[i].team} stronger than ${T[j].team}: ${pct(p)}`);
+    if (c >= 32) s.append("text").attr("x", left + k*c + c/2).attr("y", top + r*c + c/2).attr("dy",".35em").attr("text-anchor","middle")
+      .style("fill", Math.abs(p-.5) > .3 ? "#fff" : "var(--ink)").style("pointer-events","none").text(Math.round(100*p));
+  }));
+}
+function detail(i,j){
+  pair = [i,j];
+  const a = T[i], b = T[j], mu = a.rating - b.rating, sd = D.gap_sd[i][j], p = D.stronger[i][j];
+  d3.select("#dtitle").text(`${a.team} v ${b.team}`);
+  const box = d3.select("#detail"); box.selectAll("*").remove();
+  const W = Math.min(860, box.node().clientWidth - 24), H = 190;
+  box.append("p").html("");
+  box.select("p").text(`P(${a.team} stronger) = ${pct(p)}. On neutral ground, ${a.team} would win ${pct(D.wins[i][j])} of the time and ${b.team} ${pct(D.wins[j][i])}, with the rest drawn.`);
+  const span = Math.max(Math.abs(mu) + 3.5*sd, 25);
+  const x = d3.scaleLinear().domain([-span, span]).range([10, W-10]);
+  const pdf = (v,s) => Math.exp(-.5*((v-mu)/s)**2)/(s*Math.sqrt(2*Math.PI));
+  const match = Math.hypot(sd, D.meta.match_noise);
+  const y = d3.scaleLinear().domain([0, pdf(mu, sd)*1.1]).range([H-34, 6]);
+  const s = box.append("svg").attr("width",W).attr("height",H);
+  const vs = d3.range(-span, span + .01, span/200);
+  for (const [sign, col] of [[1,"var(--blue)"],[-1,"var(--red)"]]) {
+    const part = [...new Set([0, ...vs.filter(v => sign*v > 0)])].sort(d3.ascending);
+    s.append("path").attr("fill",col).attr("opacity",.35).attr("d", d3.area().x(v => x(v)).y0(y(0)).y1(v => y(pdf(v,sd)))(part));
+  }
+  s.append("path").attr("fill","none").attr("stroke","var(--ink)").attr("stroke-width",2).attr("d", d3.line().x(v => x(v)).y(v => y(pdf(v,sd)))(vs));
+  s.append("path").attr("fill","none").attr("stroke","var(--muted)").attr("stroke-width",2).attr("stroke-dasharray","5 4").attr("d", d3.line().x(v => x(v)).y(v => y(pdf(v,match)))(vs));
+  s.append("line").attr("x1",x(0)).attr("x2",x(0)).attr("y1",6).attr("y2",y(0)).attr("stroke","var(--ink2)");
+  s.append("g").attr("transform",`translate(0,${y(0)})`).call(d3.axisBottom(x).ticks(W/70)).call(g => g.selectAll("line,path").attr("stroke","var(--axis)"));
+  s.append("text").attr("x",W/2).attr("y",H-2).attr("text-anchor","middle").text(`${a.team} minus ${b.team} / points`);
+  box.append("div").attr("class","key").text(`Solid: the gap in strength (blue area: ${a.team} stronger; red: ${b.team}). Dashed: the margin of one match.`);
+}
+d3.selectAll("select").on("change", draw);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+new MutationObserver(draw).observe(document.documentElement, {attributeFilter:["data-theme"]});
+draw();
+</script>
+</body>
+</html>

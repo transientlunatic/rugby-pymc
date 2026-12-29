@@ -25,7 +25,7 @@ import math
 import os
 import random
 
-from export_player_careers import (GROUPS, INTERNATIONAL, MIN_MINUTES, NOT_A_NATION, POINTS, blank,
+from export_player_careers import (GROUPS, INTERNATIONAL, INVITATIONAL, MIN_MINUTES, POINTS, blank, is_national_side,
                                    events_reconcile, load_matches, resolver, season, stints, subs_known,
                                    unattributed_conversions)
 
@@ -184,8 +184,11 @@ def build_players(matches: list) -> tuple[list, list, int]:
                 row["apps"] += 1
                 row["mins"] += minutes
                 jerseys[name][j] += minutes
-                if team not in NOT_A_NATION:
-                    (nations if competition(comp) == "international" else teams)[name][team] += 1
+                if competition(comp) == "international":
+                    if is_national_side(team):
+                        nations[name][team] += 1
+                elif team not in INVITATIONAL:
+                    teams[name][team] += 1
                 seasons[name].add(s)
                 if clean:
                     row["cmins"] += minutes
