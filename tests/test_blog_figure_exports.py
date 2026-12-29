@@ -3,7 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from export_blog_figures import build_trends, survival  # noqa: E402
+from export_blog_figures import build_careers, build_trends, continuous_from, survival  # noqa: E402
 from export_player_careers import subs_known, unattributed_conversions  # noqa: E402
 
 LINEUP = {"2": {"name": "Ewan Ashman"}, "10": {"name": "Finn Russell"}, "14": {"name": "Kyle Steyn"}}
@@ -52,3 +52,24 @@ def test_cards_are_left_out_where_few_matches_record_any():
     full = [("celtic", match([60], [10]))] * 15 + [("celtic", match([60]))] * 5
     assert build_trends(sparse)[0]["yel"] is None
     assert build_trends(full)[0]["yel"] == 30
+
+
+def test_coverage_run_bridges_one_missing_season_but_not_two():
+    assert continuous_from({2001, 2002, 2005, 2006, 2008}) == 2005
+    assert continuous_from(set()) is None
+
+
+def season_of(comp, year, names):
+    lineup = {str(i + 1): {"name": n, "on": [0], "off": [60]} for i, n in enumerate(names)}
+    side = {"team": "T", "score": 0, "scores": [], "lineup": lineup}
+    return [(comp, {"date": f"{year}-10-01", "home": side, "away": side})] * 3
+
+
+def test_careers_need_an_observed_debut():
+    matches = []
+    for year in range(2010, 2020):
+        names = ["Old Hand"] + (["New Face"] if year >= 2013 else [])
+        matches += season_of("celtic", year, names)
+    out = build_careers(matches)
+    assert out["starts"] == {"celtic": 2010}
+    assert sum(g["n"] for g in out["groups"]) == 1  # "Old Hand" was already there when coverage began

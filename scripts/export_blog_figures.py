@@ -42,7 +42,13 @@ PRIOR_POINTS, CLUMP = 600.0, 4.0
 POSITION_GROUPS = {"Prop": "Front row", "Hooker": "Front row", "Lock": "Second row", "Flanker": "Back row",
                    "Number 8": "Back row", "Scrum-half": "Half-backs", "Fly-half": "Half-backs", "Centre": "Centres",
                    "Wing": "Back three", "Full-back": "Back three"}
-FIRST_DEBUT, MIN_SEASON_MINUTES, MIN_AT_RISK = 2012, 160, 100
+MIN_SEASON_MINUTES, MIN_AT_RISK = 160, 50
+# Leave a season out of the minutes panel if more of its appearances than this lack substitution times.
+MAX_UNTIMED_SHARE = 0.2
+# A competition-season is "covered" if this share of its matches has lineups.  A debut only counts as one if every
+# competition the player first appears in had been covered for WASHOUT seasons already.
+COVERED_SHARE, WASHOUT = 0.5, 2
+HORIZON = 20
 TRY_TYPES = ("try", "penalty try")
 
 
@@ -240,7 +246,7 @@ def quantile(values: list[float], q: float) -> float:
     return values[min(len(values) - 1, int(q * len(values)))]
 
 
-def survival(lengths: list[tuple[int, bool]], draws: int = 2000, horizon: int = 11, seed: int = 1) -> list[list]:
+def survival(lengths: list[tuple[int, bool]], draws: int = 2000, horizon: int = HORIZON, seed: int = 1) -> list[list]:
     """Discrete-time survival with a flat Beta(1,1) prior on each season's chance of stopping.
 
     ``lengths`` holds ``(seasons spanned, still active)``.  Returns ``[n, mean, low, high, at_risk]`` rows.
@@ -261,40 +267,81 @@ def survival(lengths: list[tuple[int, bool]], draws: int = 2000, horizon: int = 
     return out
 
 
+def lineup_coverage(matches: list) -> dict:
+    """``competition -> set of seasons`` in which enough matches have lineups to see who was playing."""
+    cells = collections.defaultdict(lambda: [0, 0])
+    for comp, m in matches:
+        cell = cells[competition(comp), season(m["date"])]
+        cell[0] += 1
+        cell[1] += bool(m["home"].get("lineup") and m["away"].get("lineup"))
+    covered = collections.defaultdict(set)
+    for (comp, s), (n, with_lineups) in cells.items():
+        if with_lineups >= COVERED_SHARE * n:
+            covered[comp].add(s)
+    return covered
+
+
+def continuous_from(seasons: set) -> int | None:
+    """First season of the latest unbroken run of covered seasons, bridging single missing years."""
+    if not seasons:
+        return None
+    start = max(seasons)
+    while start - 1 in seasons or start - 2 in seasons:
+        start -= 1 if start - 1 in seasons else 2
+    return start
+
+
 def build_careers(matches: list) -> dict:
+    """Career lengths and minutes, allowing for careers cut off at either end of the data.
+
+    At the start, only players whose debut is observed are used (see ``WASHOUT``).  At the end, a player is
+    censored, not counted as stopped, if they were seen in the latest two seasons or if the competitions they
+    last played in have no lineups for the following two.
+    """
     minutes = collections.defaultdict(collections.Counter)  # name -> season -> minutes
     jerseys = collections.defaultdict(collections.Counter)
-    first_seen = {}  # name -> earliest season listed, including replacements whose minutes are unknown
-    for _, m in matches:
-        timed = subs_known(m)
+    seen = collections.defaultdict(lambda: collections.defaultdict(set))  # name -> season -> competitions
+    appearances, untimed = collections.Counter(), collections.Counter()  # (name, season) -> matches
+    for comp, m in matches:
+        timed, s = subs_known(m), season(m["date"])
         for side in ("home", "away"):
             for jersey, p in (m[side].get("lineup") or {}).items():
-                s = season(m["date"])
+                # includes replacements whose minutes are unknown
                 if not timed or stints(p):
-                    first_seen[p["name"]] = min(s, first_seen.get(p["name"], s))
+                    seen[p["name"]][s].add(competition(comp))
                 played = sum(b - a for a, b in stints(p))
                 if played > 0:
-                    minutes[p["name"]][season(m["date"])] += played
+                    appearances[p["name"], s] += 1
+                    untimed[p["name"], s] += not timed
+                    minutes[p["name"]][s] += played
                     jerseys[p["name"]][int(jersey)] += played
     latest = max(season(m["date"]) for _, m in matches)
+    covered = lineup_coverage(matches)
+    starts = {c: continuous_from(v) for c, v in covered.items()}
 
     groups = collections.defaultdict(list)
     for name, by_season in minutes.items():
         group = POSITION_GROUPS.get(GROUPS.get(jerseys[name].most_common(1)[0][0]))
         full = sorted(s for s, v in by_season.items() if v >= MIN_SEASON_MINUTES)
-        # A debut is only observed if the player does not appear before the window opens.
-        if not group or not full or first_seen[name] < FIRST_DEBUT:
+        if not group or not full:
+            continue
+        debut = min(seen[name])
+        if any(starts.get(c) is None or debut < starts[c] + WASHOUT for c in seen[name][debut]):
             continue
         first, last = full[0], full[-1]
-        # The latest season is still being played: anyone seen in it or the one before may carry on.
-        groups[group].append((last - first + 1, last >= latest - 1, {s - first: by_season[s] for s in full}))
+        final = max(seen[name])
+        unobservable = not any(s in covered[c] for c in seen[name][final] for s in (final + 1, final + 2))
+        censored = final >= latest - 1 or unobservable
+        groups[group].append((last - first + 1, censored, {s - first: by_season[s] for s in full
+                                                       if untimed[name, s] <= MAX_UNTIMED_SHARE * appearances[name, s]}))
 
     order = ["Front row", "Second row", "Back row", "Half-backs", "Centres", "Back three"]
-    out = {"first_debut": FIRST_DEBUT, "latest": latest, "groups": []}
+    out = {"latest": latest, "washout": WASHOUT,
+           "starts": {c: s for c, s in sorted(starts.items()) if s is not None}, "groups": []}
     for g in order:
         careers = groups[g]
         by_year = []
-        for y in range(9):
+        for y in range(HORIZON):
             v = [c[2][y] for c in careers if y in c[2]]
             if len(v) >= 60:
                 mean = sum(v) / len(v)
