@@ -80,10 +80,15 @@ def subs_known(match: dict) -> bool:
                for p in (match[side].get("lineup") or {}).values() for a, b in stints(p))
 
 
+def points(event: dict) -> int:
+    """What an event was worth: a penalty try is 7, or 5 and a separate conversion before July 2017."""
+    return event.get("value") or POINTS.get(event["type"].lower(), 0)
+
+
 def events_reconcile(match: dict) -> bool:
     for side in ("home", "away"):
         scores = match[side].get("scores")
-        if not scores or sum(POINTS.get(e["type"].lower(), 0) for e in scores) != match[side]["score"]:
+        if not scores or sum(points(e) for e in scores) != match[side]["score"]:
             return False
     return True
 

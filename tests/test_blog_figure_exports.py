@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from export_blog_figures import build_careers, build_trends, continuous_from, survival  # noqa: E402
-from export_player_careers import subs_known, unattributed_conversions  # noqa: E402
+from export_player_careers import events_reconcile, subs_known, unattributed_conversions  # noqa: E402
 
 LINEUP = {"2": {"name": "Ewan Ashman"}, "10": {"name": "Finn Russell"}, "14": {"name": "Kyle Steyn"}}
 
@@ -73,3 +73,9 @@ def test_careers_need_an_observed_debut():
     out = build_careers(matches)
     assert out["starts"] == {"celtic": 2010}
     assert sum(g["n"] for g in out["groups"]) == 1  # "Old Hand" was already there when coverage began
+
+
+def test_old_penalty_try_and_its_conversion_reconcile():
+    scores = [{"type": "Penalty Try", "value": 5, "player": None}, {"type": "Conversion", "value": 2}]
+    match = {side: {"score": 7, "scores": scores} for side in ("home", "away")}
+    assert events_reconcile(match)
