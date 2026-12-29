@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT))
 CANON = {'Borders': 'Border Reivers', 'Llanelli Scarlets': 'Scarlets',
          'Newport Gwent Dragons': 'Dragons RFC'}
 # Non-club fixtures that leak into celtic-2013-2014.json.
-EXCLUDE = {'England', 'Canada Women', 'France Women', 'Ireland Women'}
+EXCLUDE = {'Canada Women', 'France Women', 'Ireland Women'}
 
 
 def _import_light():
