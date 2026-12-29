@@ -93,28 +93,36 @@ class RatingForecaster:
 
     def _update(self, row) -> None:
         c = self.cfg
-        mh, vh = self._state_at(row.home_team, row.date, row.season)
-        ma, va = self._state_at(row.away_team, row.date, row.season)
+        diff, spread = self._difference(row.home_team, row.away_team, row.date, row.season)
         h, s2 = self._league(row.competition)
-        margin = float(row.home_score - row.away_score)
-
-        innovation = margin - (mh - ma + h)
-        S = vh + va + s2                                   # innovation variance
-        self.mean[row.home_team], self.var[row.home_team] = mh + vh / S * innovation, vh - vh * vh / S
-        self.mean[row.away_team], self.var[row.away_team] = ma - va / S * innovation, va - va * va / S
-        for team in (row.home_team, row.away_team):
-            self.last_date[team], self.last_season[team] = row.date, row.season
+        innovation = float(row.home_score - row.away_score) - (diff + h)
+        self._absorb(row, innovation, spread + s2)
 
         # Per-league home advantage and noise, by stochastic approximation. The
         # innovation variance beyond the rating uncertainty is the league noise.
         self.home_adv[row.competition] = h + c.league_lr * innovation
         self.noise2[row.competition] = max(
-            (1 - c.league_lr) * s2 + c.league_lr * max(innovation ** 2 - (vh + va), 0.0), c.min_margin_sd ** 2
+            (1 - c.league_lr) * s2 + c.league_lr * max(innovation ** 2 - spread, 0.0), c.min_margin_sd ** 2
         )
         total = float(row.home_score + row.away_score)
         prev = self.total.get(row.competition, total)
         self.total[row.competition] = prev + c.totals_lr * (total - prev) if row.competition in self.total else total
         self.n_comp[row.competition] = self.n_comp.get(row.competition, 0) + 1
+
+    def _difference(self, home: str, away: str, date: pd.Timestamp, season: str) -> tuple[float, float]:
+        """(mean, variance) of home rating minus away rating at ``date``."""
+        mh, vh = self._state_at(home, date, season)
+        ma, va = self._state_at(away, date, season)
+        return mh - ma, vh + va
+
+    def _absorb(self, row, innovation: float, S: float) -> None:
+        """Move the two teams' beliefs on a margin ``innovation`` with variance ``S``."""
+        mh, vh = self._state_at(row.home_team, row.date, row.season)
+        ma, va = self._state_at(row.away_team, row.date, row.season)
+        self.mean[row.home_team], self.var[row.home_team] = mh + vh / S * innovation, vh - vh * vh / S
+        self.mean[row.away_team], self.var[row.away_team] = ma - va / S * innovation, va - va * va / S
+        for team in (row.home_team, row.away_team):
+            self.last_date[team], self.last_season[team] = row.date, row.season
 
     # -- Forecaster protocol ----------------------------------------------------
 
@@ -134,10 +142,9 @@ class RatingForecaster:
                         if any(self.n_comp[k] >= _MIN_COMP_FOR_TOTALS for k in self.total) else 50.0)
         out = []
         for r in fixtures.itertuples(index=False):
-            mh, vh = self._state_at(r.home_team, r.date, r.season)
-            ma, va = self._state_at(r.away_team, r.date, r.season)
+            diff, spread = self._difference(r.home_team, r.away_team, r.date, r.season)
             h, s2 = self._league(r.competition)
-            mu, sd = mh - ma + h, float(np.sqrt(vh + va + s2))
+            mu, sd = diff + h, float(np.sqrt(spread + s2))
             p_home = 1.0 - ndtr((0.5 - mu) / sd)           # integer margin >= 1
             p_away = ndtr((-0.5 - mu) / sd)                # integer margin <= -1
             total = self.total.get(r.competition) if self.n_comp.get(r.competition, 0) >= _MIN_COMP_FOR_TOTALS else None
@@ -158,3 +165,90 @@ class RatingForecaster:
             m, v = (self.mean[t], self.var[t]) if as_of is None else self._state_at(t, as_of, self.last_season[t])
             rows.append(dict(team=t, rating=m, sd=float(np.sqrt(v)), last_match=self.last_date[t]))
         return pd.DataFrame(rows).sort_values("rating", ascending=False).reset_index(drop=True)
+
+
+# Settings for Test rugby, chosen on 1999-2011 and checked on 2012-2026.
+INTERNATIONAL_CONFIG = RatingConfig(drift_per_day=0.1, season_shrink=1.0)
+
+
+class JointRatingForecaster(RatingForecaster):
+    """The same filter keeping the covariance between teams, for sparsely connected pools.
+
+    :class:`RatingForecaster` treats each team's belief as independent, so a result moves only the two sides
+    that played.  Here a result also moves every side whose rating is tied to theirs by earlier matches: when a
+    European second-tier side loses heavily to a top side, its neighbours move down with it.  Only rating
+    *differences* are determined by results, so report ratings with :meth:`relative`.
+    """
+
+    def __init__(self, config: RatingConfig = INTERNATIONAL_CONFIG):
+        super().__init__(config)
+
+    def _reset(self) -> None:
+        super()._reset()
+        self.index: dict[str, int] = {}
+        self.cov = np.zeros((0, 0))
+
+    def advance(self, team: str, date: pd.Timestamp, season: str) -> None:
+        """Apply the drift (and any season turnover) up to ``date`` to ``team``."""
+        c = self.cfg
+        if team not in self.index:
+            n = len(self.index)
+            self.index[team] = n
+            self.cov = np.pad(self.cov, ((0, 1), (0, 1)))
+            self.cov[n, n] = c.prior_sd ** 2
+            self.mean[team] = 0.0
+        else:
+            i = self.index[team]
+            gap = min(max((date - self.last_date[team]).total_seconds() / 86400.0, 0.0), c.max_gap_days)
+            self.cov[i, i] += c.drift_per_day * gap
+            if self.last_season[team] != season:
+                self.mean[team] *= c.season_shrink
+                self.cov[i, :] *= c.season_shrink
+                self.cov[:, i] *= c.season_shrink
+                self.cov[i, i] += c.season_sd ** 2
+        self.last_date[team], self.last_season[team] = date, season
+
+    def _difference(self, home: str, away: str, date: pd.Timestamp, season: str) -> tuple[float, float]:
+        c = self.cfg
+        means, variances, known = [], [], []
+        for team in (home, away):
+            if team not in self.index:
+                means.append(0.0)
+                variances.append(c.prior_sd ** 2)
+                continue
+            i = self.index[team]
+            gap = min(max((date - self.last_date[team]).total_seconds() / 86400.0, 0.0), c.max_gap_days)
+            keep = c.season_shrink if self.last_season[team] != season else 1.0
+            turnover = c.season_sd ** 2 if self.last_season[team] != season else 0.0
+            means.append(keep * self.mean[team])
+            variances.append(keep ** 2 * (self.cov[i, i] + c.drift_per_day * gap) + turnover)
+            known.append((i, keep))
+        spread = sum(variances)
+        if len(known) == 2:
+            (i, a), (j, b) = known
+            spread -= 2 * a * b * self.cov[i, j]
+        return means[0] - means[1], float(spread)
+
+    def _absorb(self, row, innovation: float, S: float) -> None:
+        for team in (row.home_team, row.away_team):
+            self.advance(team, row.date, row.season)
+        gain = self.cov[:, self.index[row.home_team]] - self.cov[:, self.index[row.away_team]]
+        for team, i in self.index.items():
+            self.mean[team] += gain[i] / S * innovation
+        self.cov -= np.outer(gain, gain) / S
+
+    def _update(self, row) -> None:
+        # advance first, so the innovation variance matches the covariance being updated
+        for team in (row.home_team, row.away_team):
+            self.advance(team, row.date, row.season)
+        super()._update(row)
+
+    def relative(self, team: str, reference: set[str]) -> tuple[float, float]:
+        """(mean, sd) of ``team``'s rating minus the average of the ``reference`` teams seen so far."""
+        w = np.zeros(len(self.index))
+        others = [self.index[t] for t in reference if t in self.index]
+        if others:
+            w[others] = -1.0 / len(others)
+        w[self.index[team]] += 1.0
+        means = np.array([self.mean[t] for t in self.index])
+        return float(w @ means), float(np.sqrt(max(w @ self.cov @ w, 0.0)))

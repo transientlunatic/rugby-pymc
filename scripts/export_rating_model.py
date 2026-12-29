@@ -41,7 +41,7 @@ import export_strength_series as ess  # noqa: E402
 from export_player_careers import INTERNATIONAL, NOT_A_NATION  # noqa: E402
 
 ess._import_light()
-from rugby_ranking.forecast.rating import RatingConfig, RatingForecaster  # noqa: E402
+from rugby_ranking.forecast.rating import JointRatingForecaster, RatingConfig, RatingForecaster  # noqa: E402
 from rugby_ranking.forecast.store import MatchStore, utc  # noqa: E402
 
 MIN_TEAM_MATCHES = 10
@@ -62,11 +62,9 @@ OTHER_INTERNATIONAL = re.compile(r"^(pacific-nations-cup|nations-cup|tbilisi-cup
 NATION_NAMES = {"COK": "Cook Islands", "COL": "Colombia", "NOR": "Norway", "PER": "Peru", "SEN": "Senegal",
                 "TUN": "Tunisia"}
 NOT_A_TEST_SIDE = NOT_A_NATION | {"New Zealand Māori"}
-# National sides are only comparable if results connect them.  Those that have not met one of these in
-# TOP_TIER_YEARS are marked as weakly connected.
+# National sides are rated relative to the average of these.
 TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
             "New Zealand", "South Africa"}
-TOP_TIER_YEARS = 8
 # A team leaves a league's list once it has not played in it for this long.
 SPAN_GAP_DAYS = 500
 
@@ -112,7 +110,8 @@ def spans(dates: list[str]) -> list[list[str]]:
 
 def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today: pd.Timestamp,
         leagues: tuple[str, ...] = DEFAULT_LEAGUES) -> dict:
-    store = MatchStore.from_data_dir(data_dir)
+    # World Cup files are excluded by default only because their season labels are split; ``tidy`` repairs them.
+    store = MatchStore.from_data_dir(data_dir, exclude_competitions=frozenset())
     m = store.matches
     m = m[~m["home_team"].isin(ess.EXCLUDE) & ~m["away_team"].isin(ess.EXCLUDE)].copy()
     m["home_team"] = m["home_team"].replace(ess.CANON)
@@ -122,7 +121,14 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     since_t, detail_t = utc(since), utc(detail_since)
 
     played = m[m["home_score"].notna() & m["away_score"].notna()].sort_values("date", kind="stable")
-    f = RatingForecaster()
+    clubs, tests = RatingForecaster(), JointRatingForecaster()
+
+    def belief(team, date, season, test):
+        """(mean, variance) to show for ``team``."""
+        if test:
+            mean, sd = tests.relative(team, TOP_TIER)
+            return mean, sd ** 2
+        return clubs._state_at(team, date, season)
 
     counts: dict[str, np.ndarray] = defaultdict(lambda: np.ones(3))   # H, D, A (Laplace prior)
     team_rows: dict[str, list] = defaultdict(list)
@@ -130,8 +136,13 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     matches: list[dict] = []
 
     for row in played.itertuples(index=False):
-        mh, vh = f._state_at(row.home_team, row.date, row.season)
-        ma, va = f._state_at(row.away_team, row.date, row.season)
+        test = is_international(row.competition)
+        f = tests if test else clubs
+        if test:
+            for team in (row.home_team, row.away_team):
+                tests.advance(team, row.date, row.season)
+        mh, vh = belief(row.home_team, row.date, row.season, test)
+        ma, va = belief(row.away_team, row.date, row.season, test)
         h, s2 = f._league(row.competition)
         margin = float(row.home_score - row.away_score)
         base = counts[row.competition] / counts[row.competition].sum()
@@ -149,8 +160,8 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
             ))
 
         f._update(row)
-        mh2, vh2 = f.mean[row.home_team], f.var[row.home_team]
-        ma2, va2 = f.mean[row.away_team], f.var[row.away_team]
+        mh2, vh2 = belief(row.home_team, row.date, row.season, test)
+        ma2, va2 = belief(row.away_team, row.date, row.season, test)
         if row.date >= since_t:
             d = row.date.strftime("%Y-%m-%d")
             team_rows[row.home_team].append([d, r(mh, 1), r(np.sqrt(vh), 1), r(mh2, 1), r(np.sqrt(vh2), 1), row.away_team, int(margin), 1])
@@ -162,10 +173,12 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     # upcoming fixtures: forecast from the final state
     up = m[m["home_score"].isna() & (m["date"] >= today) & (m["date"] < today + pd.Timedelta(days=horizon_days))]
     for row in up.sort_values("date", kind="stable").itertuples(index=False):
+        test = is_international(row.competition)
+        f = tests if test else clubs
         if row.home_team not in f.mean or row.away_team not in f.mean:
             continue
-        mh, vh = f._state_at(row.home_team, row.date, row.season)
-        ma, va = f._state_at(row.away_team, row.date, row.season)
+        mh, vh = belief(row.home_team, row.date, row.season, test)
+        ma, va = belief(row.away_team, row.date, row.season, test)
         h, s2 = f._league(row.competition)
         fc = f.predict(pd.DataFrame([row._asdict()]))[0]
         base = counts[row.competition] / counts[row.competition].sum()
@@ -178,10 +191,6 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
             pb=[r(x, 4) for x in base], hs=None, as_=None,
         ))
 
-    recent = played[played["date"] >= today - pd.DateOffset(years=TOP_TIER_YEARS)]
-    connected = TOP_TIER | set(recent.loc[recent["away_team"].isin(TOP_TIER), "home_team"]) \
-        | set(recent.loc[recent["home_team"].isin(TOP_TIER), "away_team"])
-
     teams = {}
     for t, rows in team_rows.items():
         dates: dict[str, list[str]] = defaultdict(list)
@@ -192,8 +201,6 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
         if dates:
             teams[t] = dict(comp=max(dates, key=lambda c: len(dates[c])), leagues={c: spans(v) for c, v in dates.items()},
                             rows=rows)
-            if "international" in dates and t not in connected:
-                teams[t]["weak"] = True
     # keep only fixtures between kept teams (domestic league games and cup ties among them)
     matches = [x for x in matches if x["home"] in teams and x["away"] in teams
                and (x["comp"] in leagues or x["comp"].startswith("euro-"))]
@@ -203,7 +210,7 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     cfg = RatingConfig()
     return dict(
         meta=dict(asof=today.strftime("%Y-%m-%d"), since=since, detail_since=detail_since,
-                  n_teams=len(teams), n_matches=len(matches), config=cfg.__dict__,
+                  n_teams=len(teams), n_matches=len(matches), config=cfg.__dict__, international_config=tests.cfg.__dict__,
                   row_fields=["date", "pre_mean", "pre_sd", "post_mean", "post_sd", "opponent", "margin", "home"]),
         teams=teams, matches=matches,
     )
