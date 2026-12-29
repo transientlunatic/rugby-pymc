@@ -38,11 +38,12 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_strength_series as ess  # noqa: E402
-from export_player_careers import INTERNATIONAL, NOT_A_NATION  # noqa: E402
+from export_player_careers import INTERNATIONAL  # noqa: E402
 
 ess._import_light()
 from rugby_ranking.forecast.rating import JointRatingForecaster, RatingConfig, RatingForecaster  # noqa: E402
 from rugby_ranking.forecast.store import MatchStore, utc  # noqa: E402
+from rugby_ranking.nations import NATION_ALIASES, is_national_side  # noqa: E402
 
 MIN_TEAM_MATCHES = 10
 DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "international")
@@ -58,11 +59,6 @@ SPLIT_SEASON = re.compile(r"^(nations|internationals|cup|championship|qualifiers
 # Test competitions that the career exporter's pattern does not name.
 OTHER_INTERNATIONAL = re.compile(r"^(pacific-nations-cup|nations-cup|tbilisi-cup|rugby-europe-championship|"
                                  r"americas-rugby-championship|rugby-world-cup-qualifiers)$")
-# Country codes some sources use in place of the name.
-NATION_NAMES = {"COK": "Cook Islands", "COL": "Colombia", "NOR": "Norway", "PER": "Peru", "SEN": "Senegal",
-                "TUN": "Tunisia",
-                "ALB": "Albania", "GRE": "Greece", "JAP": "Japan", "MEX": "Mexico"}
-NOT_A_TEST_SIDE = NOT_A_NATION | {"New Zealand Māori"}
 # National sides are rated relative to the average of these.
 TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
             "New Zealand", "South Africa"}
@@ -94,7 +90,7 @@ def tidy(m: pd.DataFrame) -> pd.DataFrame:
     by_date = year.astype(str) + "-" + (year + 1).astype(str)
     m.loc[test | broken, "season"] = by_date[test | broken]
     for side in ("home_team", "away_team"):
-        m.loc[test, side] = m.loc[test, side].replace(NATION_NAMES)
+        m.loc[test, side] = m.loc[test, side].replace(NATION_ALIASES)
     return m
 
 
@@ -196,7 +192,7 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
     for t, rows in team_rows.items():
         dates: dict[str, list[str]] = defaultdict(list)
         for comp, d in team_comps[t]:
-            if comp in leagues and not (comp == "international" and (t in NOT_A_TEST_SIDE or t.endswith(" XV"))):
+            if comp in leagues and (comp != "international" or is_national_side(t)):
                 dates[comp].append(d)
         dates = {c: v for c, v in dates.items() if len(v) >= MIN_TEAM_MATCHES}
         if dates:

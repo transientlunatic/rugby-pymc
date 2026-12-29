@@ -33,10 +33,6 @@ MIN_MATCHES = 10
 ACTIVE_DAYS = 730
 
 
-def is_national_side(team: str) -> bool:
-    return not (team in erm.NOT_A_TEST_SIDE or team.endswith((" XV", " A")))
-
-
 def rankings(data_dir: Path, date: pd.Timestamp, samples: int = 200_000, seed: int = 1) -> dict:
     store = erm.MatchStore.from_data_dir(data_dir, exclude_competitions=frozenset())
     m = store.matches
@@ -51,9 +47,12 @@ def rankings(data_dir: Path, date: pd.Timestamp, samples: int = 200_000, seed: i
     n = pd.concat([played["home_team"], played["away_team"]]).value_counts()
     last = dict(f.last_date)
     teams = [t for t in f.index
-             if is_national_side(t) and n[t] >= MIN_MATCHES and (date - last[t]).days <= ACTIVE_DAYS]
+             if erm.is_national_side(t) and n[t] >= MIN_MATCHES and (date - last[t]).days <= ACTIVE_DAYS]
 
     # Every side at the same date: one that has not played for a while has drifted, so is less certain.
+    left_out = sorted(t for t in f.index if not erm.is_national_side(t))
+    print(f"not national sides: {', '.join(left_out)}", file=sys.stderr)
+
     state = copy.deepcopy(f)
     season = date.year - int(date.month < 8)
     for t in teams:

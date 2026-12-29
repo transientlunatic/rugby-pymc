@@ -20,17 +20,24 @@ from __future__ import annotations
 import argparse
 import collections
 import glob
+import importlib.util
 import json
 import os
 import re
 import unicodedata
+
+# Loaded from its file: these exports need no model, and importing the package would need pymc.
+_spec = importlib.util.spec_from_file_location(
+    "rugby_nations", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rugby_ranking", "nations.py"))
+_nations = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_nations)
+INVITATIONAL, is_national_side = _nations.INVITATIONAL, _nations.is_national_side
 
 POINTS = {"try": 5, "conversion": 2, "penalty": 3, "drop goal": 3, "penalty try": 7}
 INTERNATIONAL = re.compile(
     r"(internationals|six-nations|rugby-championship|tri-nations|rugby-world-cup|home-nations|five-nations|"
     r"four-nations|autumn-nations|nations-championship|historical-internationals)"
 )
-NOT_A_NATION = {"British & Irish Lions", "Barbarians", "Pacific Islanders", "World XV"}
 GROUPS = {1: "Prop", 2: "Hooker", 3: "Prop", 4: "Lock", 5: "Lock", 6: "Flanker", 7: "Flanker", 8: "Number 8",
           9: "Scrum-half", 10: "Fly-half", 11: "Wing", 12: "Centre", 13: "Centre", 14: "Wing", 15: "Full-back"}
 FIELDS = ["date", "team", "opp", "home", "intl", "jersey", "minutes", "ev", "tries", "conv", "conv_miss", "pen",
@@ -161,7 +168,7 @@ def build(data_dir: str):
 
 def tidy(rows: list[list]) -> list[list]:
     """Name national sides that the source left blank after the player's other caps, and drop what cannot be named."""
-    nations = collections.Counter(r[1] for r in rows if r[4] and not blank(r[1]) and r[1] not in NOT_A_NATION)
+    nations = collections.Counter(r[1] for r in rows if r[4] and not blank(r[1]) and is_national_side(r[1]))
     home_nation = nations.most_common(1)[0][0] if nations else None
     out = []
     for r in rows:
@@ -199,7 +206,7 @@ def main():
         else:
             slugs[slug] = 1
         clubs = collections.Counter(r[1] for r in rows if not r[4])
-        nation = collections.Counter(r[1] for r in rows if r[4] and r[1] not in NOT_A_NATION)
+        nation = collections.Counter(r[1] for r in rows if r[4] and is_national_side(r[1]))
         starts = collections.Counter(r[5] for r in rows if r[5] <= 15)
         jersey = starts.most_common(1)[0][0] if starts else None
         teams = sorted({r[1] for r in rows} | {r[2] for r in rows})
