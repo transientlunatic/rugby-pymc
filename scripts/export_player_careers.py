@@ -2,9 +2,12 @@
 
 Reads the Rugby-Data match files (lineups and scoring events, no model needed) and writes
 
-* ``players-index.json``  -- one row per player for the search box: name, slug, clubs, country, position, years, apps.
+* ``players-index.json``  -- one row per player for the search box: name, slug, clubs, country, position, years, apps
+                             (matches played).
 * ``players-featured.json`` -- the slugs of the careers embedded for instant loading (see ``FEATURED``).
-* ``players/<slug>.json`` -- one file per player: every appearance, with minutes, scores and the result.
+* ``players/<slug>.json`` -- one file per player: every appearance, with minutes, scores and the result.  A replacement
+                             who did not come on is left out.  Where a side's substitutions are not recorded, the bench is
+                             kept with ``played = 0``: named in the matchday squad, not known to have played.
 
     python scripts/export_player_careers.py --data-dir ../Rugby-Data/json --out-dir ../blog/assets/data
 
@@ -41,7 +44,7 @@ INTERNATIONAL = re.compile(
 GROUPS = {1: "Prop", 2: "Hooker", 3: "Prop", 4: "Lock", 5: "Lock", 6: "Flanker", 7: "Flanker", 8: "Number 8",
           9: "Scrum-half", 10: "Fly-half", 11: "Wing", 12: "Centre", 13: "Centre", 14: "Wing", 15: "Full-back"}
 FIELDS = ["date", "team", "opp", "home", "intl", "jersey", "minutes", "ev", "tries", "conv", "conv_miss", "pen",
-          "pen_miss", "drop", "yellow", "red", "pf", "pa"]
+          "pen_miss", "drop", "yellow", "red", "pf", "pa", "played"]
 FEATURED = [
     "Antoine Dupont", "Finn Russell", "Owen Farrell", "Stuart Hogg", "Duhan van der Merwe", "Tommy Freeman",
     "Maro Itoje", "Johnny Sexton", "Ardie Savea", "Damian Penaud", "Louis Bielle-Biarrey", "Handré Pollard",
@@ -78,6 +81,11 @@ def subs_known(match: dict) -> bool:
     """Whether the lineups record substitutions.  Without them every starter appears to play 80 minutes."""
     return any(a > 0 or b < 80 for side in ("home", "away")
                for p in (match[side].get("lineup") or {}).values() for a, b in stints(p))
+
+
+def side_subs_known(lineup: dict) -> bool:
+    """Whether a side's lineup records anyone coming on, so that an empty ``on`` means they stayed on the bench."""
+    return any(a > 0 for p in lineup.values() for a, _ in stints(p))
 
 
 def points(event: dict) -> int:
@@ -150,6 +158,8 @@ def build(data_dir: str):
             if not lineup:
                 continue
             resolve = resolver(lineup)
+            known = side_subs_known(lineup)
+            scorers = {resolve(e.get("player") or "") for e in team.get("scores") or []}
             counts = collections.defaultdict(collections.Counter)
             if ev:
                 skip = {"penalty try"}
@@ -162,11 +172,16 @@ def build(data_dir: str):
             for jersey, p in lineup.items():
                 minutes = sum(b - a for a, b in stints(p))
                 c = counts[p["name"]]
+                # A starter, someone with minutes, or someone who scored or was carded certainly played.
+                played = bool(minutes > 0 or int(jersey) <= 15 or p["name"] in scorers
+                              or p.get("yellows") or p.get("reds"))
+                if not played and known:
+                    continue
                 careers[p["name"]].append([
                     m["date"][:10], team["team"], m[other]["team"], int(side == "home"), int(intl), int(jersey), minutes,
                     int(ev), c["try"], c["conversion"], c["missed conversion"], c["penalty"], c["missed penalty"],
                     c["drop goal"], len(p.get("yellows") or []), len(p.get("reds") or []),
-                    team["score"], m[other]["score"],
+                    team["score"], m[other]["score"], int(played),
                 ])
     return careers
 
@@ -202,6 +217,7 @@ def main():
     for name, rows in sorted(build(args.data_dir).items()):
         rows = tidy(rows)
         total = sum(r[6] for r in rows)
+        apps = [r for r in rows if r[-1]]
         if total < MIN_MINUTES:
             continue
         slug = slugify(name)
@@ -222,7 +238,7 @@ def main():
         index.append({
             "n": name, "s": slug, "c": [t for t, _ in clubs.most_common(3)],
             "i": nation.most_common(1)[0][0] if nation else None,
-            "p": GROUPS.get(jersey), "y": [season(rows[0][0]), season(rows[-1][0])], "a": len(rows), "m": total,
+            "p": GROUPS.get(jersey), "y": [season(apps[0][0]), season(apps[-1][0])], "a": len(apps), "m": total,
         })
     with open(os.path.join(args.out_dir, "players-index.json"), "w", encoding="utf-8") as fh:
         json.dump(index, fh, separators=(",", ":"), ensure_ascii=False)
