@@ -60,7 +60,8 @@ OTHER_INTERNATIONAL = re.compile(r"^(pacific-nations-cup|nations-cup|tbilisi-cup
                                  r"americas-rugby-championship|rugby-world-cup-qualifiers)$")
 # Country codes some sources use in place of the name.
 NATION_NAMES = {"COK": "Cook Islands", "COL": "Colombia", "NOR": "Norway", "PER": "Peru", "SEN": "Senegal",
-                "TUN": "Tunisia"}
+                "TUN": "Tunisia",
+                "ALB": "Albania", "GRE": "Greece", "JAP": "Japan", "MEX": "Mexico"}
 NOT_A_TEST_SIDE = NOT_A_NATION | {"New Zealand Māori"}
 # National sides are rated relative to the average of these.
 TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
