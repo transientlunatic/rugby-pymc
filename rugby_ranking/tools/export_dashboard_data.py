@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import pandas as pd
 import numpy as np
 
-from rugby_ranking.model.data import MatchDataset
+from rugby_ranking.model.data import MatchDataset, attribute_scores
 from rugby_ranking.model.core import RugbyModel, ModelConfig
 from rugby_ranking.model.inference import ModelFitter, InferenceConfig
 from rugby_ranking.model.predictions import MatchPredictor, estimate_kicking_rates
@@ -761,8 +761,6 @@ def export_player_profiles(
         "yellows": 0,
         "reds": 0,
         "tries_scored": 0,
-        "conversions_scored": 0,
-        "penalties_scored": 0,
     })
 
     for match in dataset.matches:
@@ -779,6 +777,7 @@ def export_player_profiles(
         ]:
             team = match.home_team if side == "home" else match.away_team
 
+            lineup_names = []
             for pos_str, player in lineup.items():
                 if not isinstance(player, dict):
                     continue
@@ -786,6 +785,7 @@ def export_player_profiles(
                 if not name:
                     continue
 
+                lineup_names.append(name)
                 ps = player_stats[name]
                 ps["matches"] += 1
                 ps["seasons"].add(match.season)
@@ -798,17 +798,10 @@ def export_player_profiles(
                 ps["yellows"] += len(player.get("yellows", []))
                 ps["reds"] += len(player.get("reds", []))
 
-            for ev in scores:
-                player_name = ev.get("player")
-                if not player_name or player_name not in player_stats:
-                    continue
-                ev_type = ev.get("type", "")
-                if ev_type == "Try":
-                    player_stats[player_name]["tries_scored"] += 1
-                elif ev_type == "Conversion":
-                    player_stats[player_name]["conversions_scored"] += 1
-                elif ev_type == "Penalty":
-                    player_stats[player_name]["penalties_scored"] += 1
+            # Sources differ in event type ("try"/"Try") and scorer form
+            # ("S Simmonds"/"Simmonds"), so use the model's attribution.
+            for name, counts in zip(lineup_names, attribute_scores(lineup_names, scores)):
+                player_stats[name]["tries_scored"] += counts["tries"]
 
     rank_map: dict[str, dict] = defaultdict(dict)
     for r in player_rankings_data:
