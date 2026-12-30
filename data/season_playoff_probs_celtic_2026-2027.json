@@ -1,0 +1,66 @@
+[
+  {
+    "team": "Leinster Rugby",
+    "playoff_probability": 0.9797
+  },
+  {
+    "team": "Glasgow Warriors",
+    "playoff_probability": 0.9692
+  },
+  {
+    "team": "Stormers",
+    "playoff_probability": 0.9273
+  },
+  {
+    "team": "Sharks",
+    "playoff_probability": 0.9272
+  },
+  {
+    "team": "Bulls",
+    "playoff_probability": 0.8961
+  },
+  {
+    "team": "Ulster Rugby",
+    "playoff_probability": 0.7905
+  },
+  {
+    "team": "Munster Rugby",
+    "playoff_probability": 0.6676
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "playoff_probability": 0.6079
+  },
+  {
+    "team": "Cardiff Rugby",
+    "playoff_probability": 0.5446
+  },
+  {
+    "team": "Benetton Rugby",
+    "playoff_probability": 0.2161
+  },
+  {
+    "team": "Dragons RFC",
+    "playoff_probability": 0.2082
+  },
+  {
+    "team": "Ospreys",
+    "playoff_probability": 0.1341
+  },
+  {
+    "team": "Connacht Rugby",
+    "playoff_probability": 0.0933
+  },
+  {
+    "team": "Lions",
+    "playoff_probability": 0.0206
+  },
+  {
+    "team": "Scarlets",
+    "playoff_probability": 0.0176
+  },
+  {
+    "team": "Zebre Parma",
+    "playoff_probability": 0.0
+  }
+]

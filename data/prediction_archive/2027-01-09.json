@@ -1,0 +1,563 @@
+[
+  {
+    "prediction_id": "2026-12-30T22:47:18_sharks-vs-castres_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.537335+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2027-01-09_Sharks-vs-Castres",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2027-01-09T13:00:00+00:00",
+      "home_team": "Sharks",
+      "away_team": "Castres",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Sharks",
+        "mean": 32.956,
+        "std": 16.23484105250187,
+        "median": 31.0,
+        "ci_lower": 9.900000000000006,
+        "ci_upper": 61.0
+      },
+      "away": {
+        "team": "Castres",
+        "mean": 16.634,
+        "std": 10.614897267519831,
+        "median": 15.0,
+        "ci_lower": 2.8500000000000085,
+        "ci_upper": 35.049999999999955
+      },
+      "home_win_prob": 0.816,
+      "away_win_prob": 0.16,
+      "draw_prob": 0.024,
+      "predicted_margin": 16.322,
+      "margin_std": 18.98163101527369,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_edinburgh-rugby-vs-harlequins_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.543143+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2027-01-09_Edinburgh Rugby-vs-Harlequins",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2027-01-09T13:00:00+00:00",
+      "home_team": "Edinburgh Rugby",
+      "away_team": "Harlequins",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Edinburgh Rugby",
+        "mean": 29.096,
+        "std": 13.720013994161958,
+        "median": 27.0,
+        "ci_lower": 10.0,
+        "ci_upper": 53.0
+      },
+      "away": {
+        "team": "Harlequins",
+        "mean": 23.328,
+        "std": 13.435193188041621,
+        "median": 21.0,
+        "ci_lower": 5.0,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.606,
+      "away_win_prob": 0.386,
+      "draw_prob": 0.008,
+      "predicted_margin": 5.768,
+      "margin_std": 19.544159639135167,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_toulon-vs-ospreys_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.548943+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2027-01-09_Toulon-vs-Ospreys",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2027-01-09T13:00:00+00:00",
+      "home_team": "Toulon",
+      "away_team": "Ospreys",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Toulon",
+        "mean": 25.464,
+        "std": 13.515498658947068,
+        "median": 24.0,
+        "ci_lower": 7.0,
+        "ci_upper": 52.0
+      },
+      "away": {
+        "team": "Ospreys",
+        "mean": 21.308,
+        "std": 12.468886718548694,
+        "median": 20.0,
+        "ci_lower": 3.0,
+        "ci_upper": 44.0
+      },
+      "home_win_prob": 0.568,
+      "away_win_prob": 0.396,
+      "draw_prob": 0.036,
+      "predicted_margin": 4.156,
+      "margin_std": 18.12775948648922,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_gloucester-rugby-vs-stormers_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.554994+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Gloucester Rugby-vs-Stormers",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T13:00:00+00:00",
+      "home_team": "Gloucester Rugby",
+      "away_team": "Stormers",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Gloucester Rugby",
+        "mean": 34.54,
+        "std": 16.818573066702182,
+        "median": 33.0,
+        "ci_lower": 10.0,
+        "ci_upper": 64.0
+      },
+      "away": {
+        "team": "Stormers",
+        "mean": 26.478,
+        "std": 13.406025361754319,
+        "median": 26.0,
+        "ci_lower": 6.0,
+        "ci_upper": 50.0
+      },
+      "home_win_prob": 0.63,
+      "away_win_prob": 0.352,
+      "draw_prob": 0.018,
+      "predicted_margin": 8.062,
+      "margin_std": 22.14610927454301,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_exeter-chiefs-vs-la-rochelle_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.561164+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Exeter Chiefs-vs-La Rochelle",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T15:15:00+00:00",
+      "home_team": "Exeter Chiefs",
+      "away_team": "La Rochelle",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Exeter Chiefs",
+        "mean": 29.806,
+        "std": 15.608342769173158,
+        "median": 28.0,
+        "ci_lower": 7.0,
+        "ci_upper": 59.049999999999955
+      },
+      "away": {
+        "team": "La Rochelle",
+        "mean": 21.226,
+        "std": 12.046697638772214,
+        "median": 20.0,
+        "ci_lower": 3.0,
+        "ci_upper": 43.049999999999955
+      },
+      "home_win_prob": 0.644,
+      "away_win_prob": 0.332,
+      "draw_prob": 0.024,
+      "predicted_margin": 8.58,
+      "margin_std": 20.2015741960868,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_bulls-vs-bath-rugby_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.567442+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Bulls-vs-Bath Rugby",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T15:15:00+00:00",
+      "home_team": "Bulls",
+      "away_team": "Bath Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Bulls",
+        "mean": 37.62,
+        "std": 17.927621147268813,
+        "median": 36.0,
+        "ci_lower": 12.0,
+        "ci_upper": 68.04999999999995
+      },
+      "away": {
+        "team": "Bath Rugby",
+        "mean": 29.014,
+        "std": 14.750654358366615,
+        "median": 28.0,
+        "ci_lower": 7.950000000000003,
+        "ci_upper": 55.0
+      },
+      "home_win_prob": 0.636,
+      "away_win_prob": 0.342,
+      "draw_prob": 0.022,
+      "predicted_margin": 8.606,
+      "margin_std": 23.55892111281839,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_leinster-rugby-vs-pau_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.573775+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Leinster Rugby-vs-Pau",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T17:30:00+00:00",
+      "home_team": "Leinster Rugby",
+      "away_team": "Pau",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Leinster Rugby",
+        "mean": 34.416,
+        "std": 16.5518260019854,
+        "median": 33.0,
+        "ci_lower": 11.900000000000006,
+        "ci_upper": 64.04999999999995
+      },
+      "away": {
+        "team": "Pau",
+        "mean": 19.2,
+        "std": 11.44569788173705,
+        "median": 17.0,
+        "ci_lower": 3.0,
+        "ci_upper": 41.0
+      },
+      "home_win_prob": 0.764,
+      "away_win_prob": 0.208,
+      "draw_prob": 0.028,
+      "predicted_margin": 15.216,
+      "margin_std": 19.735383046700665,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_montpellier-vs-northampton-saints_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.580276+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Montpellier-vs-Northampton Saints",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T17:30:00+00:00",
+      "home_team": "Montpellier",
+      "away_team": "Northampton Saints",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Montpellier",
+        "mean": 31.772,
+        "std": 15.720687516772287,
+        "median": 31.0,
+        "ci_lower": 7.0,
+        "ci_upper": 59.049999999999955
+      },
+      "away": {
+        "team": "Northampton Saints",
+        "mean": 24.954,
+        "std": 13.327260933890356,
+        "median": 24.5,
+        "ci_lower": 6.0,
+        "ci_upper": 47.0
+      },
+      "home_win_prob": 0.604,
+      "away_win_prob": 0.38,
+      "draw_prob": 0.016,
+      "predicted_margin": 6.818,
+      "margin_std": 21.059840360268637,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_scarlets-vs-lyon_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.586648+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-challenge_2027-01-09_Scarlets-vs-Lyon",
+      "competition": "euro-challenge",
+      "season": "2026-2027",
+      "date": "2027-01-09T20:00:00+00:00",
+      "home_team": "Scarlets",
+      "away_team": "Lyon",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Scarlets",
+        "mean": 39.8,
+        "std": 18.443752329718592,
+        "median": 38.0,
+        "ci_lower": 13.0,
+        "ci_upper": 72.04999999999995
+      },
+      "away": {
+        "team": "Lyon",
+        "mean": 24.36,
+        "std": 12.989934564885228,
+        "median": 22.5,
+        "ci_lower": 6.950000000000003,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.748,
+      "away_win_prob": 0.23,
+      "draw_prob": 0.022,
+      "predicted_margin": 15.44,
+      "margin_std": 21.902109487444356,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_connacht-rugby-vs-toulouse_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.593278+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Connacht Rugby-vs-Toulouse",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T20:00:00+00:00",
+      "home_team": "Connacht Rugby",
+      "away_team": "Toulouse",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Connacht Rugby",
+        "mean": 27.816,
+        "std": 14.760424926132716,
+        "median": 26.0,
+        "ci_lower": 7.0,
+        "ci_upper": 55.049999999999955
+      },
+      "away": {
+        "team": "Toulouse",
+        "mean": 27.434,
+        "std": 13.575921478853656,
+        "median": 26.0,
+        "ci_lower": 10.0,
+        "ci_upper": 53.0
+      },
+      "home_win_prob": 0.488,
+      "away_win_prob": 0.496,
+      "draw_prob": 0.016,
+      "predicted_margin": 0.382,
+      "margin_std": 19.997901789937863,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_stade-francais-vs-cardiff-rugby_2027-01-09",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.599953+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "euro-champions_2027-01-09_Stade Francais-vs-Cardiff Rugby",
+      "competition": "euro-champions",
+      "season": "2026-2027",
+      "date": "2027-01-09T20:00:00+00:00",
+      "home_team": "Stade Francais",
+      "away_team": "Cardiff Rugby",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Stade Francais",
+        "mean": 25.324,
+        "std": 14.30395134219912,
+        "median": 24.0,
+        "ci_lower": 5.0,
+        "ci_upper": 50.0
+      },
+      "away": {
+        "team": "Cardiff Rugby",
+        "mean": 28.078,
+        "std": 14.505168596055682,
+        "median": 27.0,
+        "ci_lower": 7.0,
+        "ci_upper": 54.049999999999955
+      },
+      "home_win_prob": 0.422,
+      "away_win_prob": 0.55,
+      "draw_prob": 0.028,
+      "predicted_margin": -2.754,
+      "margin_std": 20.815126326784565,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  }
+]

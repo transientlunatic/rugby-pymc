@@ -1,0 +1,114 @@
+[
+  {
+    "team": "Leinster Rugby",
+    "expected_points": 64,
+    "expected_wins": 12,
+    "expected_diff": 209,
+    "predicted_position": 1
+  },
+  {
+    "team": "Glasgow Warriors",
+    "expected_points": 64,
+    "expected_wins": 11,
+    "expected_diff": 81,
+    "predicted_position": 2
+  },
+  {
+    "team": "Stormers",
+    "expected_points": 61,
+    "expected_wins": 11,
+    "expected_diff": 127,
+    "predicted_position": 3
+  },
+  {
+    "team": "Sharks",
+    "expected_points": 61,
+    "expected_wins": 12,
+    "expected_diff": 109,
+    "predicted_position": 4
+  },
+  {
+    "team": "Bulls",
+    "expected_points": 60,
+    "expected_wins": 11,
+    "expected_diff": 138,
+    "predicted_position": 5
+  },
+  {
+    "team": "Ulster Rugby",
+    "expected_points": 56,
+    "expected_wins": 9,
+    "expected_diff": 79,
+    "predicted_position": 6
+  },
+  {
+    "team": "Munster Rugby",
+    "expected_points": 54,
+    "expected_wins": 10,
+    "expected_diff": 62,
+    "predicted_position": 7
+  },
+  {
+    "team": "Edinburgh Rugby",
+    "expected_points": 54,
+    "expected_wins": 9,
+    "expected_diff": 3,
+    "predicted_position": 8
+  },
+  {
+    "team": "Cardiff Rugby",
+    "expected_points": 52,
+    "expected_wins": 10,
+    "expected_diff": 43,
+    "predicted_position": 9
+  },
+  {
+    "team": "Benetton Rugby",
+    "expected_points": 46,
+    "expected_wins": 7,
+    "expected_diff": -13,
+    "predicted_position": 10
+  },
+  {
+    "team": "Dragons RFC",
+    "expected_points": 46,
+    "expected_wins": 8,
+    "expected_diff": -14,
+    "predicted_position": 11
+  },
+  {
+    "team": "Ospreys",
+    "expected_points": 45,
+    "expected_wins": 8,
+    "expected_diff": -90,
+    "predicted_position": 12
+  },
+  {
+    "team": "Connacht Rugby",
+    "expected_points": 43,
+    "expected_wins": 8,
+    "expected_diff": -129,
+    "predicted_position": 13
+  },
+  {
+    "team": "Scarlets",
+    "expected_points": 38,
+    "expected_wins": 6,
+    "expected_diff": -123,
+    "predicted_position": 14
+  },
+  {
+    "team": "Lions",
+    "expected_points": 38,
+    "expected_wins": 7,
+    "expected_diff": -187,
+    "predicted_position": 15
+  },
+  {
+    "team": "Zebre Parma",
+    "expected_points": 21,
+    "expected_wins": 3,
+    "expected_diff": -294,
+    "predicted_position": 16
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "prediction_id": "2026-12-30T22:47:18_blackheath-vs-ampthill_2027-01-01",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.326056+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "championship_2027-01-01_Blackheath-vs-Ampthill",
+      "competition": "championship",
+      "season": "2026-2027",
+      "date": "2027-01-01T15:00:00+00:00",
+      "home_team": "Blackheath",
+      "away_team": "Ampthill",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Blackheath",
+        "mean": 32.534,
+        "std": 15.895686333090495,
+        "median": 31.0,
+        "ci_lower": 9.900000000000006,
+        "ci_upper": 59.049999999999955
+      },
+      "away": {
+        "team": "Ampthill",
+        "mean": 29.04,
+        "std": 14.01008208398509,
+        "median": 27.5,
+        "ci_lower": 7.0,
+        "ci_upper": 55.0
+      },
+      "home_win_prob": 0.558,
+      "away_win_prob": 0.422,
+      "draw_prob": 0.02,
+      "predicted_margin": 3.494,
+      "margin_std": 20.54979231038601,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_nottingham-vs-ealing-trailfinders_2027-01-01",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.331524+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "championship_2027-01-01_Nottingham-vs-Ealing Trailfinders",
+      "competition": "championship",
+      "season": "2026-2027",
+      "date": "2027-01-01T15:00:00+00:00",
+      "home_team": "Nottingham",
+      "away_team": "Ealing Trailfinders",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Nottingham",
+        "mean": 29.858,
+        "std": 15.609158721724883,
+        "median": 27.5,
+        "ci_lower": 7.0,
+        "ci_upper": 57.0
+      },
+      "away": {
+        "team": "Ealing Trailfinders",
+        "mean": 34.432,
+        "std": 16.72535129675906,
+        "median": 33.0,
+        "ci_lower": 10.0,
+        "ci_upper": 65.0
+      },
+      "home_win_prob": 0.404,
+      "away_win_prob": 0.57,
+      "draw_prob": 0.026,
+      "predicted_margin": -4.574,
+      "margin_std": 22.519425481126287,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_bedford-blues-vs-richmond_2027-01-01",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.336219+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "championship_2027-01-01_Bedford Blues-vs-Richmond",
+      "competition": "championship",
+      "season": "2026-2027",
+      "date": "2027-01-01T15:00:00+00:00",
+      "home_team": "Bedford Blues",
+      "away_team": "Richmond",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Bedford Blues",
+        "mean": 39.52,
+        "std": 17.600954519570806,
+        "median": 38.0,
+        "ci_lower": 12.950000000000003,
+        "ci_upper": 69.0
+      },
+      "away": {
+        "team": "Richmond",
+        "mean": 23.172,
+        "std": 13.622570095250014,
+        "median": 21.0,
+        "ci_lower": 5.0,
+        "ci_upper": 48.0
+      },
+      "home_win_prob": 0.772,
+      "away_win_prob": 0.208,
+      "draw_prob": 0.02,
+      "predicted_margin": 16.348,
+      "margin_std": 21.269012576986267,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  },
+  {
+    "prediction_id": "2026-12-30T22:47:18_gloucester-rugby-vs-bristol-bears_2027-01-01",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.341036+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "premiership_2027-01-01_Gloucester Rugby-vs-Bristol Bears",
+      "competition": "premiership",
+      "season": "2026-2027",
+      "date": "2027-01-01T19:45:00+00:00",
+      "home_team": "Gloucester Rugby",
+      "away_team": "Bristol Bears",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Gloucester Rugby",
+        "mean": 29.448,
+        "std": 14.701812677353768,
+        "median": 28.0,
+        "ci_lower": 7.0,
+        "ci_upper": 53.0
+      },
+      "away": {
+        "team": "Bristol Bears",
+        "mean": 20.48,
+        "std": 11.933046551488852,
+        "median": 19.0,
+        "ci_lower": 3.0,
+        "ci_upper": 42.0
+      },
+      "home_win_prob": 0.662,
+      "away_win_prob": 0.32,
+      "draw_prob": 0.018,
+      "predicted_margin": 8.968,
+      "margin_std": 18.94684606999276,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  }
+]

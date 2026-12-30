@@ -1,0 +1,26 @@
+[22:47:30] Loading Rugby-Data from Rugby-Data (fuzzy_match_names=False)...
+[22:48:11] Recent-seasons slice: years=[np.int64(2024), np.int64(2025), np.int64(2026)], rows=157211, matches=3418, players=7439, teams=169
+[22:48:11] Split: 2905 train matches / 513 test matches (test date range 2026-08-27 17:30:00+00:00 to 2026-12-27 20:05:00+00:00)
+[22:48:11] Building joint model on training data...
+[22:48:12] Fitting VI (ADVI, n=20000)...
+[22:57:17] VI fit done in 544.9s (27.24 ms/iter)
+[22:57:17] Sampling posterior predictive on held-out test rows...
+[22:57:21]   OOS tries        pred_mean=0.1577 obs_mean=0.1618 MACE=0.0188
+[22:57:21]   OOS penalties    pred_mean=0.0555 obs_mean=0.0561 MACE=0.0057
+[22:57:21]   OOS conversions  pred_mean=0.1426 obs_mean=0.1251 MACE=0.0551
+[22:57:21]   OOS drop_goals   pred_mean=0.0012 obs_mean=0.0019 MACE=0.0020
+[22:57:21] Building match-level test set and running teams-only predictions...
+[22:57:21]   513 test matches with recorded scores
+[22:57:21]   prediction failed for match championship_2026-2027_0 (Nottingham vs Blackheath, 2026-2027): ValueError: Unknown team: Blackheath (not found in any season). Prior-only predictions not yet implemented.
+[22:57:21]   prediction failed for match championship_2026-2027_2 (Rotherham Titans vs Coventry, 2026-2027): ValueError: Unknown team: Rotherham Titans (not found in any season). Prior-only predictions not yet implemented.
+[22:57:21]   prediction failed for match championship_2026-2027_7 (Blackheath vs Caldy, 2026-2027): ValueError: Unknown team: Blackheath (not found in any season). Prior-only predictions not yet implemented.
+[22:57:21]   prediction failed for match championship_2026-2027_8 (Worcester Warriors vs Rotherham Titans, 2026-2027): ValueError: Unknown team: Rotherham Titans (not found in any season). Prior-only predictions not yet implemented.
+[22:57:21]   prediction failed for match championship_2026-2027_18 (Rotherham Titans vs Bedford Blues, 2026-2027): ValueError: Unknown team: Rotherham Titans (not found in any season). Prior-only predictions not yet implemented.
+[22:57:21]   (further prediction failures logged only as a count)
+[22:57:22]   predictions ok=486 failed=27
+[22:57:22]   MODEL   win_accuracy=65.0% brier=0.4512 score_RMSE=13.68 score_MAE=11.05
+[22:57:22]   BASELINE (train-set rates; always predict 'home') win_accuracy=62.8% brier=0.4838 score_RMSE=13.24 (predicting train-set mean score every time)
+[22:57:22] Calibrating Elo baseline on training data...
+[22:57:24]   Elo calibrated: k=32.0, home_advantage=80.0
+[22:57:24]   ELO     win_accuracy=62.8% brier=0.4800 score_RMSE=13.13
+[22:57:24] DONE. Report written to dashboard/data/holdout_validation_report.json. Total wall time 594.5s

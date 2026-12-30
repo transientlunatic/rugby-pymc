@@ -1,0 +1,53 @@
+[
+  {
+    "prediction_id": "2026-12-30T22:47:18_soyaux-angouleme-vs-oyonnax_2027-01-07",
+    "prediction_metadata": {
+      "timestamp": "2026-12-30T22:47:18.472500+00:00",
+      "model_checkpoint": "dashboard_export",
+      "model_version": "standard",
+      "prediction_type": "teams_only",
+      "software_version": "rugby-ranking==0.1.0"
+    },
+    "match_metadata": {
+      "match_id": "pro-d2_2027-01-07_Soyaux Angouleme-vs-Oyonnax",
+      "competition": "pro-d2",
+      "season": "2026-2027",
+      "date": "2027-01-07T20:00:00+00:00",
+      "home_team": "Soyaux Angouleme",
+      "away_team": "Oyonnax",
+      "stadium": null,
+      "round": null
+    },
+    "prediction": {
+      "home": {
+        "team": "Soyaux Angouleme",
+        "mean": 25.928,
+        "std": 12.872249842199304,
+        "median": 24.0,
+        "ci_lower": 7.0,
+        "ci_upper": 48.09999999999991
+      },
+      "away": {
+        "team": "Oyonnax",
+        "mean": 27.912,
+        "std": 13.218935509336596,
+        "median": 26.0,
+        "ci_lower": 10.0,
+        "ci_upper": 53.049999999999955
+      },
+      "home_win_prob": 0.446,
+      "away_win_prob": 0.54,
+      "draw_prob": 0.014,
+      "predicted_margin": -1.984,
+      "margin_std": 18.898035453453886,
+      "home_season_used": null,
+      "away_season_used": null
+    },
+    "model_inputs": {
+      "season": "2026-2027"
+    },
+    "actual_result": null,
+    "result_updated_at": null,
+    "calibration_metrics": null
+  }
+]

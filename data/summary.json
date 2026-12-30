@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-30T22:46:54.146224",
+  "seasons": [
+    "2024-2025",
+    "2025-2026",
+    "2026-2027"
+  ],
+  "total_matches": 3418,
+  "total_teams": 169,
+  "total_players": 7439,
+  "competitions": [
+    "six-nations",
+    "super-rugby",
+    "mid-year-internationals",
+    "npc",
+    "rugby-championship",
+    "pacific-nations-cup",
+    "pro-d2",
+    "top14",
+    "celtic",
+    "premiership",
+    "championship",
+    "end-of-year-internationals",
+    "euro-champions",
+    "euro-challenge",
+    "japan-league-one",
+    "japan-league-one-division-3",
+    "japan-league-one-division-2",
+    "rugby-europe-championship",
+    "nations-cup"
+  ],
+  "model_config": {
+    "include_defense": true,
+    "separate_kicking_effect": true,
+    "defense_effect_sd": 0.3
+  }
+}

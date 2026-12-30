@@ -1,0 +1,98 @@
+[
+  {
+    "team": "Glasgow Warriors",
+    "playoff_probability": 0.8547
+  },
+  {
+    "team": "Toulouse",
+    "playoff_probability": 0.8205
+  },
+  {
+    "team": "Bulls",
+    "playoff_probability": 0.7838
+  },
+  {
+    "team": "La Rochelle",
+    "playoff_probability": 0.7714
+  },
+  {
+    "team": "Munster Rugby",
+    "playoff_probability": 0.7468
+  },
+  {
+    "team": "Northampton Saints",
+    "playoff_probability": 0.7064
+  },
+  {
+    "team": "Connacht Rugby",
+    "playoff_probability": 0.5882
+  },
+  {
+    "team": "Leinster Rugby",
+    "playoff_probability": 0.5843
+  },
+  {
+    "team": "Bordeaux-Begles",
+    "playoff_probability": 0.4319
+  },
+  {
+    "team": "Stormers",
+    "playoff_probability": 0.3935
+  },
+  {
+    "team": "Montpellier",
+    "playoff_probability": 0.267
+  },
+  {
+    "team": "Bath Rugby",
+    "playoff_probability": 0.2416
+  },
+  {
+    "team": "Sale Sharks",
+    "playoff_probability": 0.178
+  },
+  {
+    "team": "Leicester Tigers",
+    "playoff_probability": 0.1493
+  },
+  {
+    "team": "Pau",
+    "playoff_probability": 0.1394
+  },
+  {
+    "team": "Racing 92",
+    "playoff_probability": 0.1224
+  },
+  {
+    "team": "Gloucester Rugby",
+    "playoff_probability": 0.0723
+  },
+  {
+    "team": "Exeter Chiefs",
+    "playoff_probability": 0.0525
+  },
+  {
+    "team": "Cardiff Rugby",
+    "playoff_probability": 0.0404
+  },
+  {
+    "team": "Saracens",
+    "playoff_probability": 0.0329
+  },
+  {
+    "team": "Bristol Bears",
+    "playoff_probability": 0.0186
+  },
+  {
+    "team": "Stade Francais",
+    "playoff_probability": 0.0032
+  },
+  {
+    "team": "Clermont",
+    "playoff_probability": 0.0006
+  },
+  {
+    "team": "Lions",
+    "playoff_probability": 0.0003
+  }
+]

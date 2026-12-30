@@ -1,0 +1,58 @@
+[
+  {
+    "team": "Ealing Trailfinders",
+    "playoff_probability": 0.9996
+  },
+  {
+    "team": "Coventry",
+    "playoff_probability": 0.9992
+  },
+  {
+    "team": "Worcester Warriors",
+    "playoff_probability": 0.9925
+  },
+  {
+    "team": "Cornish Pirates",
+    "playoff_probability": 0.8862
+  },
+  {
+    "team": "Bedford Blues",
+    "playoff_probability": 0.8519
+  },
+  {
+    "team": "Doncaster Knights",
+    "playoff_probability": 0.6151
+  },
+  {
+    "team": "Rotherham Titans",
+    "playoff_probability": 0.3388
+  },
+  {
+    "team": "Chinnor RFC Thame",
+    "playoff_probability": 0.2881
+  },
+  {
+    "team": "Ampthill",
+    "playoff_probability": 0.0166
+  },
+  {
+    "team": "Hartpury",
+    "playoff_probability": 0.0115
+  },
+  {
+    "team": "Richmond",
+    "playoff_probability": 0.0005
+  },
+  {
+    "team": "Nottingham",
+    "playoff_probability": 0.0
+  },
+  {
+    "team": "Blackheath",
+    "playoff_probability": 0.0
+  },
+  {
+    "team": "Caldy",
+    "playoff_probability": 0.0
+  }
+]

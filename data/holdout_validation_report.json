@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-30T22:57:17.049311+00:00",
+  "as_of": "2026-12-30T22:48:09.490838+00:00",
+  "data_slice": {
+    "recent_season_start_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "n_rows_total": 157211,
+    "n_train_matches": 2905,
+    "n_test_matches": 513
+  },
+  "fit": {
+    "method": "vi/advi",
+    "n_iterations": 20000,
+    "fit_seconds": 544.8726782798767
+  },
+  "n_test_rows_known_to_model": 4756,
+  "n_test_rows_total": 23589,
+  "out_of_sample_calibration": {
+    "tries": {
+      "n_observations": 4654,
+      "mean_predicted": 0.1576977868500215,
+      "mean_observed": 0.1617963042544048,
+      "mean_absolute_calibration_error": 0.01881193807218893
+    },
+    "penalties": {
+      "n_observations": 4654,
+      "mean_predicted": 0.0554608938547486,
+      "mean_observed": 0.05608079071766223,
+      "mean_absolute_calibration_error": 0.005717120230345844
+    },
+    "conversions": {
+      "n_observations": 4654,
+      "mean_predicted": 0.14264288783841855,
+      "mean_observed": 0.12505371723248818,
+      "mean_absolute_calibration_error": 0.05506460924947208
+    },
+    "drop_goals": {
+      "n_observations": 4654,
+      "mean_predicted": 0.0012260421143102708,
+      "mean_observed": 0.0019338203695745595,
+      "mean_absolute_calibration_error": 0.0020310513727629063
+    }
+  },
+  "match_level_test": {
+    "n_matches": 513,
+    "n_predicted_ok": 486,
+    "n_predicted_failed": 27,
+    "model": {
+      "win_accuracy": 0.6502057613168725,
+      "brier_score": 0.4511578765432098,
+      "score_rmse": 13.682663848827099,
+      "score_mae": 11.054559670781892
+    },
+    "baseline_always_predict_mode_outcome": {
+      "computed_from": "training set only (no test-set leakage)",
+      "outcome_predicted": "home",
+      "win_accuracy": 0.6276803118908382,
+      "brier_score": 0.48381787081001365,
+      "score_rmse_predicting_mean_score": 13.23951149548082,
+      "home_win_rate": 0.6354561101549053,
+      "away_win_rate": 0.3469879518072289,
+      "draw_rate": 0.01755593803786575
+    },
+    "elo_baseline": {
+      "computed_from": "training set only, k/home_advantage calibrated on an inner split of training data, ratings frozen at end of training (not updated sequentially through the test set)",
+      "k": 32.0,
+      "home_advantage": 80.0,
+      "win_accuracy": 0.6276803118908382,
+      "brier_score": 0.48003631939524216,
+      "score_rmse": 13.131239453036796
+    }
+  },
+  "total_wall_seconds": 594.543497800827
+}
