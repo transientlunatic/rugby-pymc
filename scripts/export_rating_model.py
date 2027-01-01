@@ -46,7 +46,7 @@ from rugby_ranking.forecast.store import MatchStore, utc  # noqa: E402
 from rugby_ranking.nations import NATION_ALIASES, is_national_side  # noqa: E402
 
 MIN_TEAM_MATCHES = 10
-DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "international")
+DEFAULT_LEAGUES = ("premiership", "top14", "celtic", "super-rugby", "pro-d2", "championship", "japan-league-one", "international")
 
 
 def r(x, n=2):
@@ -161,8 +161,11 @@ def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today:
         ma2, va2 = belief(row.away_team, row.date, row.season, test)
         if row.date >= since_t:
             d = row.date.strftime("%Y-%m-%d")
-            team_rows[row.home_team].append([d, r(mh, 1), r(np.sqrt(vh), 1), r(mh2, 1), r(np.sqrt(vh2), 1), row.away_team, int(margin), 1])
-            team_rows[row.away_team].append([d, r(ma, 1), r(np.sqrt(va), 1), r(ma2, 1), r(np.sqrt(va2), 1), row.home_team, int(-margin), 0])
+            # a club playing a tour match against a nation is rated on the Test scale there: not part of its own series
+            if not test or is_national_side(row.home_team):
+                team_rows[row.home_team].append([d, r(mh, 1), r(np.sqrt(vh), 1), r(mh2, 1), r(np.sqrt(vh2), 1), row.away_team, int(margin), 1])
+            if not test or is_national_side(row.away_team):
+                team_rows[row.away_team].append([d, r(ma, 1), r(np.sqrt(va), 1), r(ma2, 1), r(np.sqrt(va2), 1), row.home_team, int(-margin), 0])
             team_comps[row.home_team].append((display_comp(row.competition), d))
             team_comps[row.away_team].append((display_comp(row.competition), d))
         counts[row.competition][0 if margin > 0 else 1 if margin == 0 else 2] += 1
