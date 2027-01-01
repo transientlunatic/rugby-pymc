@@ -29,8 +29,11 @@ from export_model_exploration import fit_models  # noqa: E402
 from rugby_ranking.model.kicking import _season_year  # noqa: E402
 
 LEAGUES = {"celtic": "United Rugby Championship", "premiership": "Premiership", "top14": "Top 14",
-           "pro-d2": "Pro D2", "euro-champions": "Champions Cup",
-           "end-of-year-internationals": "Internationals (November)"}
+           "pro-d2": "Pro D2", "championship": "RFU Championship", "super-rugby": "Super Rugby",
+           "japan-league-one": "Japan League One", "end-of-year-internationals": "Internationals"}
+# Internationals are one group of teams, however the Test was labelled; home advantage is that of the key above.
+GROUPED = {"end-of-year-internationals": ("end-of-year-internationals", "mid-year-internationals", "six-nations",
+                                          "rugby-championship", "nations-cup", "pacific-nations-cup")}
 PLAYERS = ["Louis Bielle-Biarrey", "Noah Caluori", "Duhan van der Merwe", "Antoine Dupont", "Ewan Ashman",
            "Finn Russell"]
 
@@ -53,19 +56,33 @@ def prediction_data(rows: pd.DataFrame, exact, km) -> dict:
         positions.append(dict(j=int(shirt), theta=float(theta[0][q]), mins=float(mean_minutes[q]),
                               shirt=float(km.shirt[k]), kmins=float(km.mean_minutes[k])))
 
-    recent = rows[rows["when"] > latest - pd.Timedelta(days=183)]
-    season_start = latest - pd.Timedelta(days=487)
+    # two years, so that a league without line-ups for its newest season is still there (the newest
+    # season it has is used below); Test sides must have played in the last year
+    recent = rows[rows["when"] > latest - pd.Timedelta(days=730)]
+    season_start = pd.Timedelta(days=487)
     comps = {}
     for comp, label in LEAGUES.items():
         teams = {}
-        for team, g in recent[recent["competition"] == comp].groupby("team"):
+        names = GROUPED.get(comp, (comp,))
+        entered = recent[recent["competition"].isin(names)]
+        if comp in GROUPED:
+            entered = entered[entered["when"] > latest - pd.Timedelta(days=365)]
+        elif len(entered):        # a league: the clubs in its newest season
+            entered = entered[entered["season"] == entered["season"].max()]
+        if entered.empty:
+            continue
+        # a league that finished last summer keeps that season's penalty trend
+        comp_year = int(_season_year([entered["when"].max().isoformat()])[0])
+        for team, g in entered.groupby("team"):
             season = g.sort_values("when")["season"].iloc[-1]
             node = exact.team_seasons[(team, season)]
-            kick_node, trend = km._teams.get((team, season)), km._trend.get((comp, year))
+            kick_node, trend = km._teams.get((team, season)), km._trend.get((comp, comp_year))
             if kick_node is None or trend is None:
                 continue
-            every = rows[(rows["team"] == team) & (rows["when"] > season_start)]
-            last = every[every["competition"] == comp].sort_values("when")
+            every = rows[(rows["team"] == team) & (rows["when"] > g["when"].max() - season_start)]
+            last = every[every["competition"].isin(names)].sort_values("when")
+            if last.empty:
+                continue
             last = last[last["match_id"] == last["match_id"].iloc[-1]]
             squad = {}
             for name, played in every.groupby("player_name"):
@@ -74,12 +91,14 @@ def prediction_data(rows: pd.DataFrame, exact, km) -> dict:
                                    ke=round(float(km.kicker_effect[k]), 4), acc=round(float(km.accuracy[k]), 4),
                                    apps=int(len(played)), shirts=sorted({int(v) for v in played["position"]}))
             lineup = {int(j): n for j, n in zip(last["position"], last["player_name"])}
-            teams[team] = dict(att=float(others[node]), dfn=float(others[n_nodes + node]),
+            teams[team] = dict(season=season, att=float(others[node]), dfn=float(others[n_nodes + node]),
                                pen=float(km.team_effect[kick_node]), lineup=lineup,
                                date=str(last["date"].iloc[0])[:10],
                                squad=sorted(squad.values(), key=lambda p: -p["apps"]))
-        trend = km._trend.get((comp, year))
+        trend = km._trend.get((comp, comp_year))
         if len(teams) >= 2:
+            if comp not in GROUPED and entered["when"].max() < latest - pd.Timedelta(days=365):
+                label = f"{label} ({entered['when'].max().year} line-ups)"
             comps[comp] = dict(label=label, home=float(home[0][exact.competitions[comp]]),
                                trend=float(km.trend_effect[trend]), teams=teams)
 
@@ -95,11 +114,12 @@ def check(out: dict, exact, km, year: int, date: str) -> None:
     shirts = {p["j"]: p for p in out["pos"]}
     for comp, c in out["comps"].items():
         season = f"{year - 1}-{year}"
-        a, b = list(c["teams"])[:2]
+        current = [t for t in c["teams"] if c["teams"][t]["season"] == season]
+        if len(current) < 2:
+            continue
+        a, b = current[:2]
         games = pd.DataFrame([dict(team=t, opponent=o, season=season, competition=comp, date=date, is_home=home)
                               for t, o, home in ((a, b, True), (b, a, False))])
-        if any((t, season) not in exact.team_seasons or (t, season) not in km._teams for t in (a, b)):
-            continue
         lineups = pd.DataFrame([dict(match=i, player_name=n, position=j)
                                 for i, t in enumerate((a, b)) for j, n in c["teams"][t]["lineup"].items()])
         lineups["position"] = lineups["position"].astype(type(next(iter(exact.positions))))

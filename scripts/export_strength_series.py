@@ -118,6 +118,8 @@ def build(data_dir: Path, bayes_file: Path | None = None, min_matches: int = 8,
     score = bayes_strengths(score_file, min_matches) if score_file else {}
     out = []
     for league in placings:
+        if league['league'] == 'six-nations':          # national sides: see the rating model instead
+            continue
         seasons = []
         for s in league['seasons']:
             teams = []
