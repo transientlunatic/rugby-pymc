@@ -23,7 +23,7 @@ def utc(ts) -> pd.Timestamp:
 
 
 # Competitions that aren't a club/season league and break the season logic.
-DEFAULT_EXCLUDE = frozenset({"rugby-world"})
+DEFAULT_EXCLUDE = frozenset({"rugby-world-cup"})
 
 
 QUALITY_COLUMNS = ("match_id", "competition", "season", "issue", "action", "detail")

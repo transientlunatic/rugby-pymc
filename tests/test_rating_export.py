@@ -15,9 +15,9 @@ def frame(rows):
     return out
 
 
-def test_single_year_files_are_repaired_and_tests_share_a_season():
-    m = tidy(frame([("five", "nations-1999", "1999-02-06", "England", "Scotland"),
-                    ("mid-year", "internationals-2018", "2018-06-09", "COL", "Wales"),
+def test_tests_share_a_season():
+    m = tidy(frame([("five-nations", "1999", "1999-02-06", "England", "Scotland"),
+                    ("mid-year-internationals", "2018", "2018-06-09", "COL", "Wales"),
                     ("celtic", "2018-2019", "2018-09-01", "Ulster", "Leinster")]))
     assert list(m.competition) == ["five-nations", "mid-year-internationals", "celtic"]
     assert list(m.season) == ["1998-1999", "2017-2018", "2018-2019"]

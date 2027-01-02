@@ -53,9 +53,6 @@ def r(x, n=2):
     return None if x is None else round(float(x), n)
 
 
-# MatchStore reads single-year files such as ``five-nations-1999.json`` as competition "five", season
-# "nations-1999".  These are the words that end up on the wrong side of that split.
-SPLIT_SEASON = re.compile(r"^(nations|internationals|cup|championship|qualifiers|league)-(\d{4})$")
 # National sides are rated relative to the average of these.
 TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
             "New Zealand", "South Africa"}
@@ -73,19 +70,16 @@ def display_comp(comp: str) -> str:
 
 
 def tidy(m: pd.DataFrame) -> pd.DataFrame:
-    """Repair split competition names, and give Test matches one season a year.
+    """Give Test matches one season a year.
 
     The rating regresses a team towards average whenever its season label changes, so Test matches need a
     label that depends on the date alone, not on which competition or file the match came from.
     """
     m = m.copy()
-    split = m["season"].astype(str).str.extract(SPLIT_SEASON)
-    broken = split[0].notna()
-    m.loc[broken, "competition"] = m.loc[broken, "competition"] + "-" + split.loc[broken, 0]
     test = m["competition"].map(is_international)
     year = m["date"].dt.year - (m["date"].dt.month < 8).astype(int)
     by_date = year.astype(str) + "-" + (year + 1).astype(str)
-    m.loc[test | broken, "season"] = by_date[test | broken]
+    m.loc[test, "season"] = by_date[test]
     for side in ("home_team", "away_team"):
         m.loc[test, side] = m.loc[test, side].replace(NATION_ALIASES)
     return m
@@ -104,7 +98,7 @@ def spans(dates: list[str]) -> list[list[str]]:
 
 def run(data_dir: Path, since: str, detail_since: str, horizon_days: int, today: pd.Timestamp,
         leagues: tuple[str, ...] = DEFAULT_LEAGUES) -> dict:
-    # World Cup files are excluded by default only because their season labels are split; ``tidy`` repairs them.
+    # Keep the World Cups, which are excluded by default.
     store = MatchStore.from_data_dir(data_dir, exclude_competitions=frozenset())
     m = store.matches
     m = m[~m["home_team"].isin(ess.EXCLUDE) & ~m["away_team"].isin(ess.EXCLUDE)].copy()
