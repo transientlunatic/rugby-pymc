@@ -53,9 +53,6 @@ def r(x, n=2):
     return None if x is None else round(float(x), n)
 
 
-# Test competitions that the career exporter's pattern does not name.
-OTHER_INTERNATIONAL = re.compile(r"^(pacific-nations-cup|nations-cup|tbilisi-cup|rugby-europe-championship|"
-                                 r"americas-rugby-championship|rugby-world-cup-qualifiers)$")
 # National sides are rated relative to the average of these.
 TOP_TIER = {"England", "France", "Ireland", "Italy", "Scotland", "Wales", "Argentina", "Australia",
             "New Zealand", "South Africa"}
@@ -64,7 +61,7 @@ SPAN_GAP_DAYS = 500
 
 
 def is_international(comp: str) -> bool:
-    return bool(INTERNATIONAL.search(comp) or OTHER_INTERNATIONAL.search(comp))
+    return bool(INTERNATIONAL.search(comp))
 
 
 def display_comp(comp: str) -> str:
