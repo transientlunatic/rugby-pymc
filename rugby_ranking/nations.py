@@ -7,6 +7,7 @@ list is left out too, so add it here when one appears.
 
 This decides which sides are shown.  Their matches still inform the ratings of the sides that played them.
 """
+import re
 
 NATIONS = frozenset("""
 Albania, Algeria, American Samoa, Andorra, Argentina, Armenia, Australia, Austria, Azerbaijan, Bahamas,
@@ -35,6 +36,15 @@ NATION_ALIASES = {
 
 # Invitational sides: not a nation, and not a club either.
 INVITATIONAL = frozenset({"British & Irish Lions", "Barbarians", "Pacific Islanders", "World XV"})
+
+
+def is_second_side(team: str) -> bool:
+    """A nation's A, XV or emerging side.  Appearances for one are international ones, whatever the competition."""
+    m = re.fullmatch(r"(.+) (?:A|XV)|Emerging (.+)", team)
+    if not m:
+        return False
+    nation = m.group(1) or m.group(2)
+    return nation in ("All Blacks", "España") or is_national_side(nation)
 
 
 def is_national_side(team: str) -> bool:
