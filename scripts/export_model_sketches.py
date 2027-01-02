@@ -60,7 +60,7 @@ def prediction_data(rows: pd.DataFrame, exact, km) -> dict:
     # season it has is used below); Test sides must have played in the last year
     recent = rows[rows["when"] > latest - pd.Timedelta(days=730)]
     season_start = pd.Timedelta(days=487)
-    comps = {}
+    comps, lasts = {}, {}
     for comp, label in LEAGUES.items():
         teams = {}
         names = GROUPED.get(comp, (comp,))
@@ -99,17 +99,18 @@ def prediction_data(rows: pd.DataFrame, exact, km) -> dict:
         if len(teams) >= 2:
             if comp not in GROUPED and entered["when"].max() < latest - pd.Timedelta(days=365):
                 label = f"{label} ({entered['when'].max().year} line-ups)"
+            lasts[comp] = entered["when"].max().isoformat()
             comps[comp] = dict(label=label, home=float(home[0][exact.competitions[comp]]),
                                trend=float(km.trend_effect[trend]), teams=teams)
 
     out = dict(date=date[:10], comps=comps, pos=positions, alpha=float(alpha[0]), c_tries=h["c_tries"],
                c_def=h["c_defense"], a_try=h["a_try"], kint=float(km.intercept), khome=float(km.home),
                drop=km.drop_goal_rate, ptry=km.penalty_try_share)
-    check(out, exact, km, year, date)
+    check(out, exact, km, year, lasts)
     return out
 
 
-def check(out: dict, exact, km, year: int, date: str) -> None:
+def check(out: dict, exact, km, year: int, lasts: dict) -> None:
     """Assemble one match per competition as the page does and compare with the model."""
     shirts = {p["j"]: p for p in out["pos"]}
     for comp, c in out["comps"].items():
@@ -118,7 +119,7 @@ def check(out: dict, exact, km, year: int, date: str) -> None:
         if len(current) < 2:
             continue
         a, b = current[:2]
-        games = pd.DataFrame([dict(team=t, opponent=o, season=season, competition=comp, date=date, is_home=home)
+        games = pd.DataFrame([dict(team=t, opponent=o, season=season, competition=comp, date=lasts[comp], is_home=home)
                               for t, o, home in ((a, b, True), (b, a, False))])
         lineups = pd.DataFrame([dict(match=i, player_name=n, position=j)
                                 for i, t in enumerate((a, b)) for j, n in c["teams"][t]["lineup"].items()])
