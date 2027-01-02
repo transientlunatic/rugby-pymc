@@ -37,9 +37,11 @@ _spec.loader.exec_module(_nations)
 INVITATIONAL, is_national_side = _nations.INVITATIONAL, _nations.is_national_side
 
 POINTS = {"try": 5, "conversion": 2, "penalty": 3, "drop goal": 3, "penalty try": 7}
+# Competitions played by representative sides.  A nation missing from here is shown as one of the player's clubs.
 INTERNATIONAL = re.compile(
     r"(internationals|six-nations|rugby-championship|tri-nations|rugby-world-cup|home-nations|five-nations|"
-    r"four-nations|autumn-nations|nations-championship|historical-internationals)"
+    r"four-nations|autumn-nations|nations-championship|nations-cup|tbilisi-cup|rugby-europe-championship|"
+    r"americas-rugby-championship)"
 )
 GROUPS = {1: "Prop", 2: "Hooker", 3: "Prop", 4: "Lock", 5: "Lock", 6: "Flanker", 7: "Flanker", 8: "Number 8",
           9: "Scrum-half", 10: "Fly-half", 11: "Wing", 12: "Centre", 13: "Centre", 14: "Wing", 15: "Full-back"}
