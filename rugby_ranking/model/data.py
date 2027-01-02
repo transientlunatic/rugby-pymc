@@ -467,6 +467,13 @@ class MatchData:
 
 
 
+def parse_file_stem(stem: str) -> tuple[str, str]:
+    """``(competition, season)`` from a data file's name: "premiership-2021-2022" gives
+    ("premiership", "2021-2022") and "six-nations-2019" gives ("six-nations", "2019")."""
+    m = re.fullmatch(r"(.+?)-(\d{4}-\d{4}|\d{4})", stem)
+    return (m[1], m[2]) if m else (stem, "unknown")
+
+
 class MatchDataset:
     """
     Container for rugby match data with methods for extracting model-ready observations.
@@ -525,16 +532,7 @@ class MatchDataset:
 
     def _load_single_file(self, json_path: Path) -> None:
         """Load a single JSON file, detecting format automatically."""
-        # Extract competition and season from filename
-        # e.g., "premiership-2021-2022.json" -> ("premiership", "2021-2022")
-        stem = json_path.stem
-        parts = stem.rsplit("-", 2)
-        if len(parts) >= 3:
-            competition = "-".join(parts[:-2])
-            season = f"{parts[-2]}-{parts[-1]}"
-        else:
-            competition = stem
-            season = "unknown"
+        competition, season = parse_file_stem(json_path.stem)
 
         with open(json_path, "r") as f:
             data = json.load(f)

@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 import tempfile
 
-from rugby_ranking.model.data import MatchDataset, normalize_team_name
+from rugby_ranking.model.data import MatchDataset, normalize_team_name, parse_file_stem
 
 
 class TestNormalizeTeamName:
@@ -280,3 +280,10 @@ class TestDatasetFiltering:
         df_clean = df.dropna(subset=['player_name'])
         
         assert df_clean['player_name'].isna().sum() == 0
+
+
+def test_single_year_file_names_keep_the_competition_whole():
+    assert parse_file_stem("six-nations-2019") == ("six-nations", "2019")
+    assert parse_file_stem("rugby-world-cup-qualifiers-2022") == ("rugby-world-cup-qualifiers", "2022")
+    assert parse_file_stem("premiership-2021-2022") == ("premiership", "2021-2022")
+    assert parse_file_stem("historical-internationals-1871-2020") == ("historical-internationals", "1871-2020")
