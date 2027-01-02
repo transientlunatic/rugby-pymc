@@ -34,7 +34,8 @@ _spec = importlib.util.spec_from_file_location(
     "rugby_nations", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rugby_ranking", "nations.py"))
 _nations = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_nations)
-INVITATIONAL, is_national_side = _nations.INVITATIONAL, _nations.is_national_side
+INVITATIONAL, is_national_side, is_second_side = (
+    _nations.INVITATIONAL, _nations.is_national_side, _nations.is_second_side)
 
 POINTS = {"try": 5, "conversion": 2, "penalty": 3, "drop goal": 3, "penalty try": 7}
 # Competitions played by representative sides.  A nation missing from here is shown as one of the player's clubs.
@@ -180,7 +181,7 @@ def build(data_dir: str):
                 if not played and known:
                     continue
                 careers[p["name"]].append([
-                    m["date"][:10], team["team"], m[other]["team"], int(side == "home"), int(intl), int(jersey), minutes,
+                    m["date"][:10], team["team"], m[other]["team"], int(side == "home"), int(intl or is_second_side(team["team"])), int(jersey), minutes,
                     int(ev), c["try"], c["conversion"], c["missed conversion"], c["penalty"], c["missed penalty"],
                     c["drop goal"], len(p.get("yellows") or []), len(p.get("reds") or []),
                     team["score"], m[other]["score"], int(played),

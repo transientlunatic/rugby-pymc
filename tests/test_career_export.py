@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from export_player_careers import INTERNATIONAL  # noqa: E402
+from export_player_careers import INTERNATIONAL, is_second_side  # noqa: E402
 
 
 @pytest.mark.parametrize("comp", ["pacific-nations-cup", "nations-cup", "tbilisi-cup", "rugby-europe-championship",
@@ -18,3 +18,13 @@ def test_test_competitions_are_international(comp):
                                   "scottish-inter-district", "irish-interprovincial"])
 def test_club_competitions_are_not(comp):
     assert not INTERNATIONAL.search(comp)
+
+
+@pytest.mark.parametrize("team", ["Argentina A", "España XV", "Portugal XV", "Emerging Italy", "All Blacks XV"])
+def test_second_sides(team):
+    assert is_second_side(team)
+
+
+@pytest.mark.parametrize("team", ["Leinster A", "Bulls XV", "Currie Cup Select XV", "SRU President's XV", "Scotland"])
+def test_not_second_sides(team):
+    assert not is_second_side(team)
